@@ -1,0 +1,21 @@
+{
+  "lanes": [
+    { "lane": "Sources", "icon": "Download", "summary": "Generated at install, never shipped as files", "items": [
+      { "name": "Network", "detail": "400 cell sites, 288,000 hourly KPIs, 36 outages", "modules": ["TC-C0", "TC-NO1"] },
+      { "name": "Subscribers", "detail": "20,000 synthetic customers, usage, bills, tickets", "modules": ["TC-C0", "TC-DS1"] },
+      { "name": "Calls and bills", "detail": "AI-written transcripts, bill PDFs", "modules": ["TC-CX1"] }
+    ] },
+    { "lane": "Understand", "icon": "Sparkles", "summary": "Signals in KPIs and conversations", "items": [
+      { "name": "Site alerts", "detail": "dropped calls climbing against each site's own baseline", "modules": ["TC-NO1"] },
+      { "name": "Call insights", "detail": "sentiment, reason, leaving and vulnerability per call", "modules": ["TC-CX1"] }
+    ] },
+    { "lane": "Serve", "icon": "BarChart3", "summary": "One definition, one score", "items": [
+      { "name": "Network semantic view", "detail": "dropped calls, availability, outages by region", "modules": ["TC-NO1"] },
+      { "name": "Churn scores", "detail": "a model scores who is about to leave", "modules": ["TC-DS1"] }
+    ] },
+    { "lane": "Act", "icon": "Bot", "summary": "Answers for network and retention teams", "items": [
+      { "name": "Network assistant agent", "detail": "network questions and site health in plain English", "modules": ["TC-AI1"] }
+    ] }
+  ],
+  "governance": { "name": "Subscriber data protected by role", "icon": "ShieldCheck", "detail": "contact details and birthdays masked, consent respected for marketing", "modules": ["TC-GOV1"] }
+}

@@ -1,0 +1,22 @@
+{
+  "Operations Manager": {
+    "blurb": "See which wards are full and when, and give site managers one trusted definition of bed occupancy they can question in plain English.",
+    "modules": ["HC-C0", "HC-OPS1"]
+  },
+  "Data Scientist": {
+    "blurb": "Find the discharges most likely to come back as emergencies within 30 days, and explain why, before the patient leaves.",
+    "modules": ["HC-C0", "HC-DS1"]
+  },
+  "Clinical Analyst": {
+    "blurb": "Turn discharge summaries and GP referral letters into follow-up worklists and triage queues with AI SQL.",
+    "modules": ["HC-C0", "HC-CA1"]
+  },
+  "AI Builder": {
+    "blurb": "Build a patient flow assistant that answers bed and readmission questions and looks up single admissions, on the same governed data.",
+    "modules": ["HC-C0", "HC-OPS1", "HC-AI1"]
+  },
+  "Information Governance": {
+    "blurb": "Let analysts work with patient data without seeing who the patients are, and make sure each care team sees only its own patients.",
+    "modules": ["HC-C0", "HC-GOV1"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "Data Analyst": {
+    "blurb": "Turn product reviews into ranked issues with AI SQL, then give the business one trusted definition of sales it can question in plain English.",
+    "modules": ["RT-C0", "RT-DA1", "RT-DA2"]
+  },
+  "Data Scientist": {
+    "blurb": "Find the loyalty members about to stop shopping, and explain why, before marketing spends on the wrong people.",
+    "modules": ["RT-C0", "RT-DS1"]
+  },
+  "AI Builder": {
+    "blurb": "Build a store assistant that answers sales questions and reads receipt images, on the same governed data.",
+    "modules": ["RT-C0", "RT-DA2", "RT-AI1"]
+  },
+  "Governance": {
+    "blurb": "Let analysts work with shopper data without seeing contact details, and prove marketing only reaches members who consented.",
+    "modules": ["RT-C0", "RT-GOV1"]
+  }
+}

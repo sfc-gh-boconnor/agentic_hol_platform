@@ -1,0 +1,52 @@
+{
+  "id": "mf",
+  "title": "Manufacturing",
+  "summary": "Plants and supply chain: machine sensors and failures, predictive maintenance, supplier delays, technician notes and governed supplier data.",
+  "codePrefix": "MF-",
+  "business": [
+    "Plant operations",
+    "Supply chain",
+    "Every business"
+  ],
+  "accent": "#F2A33A",
+  "tracks": {
+    "re": "Reliability Engineer",
+    "sc": "Supply Chain Analyst",
+    "da": "Data Analyst",
+    "ai": "AI Builder",
+    "gov": "Governance"
+  },
+  "dataProducts": [
+    { "schema": "MANUFACTURING", "table": "MF_PLANTS", "grain": "one row per plant", "rows": 6, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_LINES", "grain": "one row per production line", "rows": 24, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_MACHINES", "grain": "one row per machine", "rows": 300, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_SENSOR_READINGS", "grain": "one row per machine per day", "rows": 54000, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_FAILURES", "grain": "one row per unplanned failure", "rows": 83, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_TECHNICIANS", "grain": "one row per maintenance technician", "rows": 60, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_SUPPLIERS", "grain": "one row per supplier", "rows": 40, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_PARTS", "grain": "one row per part", "rows": 600, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_PURCHASE_ORDERS", "grain": "one row per purchase order", "rows": 30000, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_WORK_ORDERS", "grain": "one row per maintenance work order", "rows": 983, "generator": "generate/01_tables.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_TECHNICIAN_NOTES", "grain": "one row per technician note (AI written)", "rows": 400, "generator": "generate/02_ai_text.sql" },
+    { "schema": "MANUFACTURING", "table": "MF_INSPECTIONS", "grain": "one PDF inspection report per machine", "rows": 100, "generator": "generate/03_assets.sql" }
+  ],
+  "aiText": [
+    { "table": "MF_TECHNICIAN_NOTES", "rows": 400, "model": "claude-sonnet-4-5", "generator": "generate/02_ai_text.sql" }
+  ],
+  "assets": [
+    { "stage": "AIHOL.MANUFACTURING.MF_INSPECTIONS", "kind": "inspection report", "count": 100, "generator": "generate/03_assets.sql" }
+  ],
+  "externalLinks": [],
+  "install": {
+    "steps": [
+      { "name": "Manufacturing: plants, machines, sensors, suppliers, orders", "script": "generate/01_tables.sql" },
+      { "name": "Manufacturing: technician notes written by AI", "script": "generate/02_ai_text.sql" },
+      { "name": "Manufacturing: inspection report PDFs", "script": "generate/03_assets.sql" },
+      { "name": "Manufacturing: attendee access", "script": "generate/04_serve.sql" }
+    ],
+    "minutes": 1.2,
+    "aiCalls": 400,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH: tables 18 s, AI technician notes 27 s, inspection PDFs 18 s, grants 4 s"
+  }
+}

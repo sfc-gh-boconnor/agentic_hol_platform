@@ -1,0 +1,22 @@
+{
+  "Reliability Engineer": {
+    "blurb": "Find the machines that will break down next week from their vibration and temperature drift, so the fix happens in a planned stop.",
+    "modules": ["MF-C0", "MF-RE1"]
+  },
+  "Supply Chain Analyst": {
+    "blurb": "Define late deliveries once and find the suppliers that are getting worse, before a line waits for a spare.",
+    "modules": ["MF-C0", "MF-SC1"]
+  },
+  "Data Analyst": {
+    "blurb": "Turn technician notes into ranked faults with AI SQL, and see which planned services caught a problem early.",
+    "modules": ["MF-C0", "MF-DA1"]
+  },
+  "AI Builder": {
+    "blurb": "Build a plant assistant that answers supplier questions and reads inspection reports, on the same governed data.",
+    "modules": ["MF-C0", "MF-SC1", "MF-AI1"]
+  },
+  "Governance": {
+    "blurb": "Let analysts study suppliers without seeing contract values or contacts, and keep NDA suppliers out of sight.",
+    "modules": ["MF-C0", "MF-GOV1"]
+  }
+}

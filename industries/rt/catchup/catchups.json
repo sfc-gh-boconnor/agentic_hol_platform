@@ -1,0 +1,7 @@
+{
+  "rt_sales_sv": {
+    "label": "Retail sales semantic view",
+    "detail": "RT_SALES_SV, the semantic view RT-DA2 builds (a few seconds)",
+    "modules": ["RT-DA2"]
+  }
+}

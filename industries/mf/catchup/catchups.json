@@ -1,0 +1,7 @@
+{
+  "mf_supply_sv": {
+    "label": "Supply chain semantic view",
+    "detail": "MF_SUPPLY_SV, the semantic view MF-SC1 builds (a few seconds)",
+    "modules": ["MF-SC1"]
+  }
+}

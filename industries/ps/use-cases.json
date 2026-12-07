@@ -1,0 +1,113 @@
+[
+  {
+    "id": "ps-close-duty-gap",
+    "title": "Close the duty gap at the border",
+    "business": "Border and revenue",
+    "question": "How much duty is being lost to under-declared loads, where, and which individual loads should an officer examine first?",
+    "outcome": "One shared duty-gap definition by port, commodity and importer, and a ranked list of unexamined loads with the decision left to the officer.",
+    "roles": [
+      "Data Analyst",
+      "Frontline Officer"
+    ],
+    "steps": [
+      {
+        "code": "PS-C0",
+        "why": "See freight, companies and case records by agency."
+      },
+      {
+        "code": "PS-DA1",
+        "why": "Define the duty gap once in a semantic view."
+      },
+      {
+        "code": "PS-FO1",
+        "why": "Train a risk model on past examinations and rank November's loads."
+      }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "ps-border-revenue-answers",
+    "title": "Answers on duty and ports for officers",
+    "business": "Border and revenue",
+    "question": "Can an officer ask about duty and ports, or profile one company across agencies, without raising a request to the analysts?",
+    "outcome": "A border and revenue assistant that answers from the shared definition and profiles single companies as indicators for review.",
+    "roles": [
+      "Data Analyst",
+      "AI Builder"
+    ],
+    "steps": [
+      {
+        "code": "PS-DA1",
+        "why": "Define the duty gap once in a semantic view."
+      },
+      {
+        "code": "PS-AI1",
+        "why": "Build the assistant on the semantic view and a company profile."
+      }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "ps-hidden-network",
+    "title": "Follow a van to the network behind it",
+    "business": "Every agency",
+    "question": "Which people, companies, handsets and addresses connect to a vehicle seen near the coast at night, across agencies that each hold a piece?",
+    "outcome": "Notes found by meaning, a six-hop network around the van, and the travel applications and agency cases that touch it.",
+    "roles": [
+      "Investigator"
+    ],
+    "steps": [
+      {
+        "code": "PS-C0",
+        "why": "See who holds which case records."
+      },
+      {
+        "code": "PS-INV1",
+        "why": "Search the notes, follow shared handsets and vehicles, and check the cases."
+      }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "ps-need-to-know",
+    "title": "Share one case register on a need-to-know basis",
+    "business": "Every agency",
+    "question": "Can agencies work from one case register while each sees only the cases and names it needs to?",
+    "outcome": "A governed case register with row access by agency and masked names and dates of birth on sensitive records.",
+    "roles": [
+      "Governance"
+    ],
+    "steps": [
+      {
+        "code": "PS-C0",
+        "why": "See who holds which case records."
+      },
+      {
+        "code": "PS-GOV1",
+        "why": "Apply row access by agency and masking, then view as a Trading Standards officer."
+      }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "ps-flood-priority",
+    "title": "Protect the most vulnerable flood communities first",
+    "business": "Local government",
+    "question": "Which neighbourhoods face high flood risk with no defences, many vulnerable residents and no community flood plan?",
+    "outcome": "A priority list that combines risk and vulnerability, the councils with the most planning gaps, and a forum briefing written by AI.",
+    "roles": [
+      "Local Resilience"
+    ],
+    "steps": [
+      {
+        "code": "PS-C0",
+        "why": "See the flood areas and monthly warnings."
+      },
+      {
+        "code": "PS-DG1",
+        "why": "Rank neighbourhoods, find the planning gaps and brief the forum."
+      }
+    ],
+    "addedOn": "2026-12-07"
+  }
+]

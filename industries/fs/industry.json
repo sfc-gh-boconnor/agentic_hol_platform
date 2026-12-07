@@ -1,0 +1,35 @@
+{
+  "id": "fs",
+  "title": "Banking and Financial Services",
+  "summary": "Retail and corporate banking: payments operations, client 360, attrition, fraud and financial crime, model risk and conduct regulation.",
+  "codePrefix": "",
+  "business": ["Retail", "Corporate", "Every business"],
+  "accent": "#11567F",
+  "tracks": {
+    "de": "Data Engineer",
+    "da": "Data Analyst",
+    "ds": "Data Scientist",
+    "ops": "Payments Ops",
+    "ai": "AI Builder",
+    "app": "App Builder",
+    "gov": "Governance"
+  },
+  "paths": {
+    "core": [
+      ["core/C0_README.md", "core/C0_tour_data_estate.sql"],
+      ["core/C1_README.md", "core/C1_explore_iceberg.sql"]
+    ],
+    "talkingPoints": "core/C2_data_product_tour.md",
+    "architecture": "core/architecture.json",
+    "pathways": "core/pathways.json",
+    "vignettes": "vignettes",
+    "catchups": "setup/catchup",
+    "useCases": "lab-companion/lib/use-cases.json",
+    "checks": "lab-companion/lib/checks.ts"
+  },
+  "install": {
+    "note": "Banking still uses the original setup scripts (01-10c, 12a-12g) until it moves to industries/fs/generate; measured times come from the Banking HOL",
+    "minutes": null,
+    "aiCalls": null
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "ps",
+  "title": "UK Public Sector",
+  "summary": "Border, revenue and local resilience: the duty gap at the border, hidden networks across agencies, freight risk scoring where the officer decides, need-to-know governance and flood-vulnerable communities. All data is synthetic.",
+  "codePrefix": "PS-",
+  "business": [
+    "Border and revenue",
+    "Local government",
+    "Every agency"
+  ],
+  "accent": "#1D70B8",
+  "tracks": {
+    "da": "Data Analyst",
+    "inv": "Investigator",
+    "fo": "Frontline Officer",
+    "ai": "AI Builder",
+    "gov": "Governance",
+    "dg": "Local Resilience"
+  },
+  "dataProducts": [
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_PORTS",
+      "grain": "one row per port of entry",
+      "rows": 8,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_PERSONS",
+      "grain": "one row per synthetic person",
+      "rows": 5000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_ORGANISATIONS",
+      "grain": "one row per invented company",
+      "rows": 400,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_ADDRESSES",
+      "grain": "one row per invented address",
+      "rows": 2404,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_PHONES",
+      "grain": "one row per handset reference",
+      "rows": 5005,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_VEHICLES",
+      "grain": "one row per synthetic vehicle",
+      "rows": 1503,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_ENTITY_LINKS",
+      "grain": "one row per link between two entities",
+      "rows": 12523,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_NETWORK_KEY",
+      "grain": "answer key: entities in the planted networks",
+      "rows": 51,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_CONSIGNMENTS",
+      "grain": "one row per freight consignment",
+      "rows": 200000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_TRAVEL_APPLICATIONS",
+      "grain": "one row per travel authorisation application",
+      "rows": 40000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_CASES",
+      "grain": "one row per agency case record",
+      "rows": 3630,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_FLOOD_AREAS",
+      "grain": "one row per neighbourhood",
+      "rows": 1200,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_FLOOD_WARNINGS",
+      "grain": "one row per neighbourhood per month",
+      "rows": 28800,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_INTEL_NOTES",
+      "grain": "one row per officer note (AI written)",
+      "rows": 400,
+      "generator": "generate/02_ai_text.sql"
+    },
+    {
+      "schema": "PUBLIC_SECTOR",
+      "table": "PS_EXAMINATION_KEY",
+      "grain": "one examination record PDF per row",
+      "rows": 100,
+      "generator": "generate/03_assets.sql"
+    }
+  ],
+  "aiText": [
+    {
+      "table": "PS_INTEL_NOTES",
+      "rows": 400,
+      "model": "claude-sonnet-4-5",
+      "generator": "generate/02_ai_text.sql"
+    }
+  ],
+  "assets": [
+    {
+      "stage": "AIHOL.PUBLIC_SECTOR.PS_EXAMINATION_RECORDS",
+      "kind": "freight examination record",
+      "count": 100,
+      "generator": "generate/03_assets.sql"
+    }
+  ],
+  "externalLinks": [],
+  "install": {
+    "steps": [
+      {
+        "name": "Public sector: people, companies, consignments, links, cases, flood areas",
+        "script": "generate/01_tables.sql"
+      },
+      {
+        "name": "Public sector: officer intelligence notes written by AI",
+        "script": "generate/02_ai_text.sql"
+      },
+      {
+        "name": "Public sector: freight examination record PDFs",
+        "script": "generate/03_assets.sql"
+      },
+      {
+        "name": "Public sector: attendee access",
+        "script": "generate/04_serve.sql"
+      }
+    ],
+    "minutes": 1.2,
+    "aiCalls": 400,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: whole install 75 s (tables, 400 AI notes, 100 examination PDFs, grants)"
+  }
+}

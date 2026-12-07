@@ -1,0 +1,103 @@
+{
+  "id": "rt",
+  "title": "Retail and Consumer Goods",
+  "summary": "Stores and online: shopper loyalty, store performance, product reviews and customer voice, lapsing customers and governed shopper data.",
+  "codePrefix": "RT-",
+  "business": [
+    "Stores",
+    "Online",
+    "Every business"
+  ],
+  "accent": "#29B5E8",
+  "tracks": {
+    "da": "Data Analyst",
+    "ds": "Data Scientist",
+    "ai": "AI Builder",
+    "gov": "Governance"
+  },
+  "dataProducts": [
+    {
+      "schema": "RETAIL_SHOP",
+      "table": "RT_CUSTOMERS",
+      "grain": "one row per loyalty member",
+      "rows": 20000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "RETAIL_SHOP",
+      "table": "RT_STORES",
+      "grain": "one row per store",
+      "rows": 60,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "RETAIL_SHOP",
+      "table": "RT_PRODUCTS",
+      "grain": "one row per product",
+      "rows": 800,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "RETAIL_SHOP",
+      "table": "RT_ORDERS",
+      "grain": "one row per basket",
+      "rows": 400000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "RETAIL_SHOP",
+      "table": "RT_REVIEWS",
+      "grain": "one row per product review (AI written)",
+      "rows": 600,
+      "generator": "generate/02_ai_text.sql"
+    },
+    {
+      "schema": "RETAIL_SHOP",
+      "table": "RT_RECEIPTS",
+      "grain": "one PNG receipt per sampled basket",
+      "rows": 120,
+      "generator": "generate/03_assets.sql"
+    }
+  ],
+  "aiText": [
+    {
+      "table": "RT_REVIEWS",
+      "rows": 600,
+      "model": "claude-sonnet-4-5",
+      "generator": "generate/02_ai_text.sql"
+    }
+  ],
+  "assets": [
+    {
+      "stage": "AIHOL.RETAIL_SHOP.RT_RECEIPTS",
+      "kind": "receipt",
+      "count": 120,
+      "generator": "generate/03_assets.sql"
+    }
+  ],
+  "externalLinks": [],
+  "install": {
+    "steps": [
+      {
+        "name": "Retail: shoppers, stores, products, baskets",
+        "script": "generate/01_tables.sql"
+      },
+      {
+        "name": "Retail: product reviews written by AI",
+        "script": "generate/02_ai_text.sql"
+      },
+      {
+        "name": "Retail: receipt images",
+        "script": "generate/03_assets.sql"
+      },
+      {
+        "name": "Retail: attendee access",
+        "script": "generate/04_serve.sql"
+      }
+    ],
+    "minutes": 1.3,
+    "aiCalls": 600,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 21 s, AI reviews 26 s, receipt images 22 s, grants 3 s"
+  }
+}

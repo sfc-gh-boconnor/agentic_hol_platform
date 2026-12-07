@@ -1,0 +1,7 @@
+{
+  "ps_border_sv": {
+    "label": "Border revenue semantic view",
+    "detail": "PS_BORDER_REVENUE_SV, the semantic view PS-DA1 builds (a few seconds)",
+    "modules": ["PS-DA1"]
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "hc-safer-discharge",
+    "title": "Cut avoidable readmissions after discharge",
+    "business": "Hospital care",
+    "question": "Which patients are most likely to come back as an emergency within 30 days, and what follow-up have they been given?",
+    "outcome": "A readmission probability for every discharge, the pattern that drives it, and each patient's follow-up plan read from the discharge summary.",
+    "roles": ["Data Scientist", "Clinical Analyst"],
+    "steps": [
+      { "code": "HC-C0", "why": "See admissions, length of stay and readmission by age band." },
+      { "code": "HC-DS1", "why": "Build features, train a classification model and score every discharge." },
+      { "code": "HC-CA1", "why": "Read the follow-up plan from every discharge summary with AI SQL." }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "hc-bed-flow-answers",
+    "title": "Answers on bed pressure for site managers",
+    "business": "Hospital care",
+    "question": "Can a site manager see which wards are full, and look up a single stay, without raising a ticket?",
+    "outcome": "One trusted definition of bed occupancy, length of stay and readmission in a semantic view, and an agent that answers flow questions and looks up admissions.",
+    "roles": ["Operations Manager", "AI Builder"],
+    "steps": [
+      { "code": "HC-OPS1", "why": "Define occupancy, length of stay and readmission once in a semantic view." },
+      { "code": "HC-AI1", "why": "Build a patient flow assistant on the semantic view and an admission lookup." }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "hc-community-follow-up",
+    "title": "Hand over discharges safely to community teams",
+    "business": "Community care",
+    "question": "Which discharged patients need a district nurse, a falls clinic or a medication review, and can only their own care team see them?",
+    "outcome": "A community follow-up worklist read from discharge summaries, triaged referral letters, and patient data masked and limited to each care team.",
+    "roles": ["Clinical Analyst", "Information Governance"],
+    "steps": [
+      { "code": "HC-CA1", "why": "Read follow-up plans and referral letters into worklists with AI SQL." },
+      { "code": "HC-GOV1", "why": "Mask identifiers and give each care team only its own patients." }
+    ],
+    "addedOn": "2026-12-07"
+  }
+]

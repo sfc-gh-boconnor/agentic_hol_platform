@@ -1,0 +1,7 @@
+{
+  "tc_network_sv": {
+    "label": "Network alerts and semantic view",
+    "detail": "TC_SITE_ALERTS and TC_NETWORK_SV, what TC-NO1 builds (about 10 seconds)",
+    "modules": ["TC-NO1"]
+  }
+}

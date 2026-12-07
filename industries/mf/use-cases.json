@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mf-planned-not-broken",
+    "title": "Fix machines in a planned stop, not a breakdown",
+    "business": "Plant operations",
+    "question": "Which machines will fail in the next week, and what do the technicians' notes say keeps breaking?",
+    "outcome": "A failure probability for every machine from its sensor drift, and every technician note classified so recurring faults and early warnings are visible.",
+    "roles": ["Reliability Engineer", "Data Analyst"],
+    "steps": [
+      { "code": "MF-C0", "why": "See machines, sensors, failures and what downtime costs each plant." },
+      { "code": "MF-RE1", "why": "Build features, train a classification model and score every machine." },
+      { "code": "MF-DA1", "why": "Classify technician notes with AI SQL and find faults caught early." }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "mf-late-suppliers",
+    "title": "Act on the suppliers making you late",
+    "business": "Supply chain",
+    "question": "Which suppliers deliver late, is it getting worse, and can analysts see that without seeing contract terms?",
+    "outcome": "One definition of late delivery in a semantic view, the suppliers that collapsed since August named, and supplier commercial data masked by role.",
+    "roles": ["Supply Chain Analyst", "Governance"],
+    "steps": [
+      { "code": "MF-SC1", "why": "Define late deliveries and spend once in a semantic view." },
+      { "code": "MF-GOV1", "why": "Mask contacts and contract values and hide NDA suppliers." }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "mf-plant-assistant",
+    "title": "Answers for plant managers in plain English",
+    "business": "Every business",
+    "question": "Can a plant manager ask about late suppliers or one machine's condition without raising a ticket?",
+    "outcome": "A plant assistant agent that answers supplier questions from the semantic view and checks a machine's readings and inspection report.",
+    "roles": ["Supply Chain Analyst", "AI Builder"],
+    "steps": [
+      { "code": "MF-SC1", "why": "Define late deliveries once in a semantic view." },
+      { "code": "MF-AI1", "why": "Read inspection PDFs with AI and build an agent on the semantic view." }
+    ],
+    "addedOn": "2026-12-07"
+  }
+]

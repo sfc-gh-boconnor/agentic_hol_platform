@@ -1,0 +1,42 @@
+[
+  {
+    "id": "rt-review-fixes",
+    "title": "Fix the products shoppers complain about",
+    "business": "Every business",
+    "question": "Which products are driving bad reviews, and what exactly is wrong with them?",
+    "outcome": "Every review scored for sentiment and topic, and a ranked list of products to fix, each with the reason in shoppers' own words.",
+    "roles": ["Data Analyst"],
+    "steps": [
+      { "code": "RT-C0", "why": "See the reviews beside the products and baskets they belong to." },
+      { "code": "RT-DA1", "why": "Score every review once with AI SQL and rank the products to fix." }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "rt-win-back",
+    "title": "Win back shoppers before they lapse",
+    "business": "Every business",
+    "question": "Which loyalty members are about to stop shopping, and which of them can we legally contact?",
+    "outcome": "A lapse probability for every member, a model that explains what gives them away, and a win-back list limited to members who consented.",
+    "roles": ["Data Scientist", "Governance"],
+    "steps": [
+      { "code": "RT-C0", "why": "Understand members, baskets and channels." },
+      { "code": "RT-DS1", "why": "Build features, train a classification model and score every member." },
+      { "code": "RT-GOV1", "why": "Make sure only consenting members ever reach the marketing list." }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "rt-store-manager-answers",
+    "title": "Answers for store managers in plain English",
+    "business": "Stores",
+    "question": "Can a store manager get sales answers and check a disputed receipt without raising a ticket?",
+    "outcome": "One trusted definition of sales in a semantic view, and a store assistant agent that answers sales questions and reads receipt images.",
+    "roles": ["Data Analyst", "AI Builder"],
+    "steps": [
+      { "code": "RT-DA2", "why": "Define sales, baskets and members once in a semantic view." },
+      { "code": "RT-AI1", "why": "Read receipts with AI and build an agent on the semantic view." }
+    ],
+    "addedOn": "2026-12-07"
+  }
+]

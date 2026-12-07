@@ -1,0 +1,7 @@
+{
+  "hc_patient_flow_sv": {
+    "label": "Patient flow semantic view",
+    "detail": "HC_PATIENT_FLOW_SV, the semantic view HC-OPS1 builds (a few seconds)",
+    "modules": ["HC-OPS1"]
+  }
+}

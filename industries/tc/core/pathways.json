@@ -1,0 +1,22 @@
+{
+  "Network Operations": {
+    "blurb": "Spot the cell sites that are about to fail from their own KPIs, and give the business one definition of network health.",
+    "modules": ["TC-C0", "TC-NO1"]
+  },
+  "Data Scientist": {
+    "blurb": "Find the subscribers about to leave, and show the mix of poor coverage and price rises that gives them away.",
+    "modules": ["TC-C0", "TC-DS1"]
+  },
+  "Customer Experience": {
+    "blurb": "Read every call for sentiment, reason, intent to leave and vulnerability, and check disputed bills with AI.",
+    "modules": ["TC-C0", "TC-CX1"]
+  },
+  "AI Builder": {
+    "blurb": "Build a network assistant that answers network questions and reports on any cell site, on the same governed data.",
+    "modules": ["TC-C0", "TC-NO1", "TC-AI1"]
+  },
+  "Governance": {
+    "blurb": "Let analysts work with subscriber data without seeing personal details, and prove marketing only reaches customers who consented.",
+    "modules": ["TC-C0", "TC-GOV1"]
+  }
+}

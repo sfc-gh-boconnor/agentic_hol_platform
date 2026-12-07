@@ -1,0 +1,21 @@
+{
+  "lanes": [
+    { "lane": "Sources", "icon": "Download", "summary": "Generated at install, never shipped as files", "items": [
+      { "name": "Loyalty members", "detail": "20,000 synthetic shoppers", "modules": ["RT-C0"] },
+      { "name": "Baskets", "detail": "400,000 store and online orders", "modules": ["RT-C0", "RT-DS1"] },
+      { "name": "Reviews and receipts", "detail": "AI-written reviews, receipt images", "modules": ["RT-DA1", "RT-AI1"] }
+    ] },
+    { "lane": "Understand", "icon": "Sparkles", "summary": "AI SQL on text and images", "items": [
+      { "name": "Review insights", "detail": "sentiment, topic and issues per review", "modules": ["RT-DA1"] },
+      { "name": "Receipt fields", "detail": "store, total and items read from images", "modules": ["RT-AI1"] }
+    ] },
+    { "lane": "Serve", "icon": "BarChart3", "summary": "One definition of sales", "items": [
+      { "name": "Semantic view", "detail": "sales, baskets, members by store and channel", "modules": ["RT-DA2"] },
+      { "name": "Lapsing members", "detail": "a model scores who is about to stop shopping", "modules": ["RT-DS1"] }
+    ] },
+    { "lane": "Act", "icon": "Bot", "summary": "Answers for store and marketing teams", "items": [
+      { "name": "Store assistant agent", "detail": "sales questions and receipt checks in plain English", "modules": ["RT-AI1"] }
+    ] }
+  ],
+  "governance": { "name": "Shopper data protected by role", "icon": "ShieldCheck", "detail": "contact details masked for analysts, consent respected for marketing", "modules": ["RT-GOV1"] }
+}

@@ -1,0 +1,24 @@
+{
+  "lanes": [
+    { "lane": "Sources", "icon": "Download", "summary": "Generated at install, never shipped as files", "items": [
+      { "name": "Freight and companies", "detail": "200,000 consignments, 400 companies, 8 ports", "modules": ["PS-C0", "PS-DA1", "PS-FO1"] },
+      { "name": "Agencies and links", "detail": "case records, travel applications and the links between people, handsets, vehicles and addresses", "modules": ["PS-INV1", "PS-GOV1"] },
+      { "name": "Notes and records", "detail": "AI-written officer notes, examination record PDFs", "modules": ["PS-INV1", "PS-FO1"] },
+      { "name": "Flood areas", "detail": "1,200 neighbourhoods and monthly flood warnings", "modules": ["PS-DG1"] }
+    ] },
+    { "lane": "Understand", "icon": "Sparkles", "summary": "Search and AI SQL on text and documents", "items": [
+      { "name": "Intelligence search", "detail": "find notes by meaning, not keyword", "modules": ["PS-INV1"] },
+      { "name": "Record extraction", "detail": "weights and outcomes read from PDFs", "modules": ["PS-FO1"] },
+      { "name": "Network walk", "detail": "everything within six hops of one van", "modules": ["PS-INV1"] }
+    ] },
+    { "lane": "Serve", "icon": "BarChart3", "summary": "One definition, one ranked list", "items": [
+      { "name": "Semantic view", "detail": "duty gap by port, commodity and importer", "modules": ["PS-DA1"] },
+      { "name": "Freight risk score", "detail": "ranks unexamined loads for an officer", "modules": ["PS-FO1"] },
+      { "name": "Flood priority", "detail": "risk times vulnerability, with planning gaps flagged", "modules": ["PS-DG1"] }
+    ] },
+    { "lane": "Act", "icon": "Bot", "summary": "Answers for officers and analysts", "items": [
+      { "name": "Border and revenue assistant", "detail": "duty-gap questions and single company profiles", "modules": ["PS-AI1"] }
+    ] }
+  ],
+  "governance": { "name": "Need to know by agency", "icon": "ShieldCheck", "detail": "each agency sees its own cases, names and dates of birth masked on sensitive records, AI recommends and the officer decides", "modules": ["PS-GOV1"] }
+}

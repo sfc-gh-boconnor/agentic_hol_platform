@@ -1,0 +1,43 @@
+[
+  {
+    "id": "tc-prevent-outages",
+    "title": "Fix cell sites before customers notice",
+    "business": "Network",
+    "question": "Which cell sites are degrading towards an outage, and can the network team ask about them in plain English?",
+    "outcome": "An alert for every site whose dropped calls climb against its own baseline, about 2.5 days before it fails, and a network assistant that answers on one definition of network health.",
+    "roles": ["Network Operations", "AI Builder"],
+    "steps": [
+      { "code": "TC-C0", "why": "See the sites, hourly KPIs and outages together." },
+      { "code": "TC-NO1", "why": "Flag degrading sites, measure the warning they give and define network health once." },
+      { "code": "TC-AI1", "why": "Build an agent on the semantic view with a site health tool." }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "tc-stop-churn",
+    "title": "Keep the customers about to leave",
+    "business": "Consumer",
+    "question": "Which subscribers are about to leave, why, and which of them can we legally contact?",
+    "outcome": "A churn probability for every subscriber, the poor-coverage and price-rise mix that drives it, and a retention list limited to customers who consented.",
+    "roles": ["Data Scientist", "Governance"],
+    "steps": [
+      { "code": "TC-C0", "why": "Understand subscribers, plans, usage and churn." },
+      { "code": "TC-DS1", "why": "Build features, train a classification model and score every subscriber." },
+      { "code": "TC-GOV1", "why": "Make sure only consenting customers ever reach the retention list." }
+    ],
+    "addedOn": "2026-12-07"
+  },
+  {
+    "id": "tc-voice-of-customer",
+    "title": "Hear every call, look after vulnerable customers",
+    "business": "Every business",
+    "question": "Why are customers calling, who is thinking of leaving, and who needs extra care?",
+    "outcome": "Every call scored for sentiment, reason, intent to leave and vulnerability with AI SQL, and disputed bills checked against billing.",
+    "roles": ["Customer Experience"],
+    "steps": [
+      { "code": "TC-C0", "why": "See the transcripts beside the tickets and subscribers they belong to." },
+      { "code": "TC-CX1", "why": "Score every call once with AI SQL and read the bill PDFs." }
+    ],
+    "addedOn": "2026-12-07"
+  }
+]

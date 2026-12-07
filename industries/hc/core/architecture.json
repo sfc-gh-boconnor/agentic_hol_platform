@@ -1,0 +1,21 @@
+{
+  "lanes": [
+    { "lane": "Sources", "icon": "Download", "summary": "Generated at install, never shipped as files", "items": [
+      { "name": "Patients and admissions", "detail": "30,000 synthetic patients, 120,000 admissions", "modules": ["HC-C0", "HC-DS1"] },
+      { "name": "Beds and clinics", "detail": "daily ward census, 150,000 outpatient appointments", "modules": ["HC-C0", "HC-OPS1"] },
+      { "name": "Letters", "detail": "AI-written discharge summaries, GP referral PDFs", "modules": ["HC-CA1"] }
+    ] },
+    { "lane": "Understand", "icon": "Sparkles", "summary": "AI SQL on clinical letters", "items": [
+      { "name": "Discharge insights", "detail": "follow-up plan, conditions and actions per summary", "modules": ["HC-CA1"] },
+      { "name": "Referral triage", "detail": "urgency and specialty read from PDFs", "modules": ["HC-CA1"] }
+    ] },
+    { "lane": "Serve", "icon": "BarChart3", "summary": "One definition of patient flow", "items": [
+      { "name": "Semantic view", "detail": "occupancy, length of stay, readmission by ward and month", "modules": ["HC-OPS1"] },
+      { "name": "Readmission risk", "detail": "a model scores who may come back within 30 days", "modules": ["HC-DS1"] }
+    ] },
+    { "lane": "Act", "icon": "Bot", "summary": "Answers for site and bed managers", "items": [
+      { "name": "Patient flow assistant", "detail": "flow questions and single admissions in plain English", "modules": ["HC-AI1"] }
+    ] }
+  ],
+  "governance": { "name": "Patient data protected by role and care team", "icon": "ShieldCheck", "detail": "identifiers masked, each care team sees only its own patients (UK GDPR special category data)", "modules": ["HC-GOV1"] }
+}

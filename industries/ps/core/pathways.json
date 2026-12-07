@@ -1,0 +1,26 @@
+{
+  "Data Analyst": {
+    "blurb": "Put one trusted number on the duty gap by port, commodity and importer, and ask it in plain English.",
+    "modules": ["PS-C0", "PS-DA1"]
+  },
+  "Investigator": {
+    "blurb": "Search officer notes by meaning, then follow shared handsets and vehicles across agencies to the network behind a van sighting.",
+    "modules": ["PS-C0", "PS-INV1"]
+  },
+  "Frontline Officer": {
+    "blurb": "Rank the loads most worth examining, read examination records with AI, and keep the decision with the officer.",
+    "modules": ["PS-C0", "PS-FO1"]
+  },
+  "AI Builder": {
+    "blurb": "Build a border and revenue assistant that answers duty-gap questions and profiles one company across agencies.",
+    "modules": ["PS-C0", "PS-DA1", "PS-AI1"]
+  },
+  "Governance": {
+    "blurb": "Share case records across the taskforce while each agency sees only what it needs to know, and names are masked on sensitive cases.",
+    "modules": ["PS-C0", "PS-GOV1"]
+  },
+  "Local Resilience": {
+    "blurb": "Find the flood-prone, highly vulnerable neighbourhoods with no defences and no community plan, and brief the forum.",
+    "modules": ["PS-C0", "PS-DG1"]
+  }
+}

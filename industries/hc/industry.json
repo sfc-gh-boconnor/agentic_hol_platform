@@ -1,0 +1,125 @@
+{
+  "id": "hc",
+  "title": "Healthcare and Life Sciences",
+  "summary": "An invented hospital trust and its community care: bed occupancy and patient flow, 30-day readmissions, discharge summaries and referral letters, and protected patient data. Every patient is synthetic.",
+  "codePrefix": "HC-",
+  "business": [
+    "Hospital care",
+    "Community care",
+    "Every business"
+  ],
+  "accent": "#005EB8",
+  "tracks": {
+    "ops": "Operations Manager",
+    "ds": "Data Scientist",
+    "ca": "Clinical Analyst",
+    "ai": "AI Builder",
+    "gov": "Information Governance"
+  },
+  "dataProducts": [
+    {
+      "schema": "HEALTHCARE",
+      "table": "HC_HOSPITALS",
+      "grain": "one row per hospital",
+      "rows": 5,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "HEALTHCARE",
+      "table": "HC_WARDS",
+      "grain": "one row per ward, with beds",
+      "rows": 50,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "HEALTHCARE",
+      "table": "HC_PATIENTS",
+      "grain": "one row per synthetic patient",
+      "rows": 30000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "HEALTHCARE",
+      "table": "HC_PATIENT_CONDITIONS",
+      "grain": "one row per patient per long-term condition",
+      "rows": 75973,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "HEALTHCARE",
+      "table": "HC_ADMISSIONS",
+      "grain": "one row per admission, with discharge and 30-day readmission",
+      "rows": 120000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "HEALTHCARE",
+      "table": "HC_BED_OCCUPANCY",
+      "grain": "one row per ward per day (midnight census)",
+      "rows": 33400,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "HEALTHCARE",
+      "table": "HC_OUTPATIENT_APPOINTMENTS",
+      "grain": "one row per outpatient appointment",
+      "rows": 150000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "HEALTHCARE",
+      "table": "HC_DISCHARGE_SUMMARIES",
+      "grain": "one row per discharge summary (AI written)",
+      "rows": 400,
+      "generator": "generate/02_ai_text.sql"
+    },
+    {
+      "schema": "HEALTHCARE",
+      "table": "HC_REFERRAL_KEY",
+      "grain": "one PDF GP referral letter per row",
+      "rows": 100,
+      "generator": "generate/03_assets.sql"
+    }
+  ],
+  "aiText": [
+    {
+      "table": "HC_DISCHARGE_SUMMARIES",
+      "rows": 400,
+      "model": "claude-sonnet-4-5",
+      "generator": "generate/02_ai_text.sql"
+    }
+  ],
+  "assets": [
+    {
+      "stage": "AIHOL.HEALTHCARE.HC_REFERRALS",
+      "kind": "referral letter",
+      "count": 100,
+      "generator": "generate/03_assets.sql"
+    }
+  ],
+  "externalLinks": [],
+  "install": {
+    "steps": [
+      {
+        "name": "Healthcare: hospitals, wards, patients, admissions, beds, clinics",
+        "script": "generate/01_tables.sql"
+      },
+      {
+        "name": "Healthcare: discharge summaries written by AI",
+        "script": "generate/02_ai_text.sql"
+      },
+      {
+        "name": "Healthcare: GP referral letters",
+        "script": "generate/03_assets.sql"
+      },
+      {
+        "name": "Healthcare: attendee access",
+        "script": "generate/04_serve.sql"
+      }
+    ],
+    "minutes": 1.2,
+    "aiCalls": 400,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 28 s, AI discharge summaries 21 s, referral PDFs 15 s, grants 4 s"
+  }
+}

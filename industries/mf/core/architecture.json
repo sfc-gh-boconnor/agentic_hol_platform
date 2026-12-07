@@ -1,0 +1,21 @@
+{
+  "lanes": [
+    { "lane": "Sources", "icon": "Download", "summary": "Generated at install, never shipped as files", "items": [
+      { "name": "Machines and sensors", "detail": "300 machines, 54,000 daily readings, failures", "modules": ["MF-C0", "MF-RE1"] },
+      { "name": "Suppliers and orders", "detail": "40 suppliers, 600 parts, 30,000 purchase orders", "modules": ["MF-C0", "MF-SC1"] },
+      { "name": "Notes and inspections", "detail": "AI-written technician notes, inspection report PDFs", "modules": ["MF-DA1", "MF-AI1"] }
+    ] },
+    { "lane": "Understand", "icon": "Sparkles", "summary": "AI SQL on text and documents", "items": [
+      { "name": "Note insights", "detail": "issue and early warning per technician note", "modules": ["MF-DA1"] },
+      { "name": "Inspection fields", "detail": "machine, rating and vibration read from PDFs", "modules": ["MF-AI1"] }
+    ] },
+    { "lane": "Serve", "icon": "BarChart3", "summary": "One definition of late", "items": [
+      { "name": "Supply chain semantic view", "detail": "late rate, on-time rate and spend by supplier", "modules": ["MF-SC1"] },
+      { "name": "Failure risk", "detail": "a model scores which machines fail next week", "modules": ["MF-RE1"] }
+    ] },
+    { "lane": "Act", "icon": "Bot", "summary": "Answers for plant and procurement teams", "items": [
+      { "name": "Plant assistant agent", "detail": "supplier questions and machine checks in plain English", "modules": ["MF-AI1"] }
+    ] }
+  ],
+  "governance": { "name": "Supplier data protected by role", "icon": "ShieldCheck", "detail": "contacts and contract values masked, NDA suppliers hidden", "modules": ["MF-GOV1"] }
+}
