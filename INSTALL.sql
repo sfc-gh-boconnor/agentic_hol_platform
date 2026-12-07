@@ -37,7 +37,21 @@ CREATE GIT REPOSITORY IF NOT EXISTS AIHOL_SETUP.PUBLIC.HOL_REPO
     ORIGIN = 'https://github.com/sfc-gh-boconnor/agentic_hol_platform.git'
     COMMENT = 'Agentic HOL Platform source';
 
+
+-- The banking pack's prebuilt data files live in their own repo (the platform repo holds no data)
+EXECUTE IMMEDIATE $$
+BEGIN
+    CREATE GIT REPOSITORY IF NOT EXISTS AIHOL_SETUP.PUBLIC.DATA_REPO
+        API_INTEGRATION = AIHOL_GITHUB
+        ORIGIN = 'https://github.com/sfc-gh-boconnor/agentic_hol_data.git'
+        COMMENT = 'Agentic HOL banking data files';
+EXCEPTION WHEN OTHER THEN
+    NULL;
+END;
+$$;
+
 ALTER GIT REPOSITORY AIHOL_SETUP.PUBLIC.HOL_REPO FETCH;
+ALTER GIT REPOSITORY AIHOL_SETUP.PUBLIC.DATA_REPO FETCH;
 
 -- -----------------------------------------------------
 -- 2. Roles, warehouse, database and the setup procedures

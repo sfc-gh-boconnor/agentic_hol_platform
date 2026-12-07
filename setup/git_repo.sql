@@ -34,7 +34,23 @@ EXCEPTION WHEN OTHER THEN
 END;
 $$;
 
+
+-- The banking pack's prebuilt data files live in their own repo (the platform repo holds no data)
+EXECUTE IMMEDIATE $$
+BEGIN
+    CREATE GIT REPOSITORY IF NOT EXISTS AIHOL_SETUP.PUBLIC.DATA_REPO
+        API_INTEGRATION = AIHOL_GITHUB
+        ORIGIN = 'https://github.com/sfc-gh-boconnor/agentic_hol_data.git'
+        COMMENT = 'Agentic HOL banking data files';
+EXCEPTION WHEN OTHER THEN
+    NULL;
+END;
+$$;
+
 ALTER GIT REPOSITORY AIHOL_SETUP.PUBLIC.HOL_REPO FETCH;
+ALTER GIT REPOSITORY AIHOL_SETUP.PUBLIC.DATA_REPO FETCH;
+
+GRANT READ ON GIT REPOSITORY AIHOL_SETUP.PUBLIC.DATA_REPO TO ROLE AIHOL_ADMIN;
 
 -- Attendees open a Workspace from this repo, and own the dbt project built from it
 GRANT USAGE ON INTEGRATION AIHOL_GITHUB TO ROLE AIHOL_PARTICIPANT;

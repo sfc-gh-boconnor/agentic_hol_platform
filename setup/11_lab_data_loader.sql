@@ -66,7 +66,8 @@ AS
 $$
 DECLARE
     run_id     VARCHAR DEFAULT UUID_STRING();
-    repo       VARCHAR DEFAULT '@AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/';
+    repo       VARCHAR DEFAULT '@AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/',
+    data_repo  VARCHAR DEFAULT '@AIHOL_SETUP.PUBLIC.DATA_REPO/branches/main/';
     scope_u    VARCHAR DEFAULT UPPER(COALESCE(SCOPE, 'ALL'));
     search     BOOLEAN DEFAULT INCLUDE_SEARCH;
     all_steps  ARRAY;
@@ -98,6 +99,7 @@ BEGIN
     -- [name, scopes, one SQL statement]; scripts run with EXECUTE IMMEDIATE FROM the repo
     all_steps := ARRAY_CONSTRUCT(
         ARRAY_CONSTRUCT('Fetch the lab repository',       'ALL,RETAIL,TEXT,DEMO,PROVISION,CONTENT', 'ALTER GIT REPOSITORY AIHOL_SETUP.PUBLIC.HOL_REPO FETCH'),
+        ARRAY_CONSTRUCT('Fetch the lab data repository',  'ALL,RETAIL,TEXT,DEMO,PROVISION', 'ALTER GIT REPOSITORY AIHOL_SETUP.PUBLIC.DATA_REPO FETCH'),
         -- CONTENT: the facilitator's Reload lab content button. CONTENT_PROVISION: a new account (setup/16)
         ARRAY_CONSTRUCT('Lab content, clips and search',  'CONTENT_PROVISION', 'EXECUTE IMMEDIATE FROM ' || repo || 'setup/16_content.sql'),
         ARRAY_CONSTRUCT('Load content, describe new clips', 'CONTENT',       'CALL AIHOL.CONTENT.LOAD_CONTENT()'),
@@ -106,14 +108,14 @@ BEGIN
         -- When it's done, the tasks PROVISION_DEMO (DEMO_PROVISION) and PROVISION_MODELS (MODELS) run side by side.
         ARRAY_CONSTRUCT('Corporate payments source data', 'ALL,PROVISION',   'EXECUTE IMMEDIATE FROM ' || repo || 'setup/01_seed_synthetic_data.sql'),
         ARRAY_CONSTRUCT('Publish sources as Iceberg',     'ALL,PROVISION',   'EXECUTE IMMEDIATE FROM ' || repo || 'setup/02_publish_iceberg.sql'),
-        ARRAY_CONSTRUCT('Copy branch travel times',       'ALL,PROVISION',   'COPY FILES INTO @AIHOL.RETAIL.ORS_SEED FROM ' || repo || 'data/retail/'),
+        ARRAY_CONSTRUCT('Copy branch travel times',       'ALL,PROVISION',   'COPY FILES INTO @AIHOL.RETAIL.ORS_SEED FROM ' || data_repo || 'data/retail/'),
         ARRAY_CONSTRUCT('Retail branch network (DA3)',    'ALL,PROVISION',   'EXECUTE IMMEDIATE FROM ' || repo || 'setup/07_retail_geo_seed.sql'),
         ARRAY_CONSTRUCT('Business banking customers (DA3)', 'ALL,PROVISION', 'EXECUTE IMMEDIATE FROM ' || repo || 'setup/07b_business_banking_seed.sql'),
         ARRAY_CONSTRUCT('Spark lab status feed (DE4)',   'ALL,PROVISION',   'EXECUTE IMMEDIATE FROM ' || repo || 'setup/07c_spark_lab_seed.sql'),
-        ARRAY_CONSTRUCT('Copy retail banking data',       'ALL,RETAIL,PROVISION', 'COPY FILES INTO @AIHOL.RETAIL.RB_SEED FROM ' || repo || 'data/retail_bank/ PATTERN = ''.*[.]csv[.]gz'''),
+        ARRAY_CONSTRUCT('Copy retail banking data',       'ALL,RETAIL,PROVISION', 'COPY FILES INTO @AIHOL.RETAIL.RB_SEED FROM ' || data_repo || 'data/retail_bank/ PATTERN = ''.*[.]csv[.]gz'''),
         ARRAY_CONSTRUCT('Retail banking tables',          'ALL,RETAIL,PROVISION', 'EXECUTE IMMEDIATE FROM ' || repo || 'setup/08_retail_bank_seed.sql'),
-        ARRAY_CONSTRUCT('Copy calls, emails and cases',   'ALL,RETAIL,TEXT,PROVISION', 'COPY FILES INTO @AIHOL.RETAIL.RB_SEED/text/ FROM ' || repo || 'data/retail_text/ PATTERN = ''.*rb_[a-z_]+[.]csv[.]gz'''),
-        ARRAY_CONSTRUCT('Copy fraud evidence files',      'ALL,RETAIL,TEXT,PROVISION', 'COPY FILES INTO @AIHOL.RETAIL.FINCRIME_EVIDENCE FROM ' || repo || 'data/retail_text/evidence/'),
+        ARRAY_CONSTRUCT('Copy calls, emails and cases',   'ALL,RETAIL,TEXT,PROVISION', 'COPY FILES INTO @AIHOL.RETAIL.RB_SEED/text/ FROM ' || data_repo || 'data/retail_text/ PATTERN = ''.*rb_[a-z_]+[.]csv[.]gz'''),
+        ARRAY_CONSTRUCT('Copy fraud evidence files',      'ALL,RETAIL,TEXT,PROVISION', 'COPY FILES INTO @AIHOL.RETAIL.FINCRIME_EVIDENCE FROM ' || data_repo || 'data/retail_text/evidence/'),
         ARRAY_CONSTRUCT('Text tables and ML schema',      'ALL,RETAIL,TEXT,PROVISION', 'EXECUTE IMMEDIATE FROM ' || repo || 'setup/10_retail_text_seed.sql'),
         ARRAY_CONSTRUCT('Cortex Search lab (AI5)',        'SEARCH',          'EXECUTE IMMEDIATE FROM ' || repo || 'setup/10b_search_lab.sql'),
         ARRAY_CONSTRUCT('Audit pack',                     'PROVISION',       'EXECUTE IMMEDIATE FROM ' || repo || 'setup/06_audit_pack.sql'),

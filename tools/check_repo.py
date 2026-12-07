@@ -4,7 +4,8 @@
   python3 tools/check_repo.py
 
 1. No data: no CSV/Parquet/media files, and no non-text file over 200 KB. Everything the lab
-   needs is generated in the account at install (industries/<id>/generate/).
+   needs is generated in the account at install (industries/<id>/generate/). The banking pack's prebuilt files live in
+   the separate repo sfc-gh-boconnor/agentic_hol_data (fetched as AIHOL_SETUP.PUBLIC.DATA_REPO).
 2. No secrets: no private keys, and no strings shaped like DataOps/GitHub tokens.
 3. No retired platform names (tools/rename_platform.py --check).
 Exit code 1 lists every problem.
