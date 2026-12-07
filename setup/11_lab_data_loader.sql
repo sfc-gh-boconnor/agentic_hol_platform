@@ -66,7 +66,7 @@ AS
 $$
 DECLARE
     run_id     VARCHAR DEFAULT UUID_STRING();
-    repo       VARCHAR DEFAULT '@AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/',
+    repo       VARCHAR DEFAULT '@AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/';
     data_repo  VARCHAR DEFAULT '@AIHOL_SETUP.PUBLIC.DATA_REPO/branches/main/';
     scope_u    VARCHAR DEFAULT UPPER(COALESCE(SCOPE, 'ALL'));
     search     BOOLEAN DEFAULT INCLUDE_SEARCH;
