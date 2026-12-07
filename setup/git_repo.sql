@@ -20,11 +20,19 @@ CREATE API INTEGRATION IF NOT EXISTS AIHOL_GITHUB
     ENABLED = TRUE
     COMMENT = 'Agentic HOL - read the public lab repository';
 
--- Change the URL here (and in INSTALL.sql) if the lab is published elsewhere
-CREATE GIT REPOSITORY IF NOT EXISTS AIHOL_SETUP.PUBLIC.HOL_REPO
-    API_INTEGRATION = AIHOL_GITHUB
-    ORIGIN = 'https://github.com/sfc-gh-boconnor/agentic_hol_platform.git'
-    COMMENT = 'Agentic HOL Platform source';
+-- Change the URL here (and in INSTALL.sql) if the lab is published elsewhere.
+-- A private repo is connected beforehand with a GIT_CREDENTIALS secret; the clone check then fails
+-- without credentials even though the repo exists, so a failure here is left for the FETCH to report.
+EXECUTE IMMEDIATE $$
+BEGIN
+    CREATE GIT REPOSITORY IF NOT EXISTS AIHOL_SETUP.PUBLIC.HOL_REPO
+        API_INTEGRATION = AIHOL_GITHUB
+        ORIGIN = 'https://github.com/sfc-gh-boconnor/agentic_hol_platform.git'
+        COMMENT = 'Agentic HOL Platform source';
+EXCEPTION WHEN OTHER THEN
+    NULL;
+END;
+$$;
 
 ALTER GIT REPOSITORY AIHOL_SETUP.PUBLIC.HOL_REPO FETCH;
 
