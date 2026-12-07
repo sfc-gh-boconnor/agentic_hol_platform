@@ -5,9 +5,8 @@ import { useQuery } from "@tanstack/react-query"
 import { ArrowRight, Database, KeyRound, ShieldCheck } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { DATA_PRODUCTS, JOIN_KEYS } from "@/lib/data-map"
 import { ArchitectureFlow } from "@/components/lab/architecture"
-import type { Architecture } from "@/lib/content"
+import type { Architecture, DataProduct, JoinKey } from "@/lib/content"
 
 const fmt = (n: number) => n.toLocaleString("en-GB")
 
@@ -25,7 +24,7 @@ function ModuleTags({ codes }: { codes: string[] }) {
 
 
 /** The Data map: architecture, every data product with live row counts, and the keys that join them. */
-export function DataMap({ architecture, titles }: { architecture: Architecture; titles: Record<string, string> }) {
+export function DataMap({ architecture, titles, products, joinKeys }: { architecture: Architecture; titles: Record<string, string>; products: DataProduct[]; joinKeys: JoinKey[] }) {
   const live = useQuery<{ counts: Record<string, number | null> }>({
     queryKey: ["data-map"],
     retry: 1,
@@ -59,7 +58,7 @@ export function DataMap({ architecture, titles }: { architecture: Architecture; 
           {live.isSuccess ? "Row counts are live from your account." : live.isError ? "Live counts unavailable: showing counts from a freshly built account." : "Loading live row counts..."}
         </p>
         <div className="grid gap-4 lg:grid-cols-2">
-          {DATA_PRODUCTS.map((p) => (
+          {products.map((p) => (
             <Card key={p.id} className="border-t-4 border-t-primary">
               <CardHeader>
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -98,6 +97,7 @@ export function DataMap({ architecture, titles }: { architecture: Architecture; 
         </div>
       </section>
 
+      {joinKeys.length > 0 && (
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2"><KeyRound className="h-4 w-4 text-primary" aria-hidden />Keys that join the data</CardTitle>
@@ -107,7 +107,7 @@ export function DataMap({ architecture, titles }: { architecture: Architecture; 
           <table className="w-full text-xs">
             <thead><tr className="border-b text-left"><th className="py-1.5 pr-2 font-semibold">From</th><th className="py-1.5 pr-2 font-semibold">To</th><th className="py-1.5 font-semibold">Gives you</th></tr></thead>
             <tbody>
-              {JOIN_KEYS.map((k) => (
+              {joinKeys.map((k) => (
                 <tr key={k.from} className="border-b last:border-0">
                   <td className="py-1.5 pr-2 font-mono">{k.from}</td>
                   <td className="py-1.5 pr-2 font-mono">{k.to}</td>
@@ -118,6 +118,7 @@ export function DataMap({ architecture, titles }: { architecture: Architecture; 
           </table>
         </CardContent>
       </Card>
+      )}
     </div>
   )
 }

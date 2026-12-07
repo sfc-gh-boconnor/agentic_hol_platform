@@ -30,7 +30,7 @@ const FILTERS = { all: "Everything", step: "Steps", clip: "Clips", module: "Modu
 const FACILITATOR_ONLY = new Set(["answer_key", "catchup"])
 const SELECT = "h-8 max-w-[14rem] rounded-md border bg-background px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
 
-const EXAMPLES = ["Where do I switch a map to H3 hexagons?", "Build an agent with a search tool", "Who left the bank and why"]
+const EXAMPLES = ["Where do I switch a map to H3 hexagons?", "Build an agent with a search tool", "Which modules use AI SQL on text?"]
 const QUESTIONS = ["How many modules are there?", "Which modules should a Data Scientist do, and how long do they take?", "Which modules use Cortex Search?"]
 
 function useDebounced<T>(value: T, ms: number) {

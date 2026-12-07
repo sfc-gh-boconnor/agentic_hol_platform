@@ -22,20 +22,20 @@ export default async function Home() {
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
       <PageHeader
-        eyebrow={industry ? `Hands-on lab · ${industry.title}` : "Hands-on lab"}
+        eyebrow={industry?.ui.eyebrow ?? "Hands-on lab"}
         title="Build with your data, your way"
         description={industry?.summary || "Pick your industry, then a role or a use case: every module runs on data generated in this account."}
       />
       <MyLabAccount />
-      <Welcome />
       <IndustryPicker industries={options} current={industry?.id ?? ""} />
+      {industry && <Welcome industry={industry} />}
       {modules.length === 0 && (
         <p className="rounded-md border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm">
           The lab content isn&apos;t loaded in this account yet. A facilitator can load it with{" "}
           <span className="font-semibold">Reload lab content</span> on the Facilitator page.
         </p>
       )}
-      <PathwayHome pathways={content.pathways} useCases={useCases} newIds={useCases.filter((u) => isNew(u)).map((u) => u.id)} modules={modules} />
+      <PathwayHome pathways={content.pathways} useCases={useCases} newIds={useCases.filter((u) => isNew(u)).map((u) => u.id)} modules={modules} executiveDemo={!!industry?.ui.features.executiveDemo} />
     </main>
   )
 }

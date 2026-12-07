@@ -164,5 +164,38 @@
     "aiCalls": 400,
     "credits": null,
     "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: whole install 75 s (tables, 400 AI notes, 100 examination PDFs, grants)"
+  },
+  "ui": {
+    "welcome": {
+      "headline": "What if the border, the revenue and the community could answer back?",
+      "intro": [
+        "In the next few hours you'll build what usually takes several agencies months: one number for the duty gap, a network found across case records, a ranked list of loads to examine and flood communities put first.",
+        "Everything runs in your own Snowflake account on synthetic data, generated at install. Every person, company, port and neighbourhood is invented, and AI recommends while the officer decides."
+      ],
+      "demoLabel": ""
+    },
+    "benefits": [
+      {
+        "icon": "Workflow",
+        "title": "See the whole picture",
+        "text": "Bring freight, case records and shared handsets together to see what no single agency can."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Let AI do the reading",
+        "text": "Officer notes are searched by meaning and examination PDFs are read with AI SQL."
+      },
+      {
+        "icon": "Bot",
+        "title": "Put agents to work",
+        "text": "Build a border and revenue assistant that answers duty questions and profiles a company."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Share on need to know",
+        "text": "Each agency sees its own cases and names are masked on sensitive records."
+      }
+    ],
+    "noteLabel": "In your agency"
   }
 }

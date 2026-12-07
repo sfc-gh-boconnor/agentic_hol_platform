@@ -8,7 +8,7 @@
 // setup/16); in local dev, the file on disk. Anything this app version can't show (an explainer it
 // doesn't have) is dropped, and anything malformed is skipped.
 import { querySnowflake } from "@/lib/snowflake"
-import type { Architecture, CatchUp, Check, Industry, LabContent, Module, Pathways, Step, UseCase } from "@/lib/content"
+import type { Architecture, CatchUp, Check, Industry, IndustryUi, LabContent, Module, Pathways, Step, UseCase } from "@/lib/content"
 import { EMPTY_ARCHITECTURE } from "@/lib/content"
 import { clearMedia, warmMedia } from "@/lib/media-cache"
 
@@ -82,6 +82,38 @@ function cleanCatchups(raw: any): CatchUp[] {
   })
 }
 
+
+const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [])
+
+/** An industry's "ui" document (industries/<id>/industry.json) made safe; gaps get neutral text, never another industry's */
+function cleanUi(raw: any, title: string): IndustryUi {
+  const o = raw && typeof raw === "object" ? raw : {}
+  const w = o.welcome ?? {}
+  const f = o.features ?? {}
+  return {
+    appTitle: text(o.appTitle) || `${title} Lab Companion`,
+    eyebrow: text(o.eyebrow) || `Hands-on lab \u00b7 ${title}`,
+    welcome: { headline: text(w.headline), intro: strings(w.intro), demoLabel: text(w.demoLabel) },
+    benefits: (Array.isArray(o.benefits) ? o.benefits : []).flatMap((b: any) => text(b?.title) ? [{ icon: text(b.icon), title: b.title, text: text(b.text) }] : []),
+    productCards: {
+      intro: text(o.productCards?.intro),
+      cards: (Array.isArray(o.productCards?.cards) ? o.productCards.cards : []).flatMap((c: any) => text(c?.name)
+        ? [{ name: c.name, modules: text(c.modules), business: text(c.business) || undefined, label: text(c.label) || undefined, text: text(c.text) }] : []),
+    },
+    howItWorks: strings(o.howItWorks),
+    noteLabel: text(o.noteLabel) || "In your organisation",
+    features: { dataMap: f.dataMap !== false, architecture: f.architecture !== false, executiveDemo: f.executiveDemo === true, regulations: f.regulations === true },
+    dataMap: {
+      products: (Array.isArray(o.dataMap?.products) ? o.dataMap.products : []).flatMap((p: any) => text(p?.id) && text(p?.name) ? [{
+        id: p.id, name: p.name, business: text(p.business), schema: text(p.schema), summary: text(p.summary),
+        tables: (Array.isArray(p.tables) ? p.tables : []).flatMap((t: any) => text(t?.name) ? [{ name: t.name, grain: text(t.grain), rows: typeof t.rows === "number" ? t.rows : 0 }] : []),
+        modules: strings(p.modules), alsoWorksFor: text(p.alsoWorksFor),
+      }] : []),
+      joinKeys: (Array.isArray(o.dataMap?.joinKeys) ? o.dataMap.joinKeys : []).flatMap((k: any) => text(k?.from) && text(k?.to) ? [{ from: k.from, to: k.to, why: text(k.why) }] : []),
+    },
+  }
+}
+
 function cleanIndustries(raw: any, doc: any): Industry[] {
   const list = (Array.isArray(raw) ? raw : []).flatMap((i: any): Industry[] => {
     if (!/^[a-z][a-z0-9]*$/.test(text(i?.id)) || !text(i?.title)) return []
@@ -92,6 +124,7 @@ function cleanIndustries(raw: any, doc: any): Industry[] {
       architecture: (i.architecture?.lanes ? i.architecture : EMPTY_ARCHITECTURE) as Architecture,
       pathways: (i.pathways && typeof i.pathways === "object" ? i.pathways : {}) as Pathways,
       useCases: Array.isArray(i.useCases) ? i.useCases.filter((u: unknown) => typeof u === "string") : [],
+      ui: cleanUi(i.ui, i.title),
     }]
   })
   if (list.length) return list
@@ -101,6 +134,7 @@ function cleanIndustries(raw: any, doc: any): Industry[] {
     architecture: (doc?.architecture?.lanes ? doc.architecture : EMPTY_ARCHITECTURE) as Architecture,
     pathways: (doc?.pathways && typeof doc.pathways === "object" ? doc.pathways : {}) as Pathways,
     useCases: (Array.isArray(doc?.useCases) ? doc.useCases : []).map((u: any) => text(u?.id)).filter(Boolean),
+    ui: cleanUi(null, "Banking and Financial Services"),
   }]
 }
 

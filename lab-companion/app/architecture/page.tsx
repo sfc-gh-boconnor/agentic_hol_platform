@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic"
 export default async function ArchitecturePage() {
   const { architecture: ARCHITECTURE, industry, modules } = await getIndustryContent()
   // banking keeps its hand-drawn platform diagram; every other industry draws its lanes
-  const banking = !industry || industry.id === "fs"
+  const handDrawn = !industry || industry.id === "fs"
   const titles = Object.fromEntries(modules.map((m) => [m.code, m.title]))
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
@@ -28,7 +28,7 @@ export default async function ArchitecturePage() {
           <CardDescription>{ARCHITECTURE.intro}</CardDescription>
         </CardHeader>
         <CardContent>
-          {banking ? <PlatformDiagram /> : <ArchitectureFlow architecture={ARCHITECTURE} titles={titles} />}
+          {handDrawn ? <PlatformDiagram /> : <ArchitectureFlow architecture={ARCHITECTURE} titles={titles} />}
         </CardContent>
       </Card>
       <Card>

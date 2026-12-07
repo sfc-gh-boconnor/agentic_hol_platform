@@ -121,6 +121,36 @@ export type Industry = {
   pathways: Pathways
   /** ids of this industry's use cases */
   useCases: string[]
+  /** everything the app says about the industry, from industries/<id>/industry.json "ui" */
+  ui: IndustryUi
+}
+
+export type IndustryBenefit = { icon: string; title: string; text: string }
+export type IndustryProductCard = { name: string; modules: string; business?: string; label?: string; text: string }
+export type DataTable = { name: string; grain: string; rows: number }
+export type DataProduct = {
+  id: string
+  name: string
+  business: string
+  schema: string
+  summary: string
+  tables: DataTable[]
+  modules: string[]
+  alsoWorksFor: string
+}
+export type JoinKey = { from: string; to: string; why: string }
+
+export type IndustryUi = {
+  appTitle: string
+  eyebrow: string
+  welcome: { headline: string; intro: string[]; demoLabel: string }
+  benefits: IndustryBenefit[]
+  productCards: { intro: string; cards: IndustryProductCard[] }
+  howItWorks: string[]
+  /** title of the card that ties a module to the attendee's own organisation, e.g. "In your bank" */
+  noteLabel: string
+  features: { dataMap: boolean; architecture: boolean; executiveDemo: boolean; regulations: boolean }
+  dataMap: { products: DataProduct[]; joinKeys: JoinKey[] }
 }
 
 /** Everything the app shows, from one source */

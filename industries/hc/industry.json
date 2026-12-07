@@ -121,5 +121,38 @@
     "aiCalls": 400,
     "credits": null,
     "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 28 s, AI discharge summaries 21 s, referral PDFs 15 s, grants 4 s"
+  },
+  "ui": {
+    "welcome": {
+      "headline": "What if the hospital's data could answer back?",
+      "intro": [
+        "In the next few hours you'll build what usually takes a team weeks: a trusted view of beds and patient flow, a model for avoidable readmissions and letters read by AI instead of by hand.",
+        "Everything runs in your own Snowflake account. Every patient, ward and GP practice is synthetic and generated at install, so experiment freely."
+      ],
+      "demoLabel": ""
+    },
+    "benefits": [
+      {
+        "icon": "Workflow",
+        "title": "See patient flow clearly",
+        "text": "One definition of bed occupancy, length of stay and readmission that site managers can question themselves."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Let AI read the letters",
+        "text": "Discharge summaries and GP referral PDFs become follow-up plans and triage queues with AI SQL."
+      },
+      {
+        "icon": "Bot",
+        "title": "Put agents to work",
+        "text": "Build a patient flow assistant that answers bed questions and looks up one stay."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Protect patient data",
+        "text": "Identifiers are masked and each care team sees only its own patients."
+      }
+    ],
+    "noteLabel": "In your trust"
   }
 }

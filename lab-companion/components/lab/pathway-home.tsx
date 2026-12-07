@@ -1,5 +1,6 @@
 "use client"
 
+import { LeaderCard } from "@/components/demo/leader-card"
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
@@ -38,20 +39,24 @@ export function PathwayHome({
   useCases,
   newIds = [],
   modules,
+  executiveDemo = false,
 }: {
   pathways: Record<string, { blurb: string; modules: string[] }>
   useCases: UseCase[]
   /** use cases to badge as New (worked out on the server) */
   newIds?: string[]
   modules: ModuleSummary[]
+  /** the industry has a finished tour: show the For leaders tab */
+  executiveDemo?: boolean
 }) {
   const names = Object.keys(pathways)
+  const views = VIEWS.filter((v) => v.id !== "leader" || executiveDemo)
   const [persona, setPersona] = useState<string | null>(null)
   const [view, setView] = useState<View>("role")
   useEffect(() => {
     setPersona(localStorage.getItem("hol_persona"))
     const v = localStorage.getItem("hol_view") as View | null
-    if (v && VIEWS.some((x) => x.id === v)) setView(v)
+    if (v && views.some((x) => x.id === v)) setView(v)
   }, [])
   const choose = (p: string) => {
     setPersona(p)
@@ -83,7 +88,7 @@ export function PathwayHome({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Ways to choose a pathway">
-        {VIEWS.map(({ id, label, icon: Icon }) => (
+        {views.map(({ id, label, icon: Icon }) => (
           <Button key={id} role="tab" aria-selected={view === id} variant={view === id ? "default" : "outline"} onClick={() => pickView(id)}>
             <Icon className="size-4" /> {label}
           </Button>
@@ -91,7 +96,7 @@ export function PathwayHome({
       </div>
 
       {view === "usecase" && <UseCaseCards useCases={useCases} newIds={newIds} byCode={byCode} done={done} />}
-      {view === "leader" && <LeaderCard />}
+      {view === "leader" && executiveDemo && <LeaderCard />}
 
       {view === "role" && (
       <Card>
@@ -190,24 +195,6 @@ function UseCaseCards({ useCases, newIds, byCode, done }: {
   )
 }
 
-function LeaderCard() {
-  return (
-    <Card className="overflow-hidden">
-      <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
-        <div className="space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-primary">For C-level and line-of-business leaders</p>
-          <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">See the finished data products in 15 minutes, no hands-on needed</h2>
-          <p className="max-w-2xl text-sm text-muted-foreground">
-            A click-through tour of retail and corporate banking: profit and branch catchments on a map, who is about to leave,
-            mule rings, an APP scam case worked by AI, fuzzy name matching, and an assistant you can ask anything. It runs on its own
-            copy of the data, so you can't break anything, and every stop links to the lab module that builds it.
-          </p>
-        </div>
-        <Button asChild size="lg"><Link href="/demo">Start the tour <ArrowRight className="size-4" /></Link></Button>
-      </div>
-    </Card>
-  )
-}
 
 function ModuleRow({ m, step, passed, total, compact }: { m: ModuleSummary; step?: number; passed: number; total: number; compact?: boolean }) {
   const complete = total > 0 && passed === total

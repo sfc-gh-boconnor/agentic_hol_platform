@@ -5,6 +5,7 @@
 // counts as installed. The attendee's choice is a cookie (lab_industry), set by the industry
 // picker; anything not installed falls back to the first installed industry.
 import { cookies } from "next/headers"
+import { notFound } from "next/navigation"
 import { querySnowflake } from "@/lib/snowflake"
 import type { Industry, LabContent, UseCase } from "@/lib/content"
 import { getContent } from "@/lib/live-content"
@@ -68,4 +69,10 @@ export async function getIndustryContent(): Promise<IndustryContent> {
     useCases,
     industry, industryList, moduleCounts,
   }
+}
+
+/** Stop rendering a page the attendee's industry doesn't have (e.g. the banking executive demo) */
+export async function requireFeature(feature: keyof Industry["ui"]["features"]): Promise<void> {
+  const industry = await currentIndustry()
+  if (!industry?.ui.features[feature]) notFound()
 }

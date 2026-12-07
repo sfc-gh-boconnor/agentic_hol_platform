@@ -17,36 +17,163 @@
     "gov": "Governance"
   },
   "dataProducts": [
-    { "schema": "MANUFACTURING", "table": "MF_PLANTS", "grain": "one row per plant", "rows": 6, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_LINES", "grain": "one row per production line", "rows": 24, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_MACHINES", "grain": "one row per machine", "rows": 300, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_SENSOR_READINGS", "grain": "one row per machine per day", "rows": 54000, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_FAILURES", "grain": "one row per unplanned failure", "rows": 83, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_TECHNICIANS", "grain": "one row per maintenance technician", "rows": 60, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_SUPPLIERS", "grain": "one row per supplier", "rows": 40, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_PARTS", "grain": "one row per part", "rows": 600, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_PURCHASE_ORDERS", "grain": "one row per purchase order", "rows": 30000, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_WORK_ORDERS", "grain": "one row per maintenance work order", "rows": 983, "generator": "generate/01_tables.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_TECHNICIAN_NOTES", "grain": "one row per technician note (AI written)", "rows": 400, "generator": "generate/02_ai_text.sql" },
-    { "schema": "MANUFACTURING", "table": "MF_INSPECTIONS", "grain": "one PDF inspection report per machine", "rows": 100, "generator": "generate/03_assets.sql" }
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_PLANTS",
+      "grain": "one row per plant",
+      "rows": 6,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_LINES",
+      "grain": "one row per production line",
+      "rows": 24,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_MACHINES",
+      "grain": "one row per machine",
+      "rows": 300,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_SENSOR_READINGS",
+      "grain": "one row per machine per day",
+      "rows": 54000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_FAILURES",
+      "grain": "one row per unplanned failure",
+      "rows": 83,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_TECHNICIANS",
+      "grain": "one row per maintenance technician",
+      "rows": 60,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_SUPPLIERS",
+      "grain": "one row per supplier",
+      "rows": 40,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_PARTS",
+      "grain": "one row per part",
+      "rows": 600,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_PURCHASE_ORDERS",
+      "grain": "one row per purchase order",
+      "rows": 30000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_WORK_ORDERS",
+      "grain": "one row per maintenance work order",
+      "rows": 983,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_TECHNICIAN_NOTES",
+      "grain": "one row per technician note (AI written)",
+      "rows": 400,
+      "generator": "generate/02_ai_text.sql"
+    },
+    {
+      "schema": "MANUFACTURING",
+      "table": "MF_INSPECTIONS",
+      "grain": "one PDF inspection report per machine",
+      "rows": 100,
+      "generator": "generate/03_assets.sql"
+    }
   ],
   "aiText": [
-    { "table": "MF_TECHNICIAN_NOTES", "rows": 400, "model": "claude-sonnet-4-5", "generator": "generate/02_ai_text.sql" }
+    {
+      "table": "MF_TECHNICIAN_NOTES",
+      "rows": 400,
+      "model": "claude-sonnet-4-5",
+      "generator": "generate/02_ai_text.sql"
+    }
   ],
   "assets": [
-    { "stage": "AIHOL.MANUFACTURING.MF_INSPECTIONS", "kind": "inspection report", "count": 100, "generator": "generate/03_assets.sql" }
+    {
+      "stage": "AIHOL.MANUFACTURING.MF_INSPECTIONS",
+      "kind": "inspection report",
+      "count": 100,
+      "generator": "generate/03_assets.sql"
+    }
   ],
   "externalLinks": [],
   "install": {
     "steps": [
-      { "name": "Manufacturing: plants, machines, sensors, suppliers, orders", "script": "generate/01_tables.sql" },
-      { "name": "Manufacturing: technician notes written by AI", "script": "generate/02_ai_text.sql" },
-      { "name": "Manufacturing: inspection report PDFs", "script": "generate/03_assets.sql" },
-      { "name": "Manufacturing: attendee access", "script": "generate/04_serve.sql" }
+      {
+        "name": "Manufacturing: plants, machines, sensors, suppliers, orders",
+        "script": "generate/01_tables.sql"
+      },
+      {
+        "name": "Manufacturing: technician notes written by AI",
+        "script": "generate/02_ai_text.sql"
+      },
+      {
+        "name": "Manufacturing: inspection report PDFs",
+        "script": "generate/03_assets.sql"
+      },
+      {
+        "name": "Manufacturing: attendee access",
+        "script": "generate/04_serve.sql"
+      }
     ],
     "minutes": 1.2,
     "aiCalls": 400,
     "credits": null,
     "measuredOn": "demo810, 2026-12-07, AIHOL_WH: tables 18 s, AI technician notes 27 s, inspection PDFs 18 s, grants 4 s"
+  },
+  "ui": {
+    "welcome": {
+      "headline": "What if every machine and supplier could answer back?",
+      "intro": [
+        "In the next few hours you'll build what usually takes a team weeks: early warning on failing machines, a clear picture of late suppliers and technician notes that explain themselves.",
+        "Everything runs in your own Snowflake account on synthetic plant and supply chain data, generated at install, so experiment freely."
+      ],
+      "demoLabel": ""
+    },
+    "benefits": [
+      {
+        "icon": "Workflow",
+        "title": "Catch failures early",
+        "text": "Train a model on sensor history that ranks the machines most likely to fail before they stop the line."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Let AI read the notes",
+        "text": "Technician notes become ranked faults with AI SQL."
+      },
+      {
+        "icon": "Bot",
+        "title": "Put agents to work",
+        "text": "Build a plant assistant that answers supplier questions and reads inspection reports."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Stay in control",
+        "text": "Contract values and contacts are masked by role, and NDA suppliers are kept out of sight."
+      }
+    ],
+    "noteLabel": "In your plant"
   }
 }

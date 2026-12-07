@@ -358,7 +358,417 @@
     "regulation",
     "vulnerable-outcomes",
     "incident-reporting"
-   ]
+   ],
+   "ui": {
+    "appTitle": "Banking Data Products Lab Companion",
+    "eyebrow": "Hands-on lab · Banking and Financial Services",
+    "welcome": {
+     "headline": "What if your bank's data could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes a team weeks: governed banking data products, live dashboards and AI agents that answer questions about clients, payments and branches, all on Snowflake and all with AI help.",
+      "Everything runs in your own Snowflake account, on realistic corporate and retail banking data. All of it is synthetic, so experiment freely."
+     ],
+     "demoLabel": "See it finished first: the 15-minute executive demo"
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "Ship a real data product",
+      "text": "Go from raw Iceberg payments to tested, governed, self-refreshing data in an afternoon."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI do the heavy lifting",
+      "text": "Cortex Code writes the SQL, dbt and notebooks. You describe the outcome in plain English."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build agents and reports your RMs and ops teams can question themselves."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Stay in control",
+      "text": "Masking, lineage and audit are built in, so nothing leaves the governance boundary."
+     }
+    ],
+    "productCards": {
+     "intro": "Payments is the worked example. Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Payments operations",
+       "modules": "C1, DE1-DE5, OPS2, OPS4",
+       "business": "Corporate",
+       "label": "Also works for:",
+       "text": "card disputes, fraud alerts, faster-payments SLAs"
+      },
+      {
+       "name": "Client 360",
+       "modules": "DA0, DA2, OPS1, AI1-AI3",
+       "business": "Corporate and RM",
+       "label": "Also works for:",
+       "text": "next best action, credit reviews, KYC refresh"
+      },
+      {
+       "name": "Retail banking",
+       "modules": "C0, DS0-DS3",
+       "business": "Retail",
+       "label": "Also works for:",
+       "text": "attrition, next best product, affordability, fraud"
+      },
+      {
+       "name": "Customer voice and fin crime",
+       "modules": "DA1, OPS3, AI4, AI5",
+       "business": "Corporate and retail",
+       "label": "Also works for:",
+       "text": "complaints, vulnerability, APP scams, SARs"
+      },
+      {
+       "name": "Branch network and catchment",
+       "modules": "DA3",
+       "business": "Retail",
+       "label": "Also works for:",
+       "text": "ATM placement, mortgage branches, SME lending reach"
+      },
+      {
+       "name": "Trust and governance",
+       "modules": "GOV1-GOV5",
+       "business": "Every data product",
+       "label": "Also works for:",
+       "text": "PII controls, audit evidence, AI model access"
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with C0 to tour all the data, then C1 to explore one data product.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your bank",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": true,
+     "regulations": true
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "payments",
+       "name": "Corporate payments",
+       "business": "Corporate",
+       "schema": "AIHOL.RAW_DATA",
+       "summary": "Corporate clients, their accounts and relationship managers, and every payment they make, with schemes, SLAs, alerts and feedback. Snowflake-managed Iceberg, read-only.",
+       "tables": [
+        {
+         "name": "PAYMENTS",
+         "grain": "one payment",
+         "rows": 50000
+        },
+        {
+         "name": "CUSTOMERS",
+         "grain": "one corporate client",
+         "rows": 30
+        },
+        {
+         "name": "ACCOUNTS",
+         "grain": "one client account",
+         "rows": 36
+        },
+        {
+         "name": "RELATIONSHIP_MANAGERS",
+         "grain": "one RM",
+         "rows": 10
+        },
+        {
+         "name": "PAYMENT_SCHEMES",
+         "grain": "one scheme (CHAPS, BACS...)",
+         "rows": 6
+        },
+        {
+         "name": "SLA_DEFINITIONS",
+         "grain": "one SLA per scheme",
+         "rows": 6
+        },
+        {
+         "name": "ERROR_CODES",
+         "grain": "one failure reason",
+         "rows": 20
+        },
+        {
+         "name": "OPERATIONAL_ALERTS",
+         "grain": "one alert",
+         "rows": 1500
+        },
+        {
+         "name": "CUSTOMER_FEEDBACK",
+         "grain": "one piece of feedback",
+         "rows": 2000
+        }
+       ],
+       "modules": [
+        "C1",
+        "DE1",
+        "DE2",
+        "DE3",
+        "DE4",
+        "DA0",
+        "DA2",
+        "DA1",
+        "OPS1",
+        "OPS2",
+        "OPS3",
+        "OPS4"
+       ],
+       "alsoWorksFor": "card disputes, fraud alerts, faster-payments SLAs"
+      },
+      {
+       "id": "retail",
+       "name": "Retail banking",
+       "business": "Retail",
+       "schema": "AIHOL.RAW_DATA (RB_*)",
+       "summary": "20,000 retail customers on real UK geography with their products, employer and pay, affordability, monthly balances and a 90-day transaction ledger. Synthetic people; Iceberg, read-only.",
+       "tables": [
+        {
+         "name": "RB_CUSTOMERS",
+         "grain": "one retail customer",
+         "rows": 20000
+        },
+        {
+         "name": "RB_PRODUCTS",
+         "grain": "one product in the catalogue",
+         "rows": 25
+        },
+        {
+         "name": "RB_ACCOUNTS",
+         "grain": "one product holding",
+         "rows": 44058
+        },
+        {
+         "name": "RB_EMPLOYMENT",
+         "grain": "one customer's income and employer",
+         "rows": 20000
+        },
+        {
+         "name": "RB_SALARY_HISTORY",
+         "grain": "one pay change",
+         "rows": 40246
+        },
+        {
+         "name": "RB_MONTHLY_SNAPSHOT",
+         "grain": "one customer-month",
+         "rows": 229161
+        },
+        {
+         "name": "RB_TRANSACTIONS",
+         "grain": "one transaction",
+         "rows": 1296242
+        }
+       ],
+       "modules": [
+        "C0",
+        "DS0",
+        "DS1",
+        "DS2"
+       ],
+       "alsoWorksFor": "attrition, next best product, affordability, fraud detection"
+      },
+      {
+       "id": "voice",
+       "name": "Customer voice and financial crime",
+       "business": "Retail",
+       "schema": "AIHOL.RAW_DATA (RB_ text) + @RETAIL.FINCRIME_EVIDENCE",
+       "summary": "Call transcripts, emails, complaints, fraud case notes, SAR narratives and card disputes, plus phishing screenshots and police report PDFs. Every record links to a retail customer, and fraud records to the transaction. Synthetic.",
+       "tables": [
+        {
+         "name": "RB_CALL_TRANSCRIPTS",
+         "grain": "one call, with start and end time",
+         "rows": 1000
+        },
+        {
+         "name": "RB_EMAILS",
+         "grain": "one customer email",
+         "rows": 300
+        },
+        {
+         "name": "RB_COMPLAINTS",
+         "grain": "one complaint",
+         "rows": 200
+        },
+        {
+         "name": "RB_FRAUD_CASES",
+         "grain": "one fraud investigation",
+         "rows": 300
+        },
+        {
+         "name": "RB_SAR_NARRATIVES",
+         "grain": "one Suspicious Activity Report",
+         "rows": 60
+        },
+        {
+         "name": "RB_DISPUTES",
+         "grain": "one card dispute",
+         "rows": 120
+        },
+        {
+         "name": "RB_EVIDENCE_FILES",
+         "grain": "one evidence file on the stage",
+         "rows": 150
+        },
+        {
+         "name": "RB_NAME_MENTIONS",
+         "grain": "one person named in an outside record, as written there",
+         "rows": 300
+        }
+       ],
+       "modules": [
+        "AI4",
+        "AI5"
+       ],
+       "alsoWorksFor": "complaints handling, vulnerability, APP scam reimbursement, SAR quality, fuzzy name matching"
+      },
+      {
+       "id": "branches",
+       "name": "Branch network",
+       "business": "Retail",
+       "schema": "AIHOL.RETAIL",
+       "summary": "57 branches and their ATMs on real high streets in 8 cities, branch visits, and road-network drive and walk times from every branch to the area around it.",
+       "tables": [
+        {
+         "name": "BRANCHES",
+         "grain": "one branch",
+         "rows": 57
+        },
+        {
+         "name": "ATMS",
+         "grain": "one ATM",
+         "rows": 142
+        },
+        {
+         "name": "RETAIL_CUSTOMERS",
+         "grain": "one DA3 customer",
+         "rows": 20000
+        },
+        {
+         "name": "BRANCH_VISITS",
+         "grain": "one visit",
+         "rows": 145424
+        },
+        {
+         "name": "BRANCH_CELL_TRAVEL",
+         "grain": "branch x H3 cell x profile",
+         "rows": 193775
+        },
+        {
+         "name": "BRANCH_ISOCHRONES",
+         "grain": "branch x minutes x profile",
+         "rows": 171
+        }
+       ],
+       "modules": [
+        "DA3"
+       ],
+       "alsoWorksFor": "ATM placement, mortgage branches, SME lending reach"
+      },
+      {
+       "id": "analytics",
+       "name": "Client 360 and analytics",
+       "business": "Built in the lab",
+       "schema": "AIHOL.ANALYTICS",
+       "summary": "What you build: dbt staging and marts, dynamic tables, the DP_SLA_COMPLIANCE Iceberg data product, semantic views and the agents that use them.",
+       "tables": [
+        {
+         "name": "MART_CUSTOMER_PAYMENTS",
+         "grain": "one corporate client",
+         "rows": 30
+        },
+        {
+         "name": "MART_RM_PERFORMANCE",
+         "grain": "one RM",
+         "rows": 10
+        },
+        {
+         "name": "DP_SLA_COMPLIANCE",
+         "grain": "day x scheme",
+         "rows": 2196
+        }
+       ],
+       "modules": [
+        "DE1",
+        "DE2",
+        "DA2",
+        "OPS1",
+        "AI1",
+        "AI2",
+        "AI3"
+       ],
+       "alsoWorksFor": "KPI data products, regulatory reporting, self-serve BI"
+      },
+      {
+       "id": "governance",
+       "name": "Governance packs",
+       "business": "Every data product",
+       "schema": "AIHOL.AUDIT_PACK, COWORK_PACK",
+       "summary": "A ready-made audit pack for lineage and access history, and the views behind the CoWork agent. Masking, tags and the AI gateway apply across everything.",
+       "tables": [
+        {
+         "name": "AUDIT_PACK.PAYMENT_SLA_DAILY",
+         "grain": "day x scheme",
+         "rows": 2196
+        },
+        {
+         "name": "AUDIT_PACK.CLIENT_ACCOUNTS",
+         "grain": "one client account (masked columns)",
+         "rows": 36
+        }
+       ],
+       "modules": [
+        "GOV1",
+        "GOV2",
+        "GOV3"
+       ],
+       "alsoWorksFor": "PII controls, audit evidence, AI model access"
+      }
+     ],
+     "joinKeys": [
+      {
+       "from": "PAYMENTS.ORIGINATOR_ACCOUNT_ID",
+       "to": "ACCOUNTS.ACCOUNT_ID",
+       "why": "who made a corporate payment"
+      },
+      {
+       "from": "ACCOUNTS.CUSTOMER_ID",
+       "to": "CUSTOMERS.CUSTOMER_ID",
+       "why": "corporate client for an account"
+      },
+      {
+       "from": "CUSTOMERS.RM_ID",
+       "to": "RELATIONSHIP_MANAGERS.RM_ID",
+       "why": "a client's relationship manager"
+      },
+      {
+       "from": "RB_CUSTOMERS.HOME_BRANCH_ID",
+       "to": "RETAIL.BRANCHES.BRANCH_ID",
+       "why": "a retail customer's nearest branch by drive time"
+      },
+      {
+       "from": "RB_ACCOUNTS.PRODUCT_ID",
+       "to": "RB_PRODUCTS.PRODUCT_ID",
+       "why": "which product a holding is"
+      },
+      {
+       "from": "RB_EMPLOYMENT.CUSTOMER_ID",
+       "to": "RB_CUSTOMERS.CUSTOMER_ID",
+       "why": "employer and pay for a customer"
+      },
+      {
+       "from": "RB_TRANSACTIONS.ACCOUNT_ID",
+       "to": "RB_ACCOUNTS.ACCOUNT_ID",
+       "why": "the account a transaction hit"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "hc",
@@ -561,7 +971,151 @@
     "hc-safer-discharge",
     "hc-bed-flow-answers",
     "hc-community-follow-up"
-   ]
+   ],
+   "ui": {
+    "appTitle": "Healthcare and Life Sciences Lab Companion",
+    "eyebrow": "Hands-on lab · Healthcare and Life Sciences",
+    "welcome": {
+     "headline": "What if the hospital's data could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes a team weeks: a trusted view of beds and patient flow, a model for avoidable readmissions and letters read by AI instead of by hand.",
+      "Everything runs in your own Snowflake account. Every patient, ward and GP practice is synthetic and generated at install, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "See patient flow clearly",
+      "text": "One definition of bed occupancy, length of stay and readmission that site managers can question themselves."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI read the letters",
+      "text": "Discharge summaries and GP referral PDFs become follow-up plans and triage queues with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a patient flow assistant that answers bed questions and looks up one stay."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Protect patient data",
+      "text": "Identifiers are masked and each care team sees only its own patients."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Operations Manager",
+       "modules": "HC-OPS1",
+       "label": "What you'll do:",
+       "text": "See which wards are full and when, and give site managers one trusted definition of bed occupancy they can question in plain English."
+      },
+      {
+       "name": "Data Scientist",
+       "modules": "HC-DS1",
+       "label": "What you'll do:",
+       "text": "Find the discharges most likely to come back as emergencies within 30 days, and explain why, before the patient leaves."
+      },
+      {
+       "name": "Clinical Analyst",
+       "modules": "HC-CA1",
+       "label": "What you'll do:",
+       "text": "Turn discharge summaries and GP referral letters into follow-up worklists and triage queues with AI SQL."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "HC-OPS1, HC-AI1",
+       "label": "What you'll do:",
+       "text": "Build a patient flow assistant that answers bed and readmission questions and looks up single admissions, on the same governed data."
+      },
+      {
+       "name": "Information Governance",
+       "modules": "HC-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts work with patient data without seeing who the patients are, and make sure each care team sees only its own patients."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with HC-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your trust",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": false,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "healthcare",
+       "name": "Healthcare",
+       "business": "Every business",
+       "schema": "AIHOL.HEALTHCARE",
+       "summary": "9 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "HC_HOSPITALS",
+         "grain": "one row per hospital",
+         "rows": 5
+        },
+        {
+         "name": "HC_WARDS",
+         "grain": "one row per ward, with beds",
+         "rows": 50
+        },
+        {
+         "name": "HC_PATIENTS",
+         "grain": "one row per synthetic patient",
+         "rows": 30000
+        },
+        {
+         "name": "HC_PATIENT_CONDITIONS",
+         "grain": "one row per patient per long-term condition",
+         "rows": 75973
+        },
+        {
+         "name": "HC_ADMISSIONS",
+         "grain": "one row per admission, with discharge and 30-day readmission",
+         "rows": 120000
+        },
+        {
+         "name": "HC_BED_OCCUPANCY",
+         "grain": "one row per ward per day (midnight census)",
+         "rows": 33400
+        },
+        {
+         "name": "HC_OUTPATIENT_APPOINTMENTS",
+         "grain": "one row per outpatient appointment",
+         "rows": 150000
+        },
+        {
+         "name": "HC_DISCHARGE_SUMMARIES",
+         "grain": "one row per discharge summary (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "HC_REFERRAL_KEY",
+         "grain": "one PDF GP referral letter per row",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "HC-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   }
   },
   {
    "id": "mf",
@@ -769,7 +1323,166 @@
     "mf-planned-not-broken",
     "mf-late-suppliers",
     "mf-plant-assistant"
-   ]
+   ],
+   "ui": {
+    "appTitle": "Manufacturing Lab Companion",
+    "eyebrow": "Hands-on lab · Manufacturing",
+    "welcome": {
+     "headline": "What if every machine and supplier could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes a team weeks: early warning on failing machines, a clear picture of late suppliers and technician notes that explain themselves.",
+      "Everything runs in your own Snowflake account on synthetic plant and supply chain data, generated at install, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "Catch failures early",
+      "text": "Train a model on sensor history that ranks the machines most likely to fail before they stop the line."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI read the notes",
+      "text": "Technician notes become ranked faults with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a plant assistant that answers supplier questions and reads inspection reports."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Stay in control",
+      "text": "Contract values and contacts are masked by role, and NDA suppliers are kept out of sight."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Reliability Engineer",
+       "modules": "MF-RE1",
+       "label": "What you'll do:",
+       "text": "Find the machines that will break down next week from their vibration and temperature drift, so the fix happens in a planned stop."
+      },
+      {
+       "name": "Supply Chain Analyst",
+       "modules": "MF-SC1",
+       "label": "What you'll do:",
+       "text": "Define late deliveries once and find the suppliers that are getting worse, before a line waits for a spare."
+      },
+      {
+       "name": "Data Analyst",
+       "modules": "MF-DA1",
+       "label": "What you'll do:",
+       "text": "Turn technician notes into ranked faults with AI SQL, and see which planned services caught a problem early."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "MF-SC1, MF-AI1",
+       "label": "What you'll do:",
+       "text": "Build a plant assistant that answers supplier questions and reads inspection reports, on the same governed data."
+      },
+      {
+       "name": "Governance",
+       "modules": "MF-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts study suppliers without seeing contract values or contacts, and keep NDA suppliers out of sight."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with MF-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your plant",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": false,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "manufacturing",
+       "name": "Manufacturing",
+       "business": "Every business",
+       "schema": "AIHOL.MANUFACTURING",
+       "summary": "12 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "MF_PLANTS",
+         "grain": "one row per plant",
+         "rows": 6
+        },
+        {
+         "name": "MF_LINES",
+         "grain": "one row per production line",
+         "rows": 24
+        },
+        {
+         "name": "MF_MACHINES",
+         "grain": "one row per machine",
+         "rows": 300
+        },
+        {
+         "name": "MF_SENSOR_READINGS",
+         "grain": "one row per machine per day",
+         "rows": 54000
+        },
+        {
+         "name": "MF_FAILURES",
+         "grain": "one row per unplanned failure",
+         "rows": 83
+        },
+        {
+         "name": "MF_TECHNICIANS",
+         "grain": "one row per maintenance technician",
+         "rows": 60
+        },
+        {
+         "name": "MF_SUPPLIERS",
+         "grain": "one row per supplier",
+         "rows": 40
+        },
+        {
+         "name": "MF_PARTS",
+         "grain": "one row per part",
+         "rows": 600
+        },
+        {
+         "name": "MF_PURCHASE_ORDERS",
+         "grain": "one row per purchase order",
+         "rows": 30000
+        },
+        {
+         "name": "MF_WORK_ORDERS",
+         "grain": "one row per maintenance work order",
+         "rows": 983
+        },
+        {
+         "name": "MF_TECHNICIAN_NOTES",
+         "grain": "one row per technician note (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "MF_INSPECTIONS",
+         "grain": "one PDF inspection report per machine",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "MF-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   }
   },
   {
    "id": "ps",
@@ -1013,7 +1726,187 @@
     "ps-hidden-network",
     "ps-need-to-know",
     "ps-flood-priority"
-   ]
+   ],
+   "ui": {
+    "appTitle": "UK Public Sector Lab Companion",
+    "eyebrow": "Hands-on lab · UK Public Sector",
+    "welcome": {
+     "headline": "What if the border, the revenue and the community could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes several agencies months: one number for the duty gap, a network found across case records, a ranked list of loads to examine and flood communities put first.",
+      "Everything runs in your own Snowflake account on synthetic data, generated at install. Every person, company, port and neighbourhood is invented, and AI recommends while the officer decides."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "See the whole picture",
+      "text": "Bring freight, case records and shared handsets together to see what no single agency can."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI do the reading",
+      "text": "Officer notes are searched by meaning and examination PDFs are read with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a border and revenue assistant that answers duty questions and profiles a company."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Share on need to know",
+      "text": "Each agency sees its own cases and names are masked on sensitive records."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Data Analyst",
+       "modules": "PS-DA1",
+       "label": "What you'll do:",
+       "text": "Put one trusted number on the duty gap by port, commodity and importer, and ask it in plain English."
+      },
+      {
+       "name": "Investigator",
+       "modules": "PS-INV1",
+       "label": "What you'll do:",
+       "text": "Search officer notes by meaning, then follow shared handsets and vehicles across agencies to the network behind a van sighting."
+      },
+      {
+       "name": "Frontline Officer",
+       "modules": "PS-FO1",
+       "label": "What you'll do:",
+       "text": "Rank the loads most worth examining, read examination records with AI, and keep the decision with the officer."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "PS-DA1, PS-AI1",
+       "label": "What you'll do:",
+       "text": "Build a border and revenue assistant that answers duty-gap questions and profiles one company across agencies."
+      },
+      {
+       "name": "Governance",
+       "modules": "PS-GOV1",
+       "label": "What you'll do:",
+       "text": "Share case records across the taskforce while each agency sees only what it needs to know, and names are masked on sensitive cases."
+      },
+      {
+       "name": "Local Resilience",
+       "modules": "PS-DG1",
+       "label": "What you'll do:",
+       "text": "Find the flood-prone, highly vulnerable neighbourhoods with no defences and no community plan, and brief the forum."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with PS-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your agency",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": false,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "public_sector",
+       "name": "Public Sector",
+       "business": "Every agency",
+       "schema": "AIHOL.PUBLIC_SECTOR",
+       "summary": "15 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "PS_PORTS",
+         "grain": "one row per port of entry",
+         "rows": 8
+        },
+        {
+         "name": "PS_PERSONS",
+         "grain": "one row per synthetic person",
+         "rows": 5000
+        },
+        {
+         "name": "PS_ORGANISATIONS",
+         "grain": "one row per invented company",
+         "rows": 400
+        },
+        {
+         "name": "PS_ADDRESSES",
+         "grain": "one row per invented address",
+         "rows": 2404
+        },
+        {
+         "name": "PS_PHONES",
+         "grain": "one row per handset reference",
+         "rows": 5005
+        },
+        {
+         "name": "PS_VEHICLES",
+         "grain": "one row per synthetic vehicle",
+         "rows": 1503
+        },
+        {
+         "name": "PS_ENTITY_LINKS",
+         "grain": "one row per link between two entities",
+         "rows": 12523
+        },
+        {
+         "name": "PS_NETWORK_KEY",
+         "grain": "answer key: entities in the planted networks",
+         "rows": 51
+        },
+        {
+         "name": "PS_CONSIGNMENTS",
+         "grain": "one row per freight consignment",
+         "rows": 200000
+        },
+        {
+         "name": "PS_TRAVEL_APPLICATIONS",
+         "grain": "one row per travel authorisation application",
+         "rows": 40000
+        },
+        {
+         "name": "PS_CASES",
+         "grain": "one row per agency case record",
+         "rows": 3630
+        },
+        {
+         "name": "PS_FLOOD_AREAS",
+         "grain": "one row per neighbourhood",
+         "rows": 1200
+        },
+        {
+         "name": "PS_FLOOD_WARNINGS",
+         "grain": "one row per neighbourhood per month",
+         "rows": 28800
+        },
+        {
+         "name": "PS_INTEL_NOTES",
+         "grain": "one row per officer note (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "PS_EXAMINATION_KEY",
+         "grain": "one examination record PDF per row",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "PS-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   }
   },
   {
    "id": "rt",
@@ -1209,7 +2102,130 @@
     "rt-review-fixes",
     "rt-win-back",
     "rt-store-manager-answers"
-   ]
+   ],
+   "ui": {
+    "appTitle": "Retail and Consumer Goods Lab Companion",
+    "eyebrow": "Hands-on lab · Retail and Consumer Goods",
+    "welcome": {
+     "headline": "What if every store and shopper could answer back?",
+     "intro": [
+      "In the next few hours you'll turn shopper, store and review data into what usually takes a team weeks: loyalty insight, a trusted view of store sales and an assistant a store manager can question in plain English.",
+      "Everything runs in your own Snowflake account on synthetic retail data, generated at install. No real shoppers, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "Know your shoppers",
+      "text": "Find who is about to lapse and what the loyalty tiers are really worth, from one governed copy of the data."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI read the reviews",
+      "text": "Cortex Code and AI SQL turn thousands of reviews and receipts into topics, sentiment and totals."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build an assistant a store manager can ask about sales or a single basket."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Stay in control",
+      "text": "Shopper identifiers are masked by role, and each team sees only the consented data it should."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Data Analyst",
+       "modules": "RT-DA1, RT-DA2",
+       "label": "What you'll do:",
+       "text": "Turn product reviews into ranked issues with AI SQL, then give the business one trusted definition of sales it can question in plain English."
+      },
+      {
+       "name": "Data Scientist",
+       "modules": "RT-DS1",
+       "label": "What you'll do:",
+       "text": "Find the loyalty members about to stop shopping, and explain why, before marketing spends on the wrong people."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "RT-DA2, RT-AI1",
+       "label": "What you'll do:",
+       "text": "Build a store assistant that answers sales questions and reads receipt images, on the same governed data."
+      },
+      {
+       "name": "Governance",
+       "modules": "RT-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts work with shopper data without seeing contact details, and prove marketing only reaches members who consented."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with RT-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your business",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": false,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "retail_shop",
+       "name": "Retail Shop",
+       "business": "Every business",
+       "schema": "AIHOL.RETAIL_SHOP",
+       "summary": "6 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "RT_CUSTOMERS",
+         "grain": "one row per loyalty member",
+         "rows": 20000
+        },
+        {
+         "name": "RT_STORES",
+         "grain": "one row per store",
+         "rows": 60
+        },
+        {
+         "name": "RT_PRODUCTS",
+         "grain": "one row per product",
+         "rows": 800
+        },
+        {
+         "name": "RT_ORDERS",
+         "grain": "one row per basket",
+         "rows": 400000
+        },
+        {
+         "name": "RT_REVIEWS",
+         "grain": "one row per product review (AI written)",
+         "rows": 600
+        },
+        {
+         "name": "RT_RECEIPTS",
+         "grain": "one PNG receipt per sampled basket",
+         "rows": 120
+        }
+       ],
+       "modules": [
+        "RT-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   }
   },
   {
    "id": "tc",
@@ -1416,7 +2432,156 @@
     "tc-prevent-outages",
     "tc-stop-churn",
     "tc-voice-of-customer"
-   ]
+   ],
+   "ui": {
+    "appTitle": "Telecommunications Lab Companion",
+    "eyebrow": "Hands-on lab · Telecommunications",
+    "welcome": {
+     "headline": "What if the network and every subscriber could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes a team weeks: early warning on degrading cell sites, a model for subscribers about to leave and call-centre voice of the customer read by AI.",
+      "Everything runs in your own Snowflake account on synthetic network and subscriber data, generated at install, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "Fix the network first",
+      "text": "Rank the cell sites degrading fastest and see which subscribers they affect."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI hear the customer",
+      "text": "Every call becomes sentiment, reason, intent to leave and vulnerability with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a network assistant that answers network questions and reports on any cell site."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Stay in control",
+      "text": "Personal details are masked by role, and marketing reaches only subscribers who consented."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Network Operations",
+       "modules": "TC-NO1",
+       "label": "What you'll do:",
+       "text": "Spot the cell sites that are about to fail from their own KPIs, and give the business one definition of network health."
+      },
+      {
+       "name": "Data Scientist",
+       "modules": "TC-DS1",
+       "label": "What you'll do:",
+       "text": "Find the subscribers about to leave, and show the mix of poor coverage and price rises that gives them away."
+      },
+      {
+       "name": "Customer Experience",
+       "modules": "TC-CX1",
+       "label": "What you'll do:",
+       "text": "Read every call for sentiment, reason, intent to leave and vulnerability, and check disputed bills with AI."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "TC-NO1, TC-AI1",
+       "label": "What you'll do:",
+       "text": "Build a network assistant that answers network questions and reports on any cell site, on the same governed data."
+      },
+      {
+       "name": "Governance",
+       "modules": "TC-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts work with subscriber data without seeing personal details, and prove marketing only reaches customers who consented."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with TC-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your network",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": false,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "telco",
+       "name": "Telco",
+       "business": "Every business",
+       "schema": "AIHOL.TELCO",
+       "summary": "10 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "TC_CELL_SITES",
+         "grain": "one row per cell site",
+         "rows": 400
+        },
+        {
+         "name": "TC_NETWORK_KPIS",
+         "grain": "one row per site per hour, November 2026",
+         "rows": 288000
+        },
+        {
+         "name": "TC_OUTAGES",
+         "grain": "one row per site outage",
+         "rows": 36
+        },
+        {
+         "name": "TC_PLANS",
+         "grain": "one row per plan",
+         "rows": 8
+        },
+        {
+         "name": "TC_SUBSCRIBERS",
+         "grain": "one row per subscriber",
+         "rows": 20000
+        },
+        {
+         "name": "TC_USAGE_MONTHLY",
+         "grain": "one row per subscriber per month",
+         "rows": 100000
+        },
+        {
+         "name": "TC_BILLS",
+         "grain": "one row per subscriber per month",
+         "rows": 100000
+        },
+        {
+         "name": "TC_SUPPORT_TICKETS",
+         "grain": "one row per support ticket",
+         "rows": 12857
+        },
+        {
+         "name": "TC_CALL_TRANSCRIPTS",
+         "grain": "one row per call or chat (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "TC_BILL_PDFS",
+         "grain": "one PDF per sampled October bill",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "TC-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   }
   },
   {
    "id": "tv",
@@ -1623,7 +2788,146 @@
     "tv-protect-room-revenue",
     "tv-service-recovery",
     "tv-revenue-assistant"
-   ]
+   ],
+   "ui": {
+    "appTitle": "Travel and Hospitality Lab Companion",
+    "eyebrow": "Hands-on lab · Travel and Hospitality",
+    "welcome": {
+     "headline": "What if every hotel and guest could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes a team weeks: a trusted view of occupancy and RevPAR, a model for bookings likely to cancel and guest reviews turned into service recovery.",
+      "Everything runs in your own Snowflake account on synthetic hotel and guest data, generated at install, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "Price with confidence",
+      "text": "One definition of occupancy, rate and RevPAR that revenue managers can question in plain English."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI read the reviews",
+      "text": "Every review becomes sentiment, topic and compensation with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a revenue assistant that answers trading questions and reports on any hotel."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Stay in control",
+      "text": "Personal details are masked by role, and marketing reaches only guests who consented."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Revenue Manager",
+       "modules": "TV-RM1",
+       "label": "What you'll do:",
+       "text": "Give every hotel one definition of occupancy, ADR and RevPAR, and see where and when rooms are worth most."
+      },
+      {
+       "name": "Data Scientist",
+       "modules": "TV-DS1",
+       "label": "What you'll do:",
+       "text": "Find the bookings about to cancel, and show the long-lead OTA flexible mix that gives them away."
+      },
+      {
+       "name": "Guest Experience",
+       "modules": "TV-GX1",
+       "label": "What you'll do:",
+       "text": "Read every review for sentiment, topic and compensation, find the hotel with a problem and win back loyal guests."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "TV-RM1, TV-AI1",
+       "label": "What you'll do:",
+       "text": "Build a revenue assistant that answers trading questions and reports on any hotel, on the same governed data."
+      },
+      {
+       "name": "Governance",
+       "modules": "TV-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts work with guest data without seeing personal details, and prove marketing only reaches guests who consented."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with TV-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your hotels",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": false,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "travel",
+       "name": "Travel",
+       "business": "Every business",
+       "schema": "AIHOL.TRAVEL",
+       "summary": "8 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "TV_HOTELS",
+         "grain": "one row per hotel",
+         "rows": 24
+        },
+        {
+         "name": "TV_GUESTS",
+         "grain": "one row per guest",
+         "rows": 30000
+        },
+        {
+         "name": "TV_BOOKINGS",
+         "grain": "one row per booking, arrivals June to November 2026",
+         "rows": 167708
+        },
+        {
+         "name": "TV_HOTEL_NIGHTS",
+         "grain": "one row per hotel per night",
+         "rows": 4392
+        },
+        {
+         "name": "TV_ANCILLARY_SPEND",
+         "grain": "one row per charge on a stay",
+         "rows": 188175
+        },
+        {
+         "name": "TV_GUEST_SURVEYS",
+         "grain": "one row per post-stay survey",
+         "rows": 34536
+        },
+        {
+         "name": "TV_GUEST_REVIEWS",
+         "grain": "one row per review or complaint email (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "TV_FOLIO_PDFS",
+         "grain": "one PDF per sampled guest folio",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "TV-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   }
   }
  ],
  "modules": [

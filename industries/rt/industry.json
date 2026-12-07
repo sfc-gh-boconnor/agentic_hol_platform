@@ -99,5 +99,38 @@
     "aiCalls": 600,
     "credits": null,
     "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 21 s, AI reviews 26 s, receipt images 22 s, grants 3 s"
+  },
+  "ui": {
+    "welcome": {
+      "headline": "What if every store and shopper could answer back?",
+      "intro": [
+        "In the next few hours you'll turn shopper, store and review data into what usually takes a team weeks: loyalty insight, a trusted view of store sales and an assistant a store manager can question in plain English.",
+        "Everything runs in your own Snowflake account on synthetic retail data, generated at install. No real shoppers, so experiment freely."
+      ],
+      "demoLabel": ""
+    },
+    "benefits": [
+      {
+        "icon": "Workflow",
+        "title": "Know your shoppers",
+        "text": "Find who is about to lapse and what the loyalty tiers are really worth, from one governed copy of the data."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Let AI read the reviews",
+        "text": "Cortex Code and AI SQL turn thousands of reviews and receipts into topics, sentiment and totals."
+      },
+      {
+        "icon": "Bot",
+        "title": "Put agents to work",
+        "text": "Build an assistant a store manager can ask about sales or a single basket."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Stay in control",
+        "text": "Shopper identifiers are masked by role, and each team sees only the consented data it should."
+      }
+    ],
+    "noteLabel": "In your business"
   }
 }

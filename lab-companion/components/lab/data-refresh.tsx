@@ -21,7 +21,7 @@ type Status = {
 const SCOPES = {
   CONTENT: { label: "Reload lab content", detail: "Fetches the lab repository and reloads the modules, steps, prompts and clips into AIHOL.CONTENT, describes new or changed clips with AI and refreshes the lab search. Attendees see the changes within a minute, with no redeploy. Lab data and attendee work are not touched. About 1 minute, longer when many clips changed." },
   TEXT: { label: "Reset AI and DS text data", detail: "Calls, emails, complaints, fraud cases, SARs, disputes and evidence files (AI4, AI5, DS). About 1 minute." },
-  ALL: { label: "Reload all lab data", detail: "Every data set: corporate payments, retail banking, branch network and text. About 3 minutes." },
+  ALL: { label: "Reload all lab data", detail: "Every banking data set: corporate payments, retail banking, branch network and text. Other industries are installed from the Facilitator console. About 3 minutes." },
   DEMO: { label: "Rebuild the executive demo", detail: "Copies the current lab data into AIHOL_DEMO and rebuilds the maps, model, AI results, search and assistant. About 5 minutes. Lab tables and attendee work are not touched." },
   RESET: { label: "Reset attendee work", detail: "Removes everything attendees have built: dbt models and marts, dynamic tables and tasks, semantic views, agents (including ones published to CoWork), models, apps, search services, governance tables, the DE3 Postgres instance and mirror, and every Check my work tick. Keeps the source data, the Lab Companion, the audit and CoWork packs and the executive demo. Workspaces and personal databases are not touched. This can't be undone." },
 } as const

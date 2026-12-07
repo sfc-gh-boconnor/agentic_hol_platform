@@ -7,6 +7,8 @@ const industry = (id: string, business: string[]): Industry => ({
   id, title: id, summary: "", accent: "", codePrefix: "", business, tracks: {},
   architecture: { lanes: [], governance: { name: "", icon: "ShieldCheck", detail: "", modules: [] }, intro: "", points: [] },
   pathways: {}, useCases: [],
+  ui: { appTitle: id, eyebrow: id, welcome: { headline: "", intro: [], demoLabel: "" }, benefits: [], productCards: { intro: "", cards: [] }, howItWorks: [], noteLabel: "",
+    features: { dataMap: true, architecture: true, executiveDemo: false, regulations: false }, dataMap: { products: [], joinKeys: [] } },
 })
 const step = { title: "Do it", body: "", where: "", prompt: "p", sql: "", expect: "", checkId: "", pasteInto: "" }
 const mod = (code: string, extra: Record<string, unknown> = {}) => ({ code, title: "T", steps: [step], ...extra })

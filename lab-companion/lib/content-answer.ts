@@ -66,7 +66,7 @@ function prompt(question: string, cat: string, hits: SearchHit[]): string {
   const excerpts = hits
     .map((h, i) => `[${i + 1}] ${h.module ? `${h.module}${h.step ? ` step ${h.step}` : ""}: ` : ""}${h.title}\n${(h.text ?? h.snippet).replace(/\s+\n/g, "\n")}`)
     .join("\n\n")
-  return `You answer questions about a Snowflake hands-on lab for banks, for the people taking or running it.
+  return `You answer questions about a Snowflake hands-on lab, for the people taking or running it.
 Use ONLY the lab catalogue and the numbered excerpts below. Count and list from the catalogue exactly.
 When you use an excerpt, cite it like [2]. If the sources don't answer the question, say so in one sentence and suggest a module or a search term.
 Be brief: a direct answer first, then at most a few bullets. Plain English, UK spelling, no preamble, no headings.

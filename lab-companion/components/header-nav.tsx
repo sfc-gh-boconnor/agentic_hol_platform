@@ -16,15 +16,20 @@ const SECTIONS = [
 ]
 
 /** HeaderNav: the section tabs in the top bar; the current section is highlighted. */
-export function HeaderNav() {
+export function HeaderNav({ features }: { features?: { dataMap: boolean; architecture: boolean; executiveDemo: boolean; regulations: boolean } }) {
   const path = usePathname() ?? "/"
   const info = useLabMode().data
   // attendee replies a helper hasn't seen: a count on the Facilitator tab, on every page
   const unread = useHelperInbox(!!(info?.admin || info?.helper)).unread.length
   // facilitators and helpers also get their console (lab mode, attendees, helper view)
+  const shown = SECTIONS.filter((s) =>
+    s.href === "/architecture" ? features?.architecture !== false
+    : s.href === "/data" ? features?.dataMap !== false
+    : s.href === "/demo" ? features?.executiveDemo === true
+    : true)
   const sections = info?.admin || info?.helper
-    ? [...SECTIONS, { href: "/facilitator", label: "Facilitator", match: (p: string) => p.startsWith("/facilitator") }]
-    : SECTIONS
+    ? [...shown, { href: "/facilitator", label: "Facilitator", match: (p: string) => p.startsWith("/facilitator") }]
+    : shown
   return (
     <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
       {sections.map((s) => {

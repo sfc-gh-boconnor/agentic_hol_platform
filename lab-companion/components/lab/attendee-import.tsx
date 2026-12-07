@@ -71,7 +71,7 @@ function toCsv(results: Result[], snowsight: string, app: string) {
   return [head.join(","), ...lines].join("\n")
 }
 
-const SAMPLE = "first_name,last_name,email,team,helper\nAda,Lovelace,ada.lovelace@examplebank.co.uk,Blue,\nAlan,Turing,alan.turing@examplebank.co.uk,Green,\nGrace,Hopper,grace.hopper@snowflake.com,,yes"
+const SAMPLE = "first_name,last_name,email,team,helper\nAda,Lovelace,ada.lovelace@example.com,Blue,\nAlan,Turing,alan.turing@example.com,Green,\nGrace,Hopper,grace.hopper@snowflake.com,,yes"
 
 /**
  * Add attendees to a multi-user lab: paste or upload a list, check it, create the users. The one-time

@@ -1,9 +1,11 @@
+import { requireFeature } from "@/lib/industry"
 import { PageHeader } from "@/components/page-header"
 import { DemoInbox } from "@/components/demo/inbox"
 
 export const dynamic = "force-dynamic"
 
-export default function DemoInboxPage() {
+export default async function DemoInboxPage() {
+  await requireFeature("executiveDemo")
   return (
     <main className="mx-auto w-full max-w-[1600px] space-y-6 px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
       <PageHeader

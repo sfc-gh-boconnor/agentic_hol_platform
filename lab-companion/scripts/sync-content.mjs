@@ -101,7 +101,7 @@ function parseReadme(md) {
     build: list("What you'll build"),
     steps: parseSteps(sections.Steps ?? []),
     check: text("Check your work"),
-    note: text("In your bank"),
+    note: text(Object.keys(sections).find((k) => k.startsWith("In your ")) ?? "In your organisation"),
   }
 }
 
@@ -122,6 +122,48 @@ const DEFAULTS = {
 }
 const problems = []
 let missingMedia = 0
+
+
+// What the app says about an industry (home page, header, data map, nav): industry.json "ui", with
+// defaults built from the pack where it is silent. The app holds no industry text of its own.
+function buildUi(meta, id, prefix, pathways) {
+  const ui = meta.ui ?? {}
+  const where = `industries/${id}/industry.json ui`
+  const need = (v, what) => { if (!v) problems.push(`${where}: needs ${what}`); return v }
+  const welcome = ui.welcome ?? {}
+  need(welcome.headline, "welcome.headline"); need(welcome.intro?.length, "welcome.intro")
+  need(ui.benefits?.length, "benefits")
+  const cards = ui.productCards?.cards ?? Object.entries(pathways).map(([persona, p]) => ({
+    name: persona, modules: p.modules.filter((m) => !m.endsWith("C0")).join(", ") || p.modules.join(", "),
+    label: "What you'll do:", text: p.blurb,
+  }))
+  const bySchema = new Map()
+  for (const d of meta.dataProducts ?? []) {
+    if (!bySchema.has(d.schema)) bySchema.set(d.schema, [])
+    bySchema.get(d.schema).push({ name: d.table, grain: d.grain, rows: d.rows })
+  }
+  const derivedProducts = [...bySchema].map(([schema, tables]) => ({
+    id: schema.toLowerCase(), name: schema.split("_").map((w) => w[0] + w.slice(1).toLowerCase()).join(" "),
+    business: (meta.business ?? []).at(-1) ?? "", schema: `AIHOL.${schema}`,
+    summary: `${tables.length} tables generated in your account at install. All synthetic.`,
+    tables, modules: [`${prefix}C0`], alsoWorksFor: "",
+  }))
+  return {
+    appTitle: ui.appTitle ?? `${meta.title} Lab Companion`,
+    eyebrow: ui.eyebrow ?? `Hands-on lab \u00b7 ${meta.title}`,
+    welcome: { headline: welcome.headline ?? "", intro: welcome.intro ?? [], demoLabel: welcome.demoLabel ?? "" },
+    benefits: ui.benefits ?? [],
+    productCards: { intro: ui.productCards?.intro ?? "Every pattern carries over to the others, and to your own.", cards },
+    howItWorks: ui.howItWorks ?? [
+      `Start with ${prefix}C0 to tour the data.`,
+      "Pick the pathway that matches your role. Each module stands alone.",
+      "Paste the prompts, then press Check my work to confirm it worked.",
+    ],
+    noteLabel: ui.noteLabel ?? "In your organisation",
+    features: { dataMap: true, architecture: true, executiveDemo: false, regulations: false, ...(ui.features ?? {}) },
+    dataMap: { products: ui.dataMap?.products ?? derivedProducts, joinKeys: ui.dataMap?.joinKeys ?? [] },
+  }
+}
 
 function loadPack(id) {
   const dir = join(INDUSTRIES, id)
@@ -201,6 +243,7 @@ function loadPack(id) {
     id, title: meta.title, summary: meta.summary, business: meta.business ?? [], accent: meta.accent ?? "",
     codePrefix: prefix, tracks: meta.tracks, install: meta.install ?? {},
     architecture, pathways, useCases: useCases.map((u) => u.id),
+    ui: buildUi(meta, id, prefix, pathways),
   }
   return { industry, mods, cus, checks, prereqs, pathways, useCases }
 }

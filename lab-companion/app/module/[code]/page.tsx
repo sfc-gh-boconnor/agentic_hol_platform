@@ -162,10 +162,12 @@ export default async function ModulePage({ params }: { params: Promise<{ code: s
             <CardHeader><CardTitle>Success looks like</CardTitle></CardHeader>
             <CardContent className="text-sm"><InlineMd text={m.check} /></CardContent>
           </Card>
-          <Card>
-            <CardHeader><CardTitle>In your bank</CardTitle></CardHeader>
-            <CardContent className="text-sm text-muted-foreground"><InlineMd text={m.note} /></CardContent>
-          </Card>
+          {m.note && (
+            <Card>
+              <CardHeader><CardTitle>{content.industries.find((i) => i.id === m.industry)?.ui.noteLabel ?? "In your organisation"}</CardTitle></CardHeader>
+              <CardContent className="text-sm text-muted-foreground"><InlineMd text={m.note} /></CardContent>
+            </Card>
+          )}
           {next && (
             <Button asChild variant="outline" className="w-full">
               <Link href={`/module/${next.code}`}>Next: {next.code} {next.title}</Link>

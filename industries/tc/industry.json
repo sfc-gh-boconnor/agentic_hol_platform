@@ -17,34 +17,149 @@
     "gov": "Governance"
   },
   "dataProducts": [
-    { "schema": "TELCO", "table": "TC_CELL_SITES", "grain": "one row per cell site", "rows": 400, "generator": "generate/01_tables.sql" },
-    { "schema": "TELCO", "table": "TC_NETWORK_KPIS", "grain": "one row per site per hour, November 2026", "rows": 288000, "generator": "generate/01_tables.sql" },
-    { "schema": "TELCO", "table": "TC_OUTAGES", "grain": "one row per site outage", "rows": 36, "generator": "generate/01_tables.sql" },
-    { "schema": "TELCO", "table": "TC_PLANS", "grain": "one row per plan", "rows": 8, "generator": "generate/01_tables.sql" },
-    { "schema": "TELCO", "table": "TC_SUBSCRIBERS", "grain": "one row per subscriber", "rows": 20000, "generator": "generate/01_tables.sql" },
-    { "schema": "TELCO", "table": "TC_USAGE_MONTHLY", "grain": "one row per subscriber per month", "rows": 100000, "generator": "generate/01_tables.sql" },
-    { "schema": "TELCO", "table": "TC_BILLS", "grain": "one row per subscriber per month", "rows": 100000, "generator": "generate/01_tables.sql" },
-    { "schema": "TELCO", "table": "TC_SUPPORT_TICKETS", "grain": "one row per support ticket", "rows": 12857, "generator": "generate/01_tables.sql" },
-    { "schema": "TELCO", "table": "TC_CALL_TRANSCRIPTS", "grain": "one row per call or chat (AI written)", "rows": 400, "generator": "generate/02_ai_text.sql" },
-    { "schema": "TELCO", "table": "TC_BILL_PDFS", "grain": "one PDF per sampled October bill", "rows": 100, "generator": "generate/03_assets.sql" }
+    {
+      "schema": "TELCO",
+      "table": "TC_CELL_SITES",
+      "grain": "one row per cell site",
+      "rows": 400,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TELCO",
+      "table": "TC_NETWORK_KPIS",
+      "grain": "one row per site per hour, November 2026",
+      "rows": 288000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TELCO",
+      "table": "TC_OUTAGES",
+      "grain": "one row per site outage",
+      "rows": 36,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TELCO",
+      "table": "TC_PLANS",
+      "grain": "one row per plan",
+      "rows": 8,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TELCO",
+      "table": "TC_SUBSCRIBERS",
+      "grain": "one row per subscriber",
+      "rows": 20000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TELCO",
+      "table": "TC_USAGE_MONTHLY",
+      "grain": "one row per subscriber per month",
+      "rows": 100000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TELCO",
+      "table": "TC_BILLS",
+      "grain": "one row per subscriber per month",
+      "rows": 100000,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TELCO",
+      "table": "TC_SUPPORT_TICKETS",
+      "grain": "one row per support ticket",
+      "rows": 12857,
+      "generator": "generate/01_tables.sql"
+    },
+    {
+      "schema": "TELCO",
+      "table": "TC_CALL_TRANSCRIPTS",
+      "grain": "one row per call or chat (AI written)",
+      "rows": 400,
+      "generator": "generate/02_ai_text.sql"
+    },
+    {
+      "schema": "TELCO",
+      "table": "TC_BILL_PDFS",
+      "grain": "one PDF per sampled October bill",
+      "rows": 100,
+      "generator": "generate/03_assets.sql"
+    }
   ],
   "aiText": [
-    { "table": "TC_CALL_TRANSCRIPTS", "rows": 400, "model": "claude-sonnet-4-5", "generator": "generate/02_ai_text.sql" }
+    {
+      "table": "TC_CALL_TRANSCRIPTS",
+      "rows": 400,
+      "model": "claude-sonnet-4-5",
+      "generator": "generate/02_ai_text.sql"
+    }
   ],
   "assets": [
-    { "stage": "AIHOL.TELCO.TC_BILL_PDFS", "kind": "bill", "count": 100, "generator": "generate/03_assets.sql" }
+    {
+      "stage": "AIHOL.TELCO.TC_BILL_PDFS",
+      "kind": "bill",
+      "count": 100,
+      "generator": "generate/03_assets.sql"
+    }
   ],
   "externalLinks": [],
   "install": {
     "steps": [
-      { "name": "Telco: cell sites, network KPIs, subscribers, bills, tickets", "script": "generate/01_tables.sql" },
-      { "name": "Telco: call transcripts written by AI", "script": "generate/02_ai_text.sql" },
-      { "name": "Telco: bill PDFs", "script": "generate/03_assets.sql" },
-      { "name": "Telco: attendee access", "script": "generate/04_serve.sql" }
+      {
+        "name": "Telco: cell sites, network KPIs, subscribers, bills, tickets",
+        "script": "generate/01_tables.sql"
+      },
+      {
+        "name": "Telco: call transcripts written by AI",
+        "script": "generate/02_ai_text.sql"
+      },
+      {
+        "name": "Telco: bill PDFs",
+        "script": "generate/03_assets.sql"
+      },
+      {
+        "name": "Telco: attendee access",
+        "script": "generate/04_serve.sql"
+      }
     ],
     "minutes": 1.3,
     "aiCalls": 400,
     "credits": null,
     "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 26 s, AI transcripts 27 s, bill PDFs 16 s, grants 3 s"
+  },
+  "ui": {
+    "welcome": {
+      "headline": "What if the network and every subscriber could answer back?",
+      "intro": [
+        "In the next few hours you'll build what usually takes a team weeks: early warning on degrading cell sites, a model for subscribers about to leave and call-centre voice of the customer read by AI.",
+        "Everything runs in your own Snowflake account on synthetic network and subscriber data, generated at install, so experiment freely."
+      ],
+      "demoLabel": ""
+    },
+    "benefits": [
+      {
+        "icon": "Workflow",
+        "title": "Fix the network first",
+        "text": "Rank the cell sites degrading fastest and see which subscribers they affect."
+      },
+      {
+        "icon": "Sparkles",
+        "title": "Let AI hear the customer",
+        "text": "Every call becomes sentiment, reason, intent to leave and vulnerability with AI SQL."
+      },
+      {
+        "icon": "Bot",
+        "title": "Put agents to work",
+        "text": "Build a network assistant that answers network questions and reports on any cell site."
+      },
+      {
+        "icon": "ShieldCheck",
+        "title": "Stay in control",
+        "text": "Personal details are masked by role, and marketing reaches only subscribers who consented."
+      }
+    ],
+    "noteLabel": "In your network"
   }
 }

@@ -1,9 +1,11 @@
+import { requireFeature } from "@/lib/industry"
 import { PageHeader } from "@/components/page-header"
 import { RegulationMap } from "@/components/demo/regulation"
 
 export const dynamic = "force-dynamic"
 
-export default function DemoRegulationsPage() {
+export default async function DemoRegulationsPage() {
+  await requireFeature("regulations")
   return (
     <main className="mx-auto w-full max-w-[1600px] space-y-6 px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
       <PageHeader
