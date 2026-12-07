@@ -513,7 +513,7 @@ export const CHECKS: Record<string, Check[]> = {
       // The agent's observability events record who asked; leave out admin and service users.
       // Charts, threads, automations, documents and dashboards are artifacts with no SQL view yet.
       sql: `SELECT COUNT(*) >= 1 AS OK, COUNT(*) || ' CoWork requests to Payments Ops CoWork' AS DETAIL
-            FROM TABLE(SNOWFLAKE.LOCAL.GET_AI_OBSERVABILITY_EVENTS('SNOWFLAKE_INTELLIGENCE', 'AGENTS', 'PAYMENTS_OPS_COWORK', 'CORTEX AGENT'))
+            FROM TABLE(SNOWFLAKE.LOCAL.GET_AI_OBSERVABILITY_EVENTS('SNOWFLAKE_INTELLIGENCE', 'AGENTS', 'AIHOL_OPS_COWORK', 'CORTEX AGENT'))
             WHERE timestamp >= DATEADD('day', -1, CURRENT_TIMESTAMP())
               AND record:"name"::STRING = 'CORTEX_AGENT_REQUEST'
               AND record_attributes:"snow.ai.observability.user.name"::STRING NOT IN ('EMERGENCY_SERVICE_USER', 'DATAOPS_SERVICE_ADMIN', 'SYSTEM', 'ADMIN')`,
@@ -842,8 +842,8 @@ const pre = {
   },
   coworkAgent: {
     id: "pre_cowork_agent",
-    label: "Agent PAYMENTS_OPS_COWORK exists for CoWork",
-    sql: show("SHOW AGENTS LIKE 'PAYMENTS_OPS_COWORK' IN SCHEMA SNOWFLAKE_INTELLIGENCE.AGENTS", "Agent"),
+    label: "Agent AIHOL_OPS_COWORK exists for CoWork",
+    sql: show("SHOW AGENTS LIKE 'AIHOL_OPS_COWORK' IN SCHEMA SNOWFLAKE_INTELLIGENCE.AGENTS", "Agent"),
     hint: "Built by setup/09_cowork_pack.sql at provisioning. Ask the facilitator to run it.",
   },
   gateway: {

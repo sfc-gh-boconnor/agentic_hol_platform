@@ -41,9 +41,9 @@ describe("lab-scope (multi-user lab namespaces)", () => {
   })
 
   it("suffixes CoWork agents but not the provisioned one", () => {
-    const out = scopeText("SHOW AGENTS LIKE 'CORPORATE_PAYMENTS_360' IN SCHEMA SNOWFLAKE_INTELLIGENCE.AGENTS; PAYMENTS_OPS_COWORK", ns)
+    const out = scopeText("SHOW AGENTS LIKE 'CORPORATE_PAYMENTS_360' IN SCHEMA SNOWFLAKE_INTELLIGENCE.AGENTS; AIHOL_OPS_COWORK", ns)
     expect(out).toContain(`'CORPORATE_PAYMENTS_360${ns.suffix}'`)
-    expect(out).toContain("PAYMENTS_OPS_COWORK")
+    expect(out).toContain("AIHOL_OPS_COWORK")
     expect(scopeText(out, ns)).toBe(out) // idempotent
   })
 

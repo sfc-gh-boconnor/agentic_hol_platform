@@ -210,8 +210,8 @@ KINDS = [("APPLICATION SERVICES", "APPLICATION SERVICE", False),  # APP1's app (
          ("DBT PROJECTS", "DBT PROJECT", False), ("MASKING POLICIES", "MASKING POLICY", False),
          ("ROW ACCESS POLICIES", "ROW ACCESS POLICY", False), ("TAGS", "TAG", False),
          ("ARTIFACT REPOSITORIES", "ARTIFACT REPOSITORY", False)]  # the builds behind APP1's app
-# CoWork agents attendees publish (OPS1, AI1, AI3, DA3); PAYMENTS_OPS_COWORK is provisioned
-SI_KEEP = {"PAYMENTS_OPS_COWORK"}
+# CoWork agents attendees publish (OPS1, AI1, AI3, DA3); AIHOL_OPS_COWORK is provisioned
+SI_KEEP = {"AIHOL_OPS_COWORK"}
 # The shared lab Workspace: INSTALL.sql records where it made it (WORKSPACE in LAB.SETUP_CONFIG);
 # DataOps events create it in DEFAULT_DATABASE.PUBLIC
 WS_DEFAULT = 'DEFAULT_DATABASE.PUBLIC."agentic-hol-platform"'

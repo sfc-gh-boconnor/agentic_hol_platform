@@ -4,7 +4,7 @@
 |---|---|
 | **Persona** | Payments Ops lead / relationship manager (business user) |
 | **Time** | ~45 min |
-| **Prerequisites** | C1 only. Uses the ready-made agent **Payments Ops CoWork** (`SNOWFLAKE_INTELLIGENCE.AGENTS.PAYMENTS_OPS_COWORK`), built at provisioning |
+| **Prerequisites** | C1 only. Uses the ready-made agent **Payments Ops CoWork** (`SNOWFLAKE_INTELLIGENCE.AGENTS.AIHOL_OPS_COWORK`), built at provisioning |
 | **Reference** | [`ops3.sql`](ops3.sql) |
 
 ## Business question

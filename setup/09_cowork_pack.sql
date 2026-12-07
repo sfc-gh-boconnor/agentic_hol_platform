@@ -7,7 +7,7 @@
 --   AIHOL.COWORK_PACK.PAYMENT_ACTIVITY   one row per payment, with client, sector and RM
 --   AIHOL.COWORK_PACK.CLIENT_FEEDBACK    client feedback with sector (DA1's Logistics story)
 --   AIHOL.COWORK_PACK.SV_PAYMENTS_OPS    semantic view over both
---   SNOWFLAKE_INTELLIGENCE.AGENTS.PAYMENTS_OPS_COWORK  agent with Analyst + code execution
+--   SNOWFLAKE_INTELLIGENCE.AGENTS.AIHOL_OPS_COWORK  agent with Analyst + code execution
 --     (code execution is what CoWork's document generation needs)
 -- Objects are owned by AIHOL_PARTICIPANT, so attendees can tune the agent.
 -- =====================================================
@@ -85,7 +85,7 @@ CREATE OR REPLACE SEMANTIC VIEW SV_PAYMENTS_OPS
   COMMENT = 'OPS3 CoWork pack: payments, failures and client feedback';
 
 -- CoWork lists agents in SNOWFLAKE_INTELLIGENCE.AGENTS (setup 00 grants CREATE AGENT there)
-CREATE OR REPLACE AGENT SNOWFLAKE_INTELLIGENCE.AGENTS.PAYMENTS_OPS_COWORK
+CREATE OR REPLACE AGENT SNOWFLAKE_INTELLIGENCE.AGENTS.AIHOL_OPS_COWORK
   COMMENT = 'OPS3: payments operations agent for Snowflake CoWork (charts, Deep Research, automations, documents)'
   PROFILE = '{"display_name": "Payments Ops CoWork", "color": "blue"}'
   FROM SPECIFICATION
