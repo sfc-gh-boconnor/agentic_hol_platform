@@ -117,6 +117,15 @@ BEGIN
     EXCEPTION
         WHEN OTHER THEN NULL;   -- an account without setup/17: standalone
     END;
+    -- a pack's catch-up comes from wherever the pack does (its own repo, when it has one), unless
+    -- CATCHUP_SOURCE points at a test stage
+    IF (STARTSWITH(path, 'industries/') AND src = '@AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/') THEN
+        BEGIN
+            SELECT AIHOL.LAB.PACK_SOURCE(SPLIT_PART(:path, '/', 2)) INTO :src;
+        EXCEPTION
+            WHEN OTHER THEN NULL;   -- no setup/20 yet: the lab repo
+        END;
+    END IF;
     -- only names LAB.ADD_ATTENDEES made reach SQL as text
     IF (NOT REGEXP_LIKE(lab_db, '[A-Z0-9_]+') OR NOT REGEXP_LIKE(lab_role, '[A-Z0-9_]+')) THEN
         RETURN 'Bad lab namespace for ' || who;

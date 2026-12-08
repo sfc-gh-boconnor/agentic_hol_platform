@@ -17,6 +17,78 @@ USE ROLE AIHOL_ADMIN;
 USE WAREHOUSE AIHOL_WH;
 
 -- -----------------------------------------------------
+-- Where a pack is read from. Each industry can live in its own repo (agentic_hol_<industry>):
+-- SETUP_CONFIG INDUSTRY_REPOS = '{"rt": "https://github.com/<org>/agentic_hol_retail.git", ...}'
+-- connects each as AIHOL_SETUP.PUBLIC.IND_<ID> (CONNECT_INDUSTRY_REPOS). Order:
+--   1. SETUP_CONFIG INDUSTRY_SOURCE: a stage holding unpublished packs (testing)
+--   2. the pack's own repo, when INDUSTRY_REPOS lists it
+--   3. this engine repo (industries/<id>/ in HOL_REPO)
+-- Every pack keeps the same layout (industries/<id>/...) in whichever repo holds it.
+-- -----------------------------------------------------
+CREATE OR REPLACE FUNCTION AIHOL.LAB.PACK_SOURCE(ID VARCHAR)
+RETURNS VARCHAR
+COMMENT = 'Stage path an industry pack is read from: INDUSTRY_SOURCE, else its own repo IND_<ID>, else HOL_REPO'
+AS
+$$
+    SELECT COALESCE(
+        MAX(IFF(KEY = 'INDUSTRY_SOURCE', VALUE, NULL)),
+        MAX(IFF(KEY = 'INDUSTRY_REPOS' AND TRY_PARSE_JSON(VALUE)[LOWER(ID)] IS NOT NULL
+                AND REGEXP_LIKE(LOWER(ID), '[a-z][a-z0-9]{0,15}'),
+                '@AIHOL_SETUP.PUBLIC.IND_' || UPPER(ID) || '/branches/main/', NULL)),
+        '@AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/')
+      FROM AIHOL.LAB.SETUP_CONFIG
+$$;
+
+-- Connect (or refresh) each repo in INDUSTRY_REPOS as AIHOL_SETUP.PUBLIC.IND_<ID>. Private repos
+-- use the account's GitHub secret AIHOL_SETUP.PUBLIC.GITHUB_PAT when it exists (git_repo.sql grants
+-- AIHOL_ADMIN what it needs). Only github.com URLs and pack ids reach the SQL text.
+CREATE OR REPLACE PROCEDURE AIHOL.LAB.CONNECT_INDUSTRY_REPOS()
+RETURNS VARCHAR
+LANGUAGE SQL
+COMMENT = 'Create and fetch AIHOL_SETUP.PUBLIC.IND_<ID> for every industry repo in SETUP_CONFIG INDUSTRY_REPOS'
+EXECUTE AS CALLER
+AS
+$$
+DECLARE
+    repos   VARIANT;
+    done    VARCHAR DEFAULT '';
+    pack    VARCHAR;
+    url     VARCHAR;
+    repo    VARCHAR;
+    has_pat BOOLEAN DEFAULT FALSE;
+BEGIN
+    SELECT TRY_PARSE_JSON(MAX(VALUE)) INTO :repos FROM AIHOL.LAB.SETUP_CONFIG WHERE KEY = 'INDUSTRY_REPOS';
+    IF (repos IS NULL OR TYPEOF(repos) <> 'OBJECT' OR ARRAY_SIZE(OBJECT_KEYS(repos)) = 0) THEN
+        RETURN 'No industry repos (SETUP_CONFIG INDUSTRY_REPOS): every pack is read from the lab repo';
+    END IF;
+    SELECT COUNT(*) > 0 INTO :has_pat FROM AIHOL_SETUP.INFORMATION_SCHEMA.SECRETS
+     WHERE SECRET_SCHEMA = 'PUBLIC' AND SECRET_NAME = 'GITHUB_PAT';
+    LET rs RESULTSET := (SELECT f.KEY AS P, f.VALUE::VARCHAR AS U FROM TABLE(FLATTEN(INPUT => :repos)) f);
+    LET c CURSOR FOR rs;
+    FOR r IN c DO
+        pack := LOWER(r.P);
+        url := r.U;
+        IF (NOT REGEXP_LIKE(pack, '[a-z][a-z0-9]{0,15}')) THEN
+            RETURN 'Bad industry id ' || pack || ' in INDUSTRY_REPOS';
+        END IF;
+        IF (NOT REGEXP_LIKE(COALESCE(url, ''), 'https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+[.]git')) THEN
+            RETURN 'Bad repo URL for ' || pack || ' in INDUSTRY_REPOS: must be https://github.com/<org>/<repo>.git';
+        END IF;
+        repo := 'AIHOL_SETUP.PUBLIC.IND_' || UPPER(pack);
+        EXECUTE IMMEDIATE 'CREATE GIT REPOSITORY IF NOT EXISTS ' || repo
+            || ' API_INTEGRATION = AIHOL_GITHUB ORIGIN = ''' || url || ''''
+            || IFF(has_pat, ' GIT_CREDENTIALS = AIHOL_SETUP.PUBLIC.GITHUB_PAT', '')
+            || ' COMMENT = ''Agentic HOL industry pack ' || pack || '''';
+        EXECUTE IMMEDIATE 'ALTER GIT REPOSITORY ' || repo || ' FETCH';
+        -- the catch-up runner and content loader read it as the caller
+        EXECUTE IMMEDIATE 'GRANT READ ON GIT REPOSITORY ' || repo || ' TO ROLE AIHOL_PARTICIPANT';
+        done := done || IFF(done = '', '', ', ') || pack;
+    END FOR;
+    RETURN 'Connected industry repos: ' || done;
+END;
+$$;
+
+-- -----------------------------------------------------
 -- One industry: read its manifest from the repo, run each install step, log each to
 -- DATA_LOAD_LOG with SCOPE 'INDUSTRY:<id>' (the Lab Companion progress bar reads it)
 -- -----------------------------------------------------
@@ -47,7 +119,7 @@ BEGIN
     END IF;
     -- testing a pack before it's published: SETUP_CONFIG INDUSTRY_SOURCE = '@<stage>/' holding the
     -- repo layout (industries/<id>/...), e.g. from setup/tools/stage_local_industries.sh
-    SELECT COALESCE(MAX(VALUE), :repo) INTO :repo FROM AIHOL.LAB.SETUP_CONFIG WHERE KEY = 'INDUSTRY_SOURCE';
+    SELECT AIHOL.LAB.PACK_SOURCE(:pack) INTO :repo;
     IF (NOT REGEXP_LIKE(repo, '@[A-Za-z0-9_."]+/([A-Za-z0-9_./-]*/)?')) THEN
         RETURN 'Bad INDUSTRY_SOURCE ' || repo;
     END IF;
@@ -121,6 +193,8 @@ BEGIN
     IF (list IS NULL OR TRIM(list) = '') THEN
         RETURN 'No industries chosen: set SETUP_CONFIG INDUSTRIES (e.g. ''fs,rt'') or pass IDS';
     END IF;
+    -- packs that live in their own repos: connect and fetch them first
+    CALL AIHOL.LAB.CONNECT_INDUSTRY_REPOS();
     LET rs RESULTSET := (SELECT DISTINCT LOWER(TRIM(VALUE::VARCHAR)) AS P FROM TABLE(FLATTEN(SPLIT(:list, ','))) WHERE TRIM(VALUE::VARCHAR) <> '');
     LET c CURSOR FOR rs;
     FOR r IN c DO
@@ -207,7 +281,7 @@ BEGIN
     IF (NOT REGEXP_LIKE(pack, '[a-z][a-z0-9]{0,15}') OR pack = 'fs') THEN
         RETURN 'Bad industry id ' || ID || ' (banking builds its demo with LOAD_LAB_DATA(''DEMO''))';
     END IF;
-    SELECT COALESCE(MAX(VALUE), :repo) INTO :repo FROM AIHOL.LAB.SETUP_CONFIG WHERE KEY = 'INDUSTRY_SOURCE';
+    SELECT AIHOL.LAB.PACK_SOURCE(:pack) INTO :repo;
     IF (NOT REGEXP_LIKE(repo, '@[A-Za-z0-9_."]+/([A-Za-z0-9_./-]*/)?')) THEN
         RETURN 'Bad INDUSTRY_SOURCE ' || repo;
     END IF;

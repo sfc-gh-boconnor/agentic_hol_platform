@@ -319,6 +319,11 @@ for (const u of useCases) if (u.industry !== "fs" && u.demo) {
   if (!ind?.demo?.stops?.some((s) => s.id === u.demo.stop)) problems.push(`use case ${u.id}: no stop ${u.demo.stop} in the ${u.industry} demo`)
 }
 if (problems.length) throw new Error(`Content problems:\n  ${problems.join("\n  ")}`)
+// --check: validate every pack and write nothing (tools/validate_pack.py, CI)
+if (process.argv.includes("--check")) {
+  console.log(`Content OK: ${industries.length} industries, ${modules.length} modules`)
+  process.exit(0)
+}
 
 // The first pack (banking) also fills the old top-level fields, so screens that don't yet pick an
 // industry keep working

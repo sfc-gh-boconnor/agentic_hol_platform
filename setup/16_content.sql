@@ -126,6 +126,40 @@ CREATE TABLE IF NOT EXISTS AIHOL.CONTENT.DOCUMENTS (
 ) COMMENT = 'Lab Companion content documents (pathways, architecture, useCases, catchups, industries), from content/lab-content.json';
 
 -- -----------------------------------------------------
+-- An industry pack published in its own repo carries the same content file (content/lab-content.json,
+-- framework plus that pack). LOAD_CONTENT takes the engine's content, then this swaps in each such
+-- pack's own slice: its industry entry, modules, Fast-forwards, checks and use cases.
+-- -----------------------------------------------------
+CREATE OR REPLACE FUNCTION AIHOL.CONTENT.MERGE_PACK_CONTENT(BASE VARIANT, PACK VARIANT, ID VARCHAR)
+RETURNS VARIANT
+LANGUAGE JAVASCRIPT
+COMMENT = 'Replace one industry pack''s content in the lab content document with the copy from the pack''s own repo'
+AS
+$$
+    var id = ID;
+    var ind = ((PACK && PACK.industries) || []).filter(function (i) { return i.id === id; })[0];
+    if (!ind) return BASE;
+    var mine = function (x) { return (x.industry || 'fs') === id; };
+    var notMine = function (x) { return !mine(x); };
+    var out = JSON.parse(JSON.stringify(BASE));
+    var list = (out.industries || []).filter(function (i) { return i.id !== id; });
+    list.push(ind);
+    out.industries = list;
+    var oldCodes = (out.modules || []).filter(mine).map(function (m) { return m.code; });
+    var newMods = (PACK.modules || []).filter(mine);
+    out.modules = (out.modules || []).filter(notMine).concat(newMods);
+    out.catchups = (out.catchups || []).filter(notMine).concat((PACK.catchups || []).filter(mine));
+    out.useCases = (out.useCases || []).filter(notMine).concat((PACK.useCases || []).filter(mine));
+    ['checks', 'prereqs'].forEach(function (k) {
+        var o = out[k] || {};
+        oldCodes.forEach(function (c) { delete o[c]; });
+        newMods.forEach(function (m) { if (PACK[k] && PACK[k][m.code]) o[m.code] = PACK[k][m.code]; });
+        out[k] = o;
+    });
+    return out;
+$$;
+
+-- -----------------------------------------------------
 -- LOAD_CONTENT: refresh the tables and clips from the repo (or any stage holding the same
 -- layout, for testing: SOURCE => '@MY_STAGE/'). Unchanged rows are left alone, so the
 -- search index only re-embeds what changed.
@@ -166,6 +200,40 @@ BEGIN
     END IF;
     IF (NOT EXISTS (SELECT 1 FROM AIHOL.CONTENT.CONTENT_DOC_TMP WHERE ARRAY_SIZE(DOC:modules) > 0)) THEN
         RETURN 'No lab content found under ' || src || ' (content/lab-content.json): nothing changed. Fetch the repo and try again.';
+    END IF;
+
+    -- packs in their own repos (SETUP_CONFIG INDUSTRY_REPOS, connected by LAB.CONNECT_INDUSTRY_REPOS):
+    -- their content replaces the engine's copy. Only for the default source, so a test stage
+    -- loads exactly what it holds. A pack repo that can't be read leaves the engine's copy.
+    IF (src = '@AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/') THEN
+        BEGIN
+            LET packs RESULTSET := (SELECT LOWER(f.KEY) AS P
+                FROM AIHOL.LAB.SETUP_CONFIG s, LATERAL FLATTEN(INPUT => TRY_PARSE_JSON(s.VALUE)) f
+                WHERE s.KEY = 'INDUSTRY_REPOS' AND REGEXP_LIKE(LOWER(f.KEY), '[a-z][a-z0-9]{0,15}'));
+            LET pc CURSOR FOR packs;
+            FOR p IN pc DO
+                LET pack VARCHAR := p.P;
+                LET pack_repo VARCHAR := 'AIHOL_SETUP.PUBLIC.IND_' || UPPER(pack);
+                BEGIN
+                    EXECUTE IMMEDIATE 'ALTER GIT REPOSITORY ' || pack_repo || ' FETCH';
+                EXCEPTION
+                    WHEN OTHER THEN NULL;   -- read what was fetched last
+                END;
+                BEGIN
+                    CREATE OR REPLACE TEMPORARY TABLE AIHOL.CONTENT.PACK_DOC_TMP (DOC VARIANT);
+                    EXECUTE IMMEDIATE 'INSERT INTO AIHOL.CONTENT.PACK_DOC_TMP SELECT $1 FROM @' || pack_repo
+                        || '/branches/main/content/lab-content.json (FILE_FORMAT => ''AIHOL.CONTENT.JSON_DOC'')';
+                    UPDATE AIHOL.CONTENT.CONTENT_DOC_TMP d
+                       SET DOC = AIHOL.CONTENT.MERGE_PACK_CONTENT(d.DOC, (SELECT MAX(DOC) FROM AIHOL.CONTENT.PACK_DOC_TMP), :pack)
+                     WHERE EXISTS (SELECT 1 FROM AIHOL.CONTENT.PACK_DOC_TMP);
+                    note := note || ' ' || pack || ' from its own repo.';
+                EXCEPTION
+                    WHEN OTHER THEN note := note || ' ' || pack || ': its repo could not be read, kept the lab repo copy.';
+                END;
+            END FOR;
+        EXCEPTION
+            WHEN OTHER THEN NULL;   -- no SETUP_CONFIG: the engine's content only
+        END;
     END IF;
 
     -- modules

@@ -79,6 +79,8 @@ DECLARE
     t0         TIMESTAMP_LTZ DEFAULT CURRENT_TIMESTAMP();
     -- some scripts end on another role (USE ROLE AIHOL_PARTICIPANT): put the caller's back after each step
     use_role   VARCHAR DEFAULT 'USE ROLE ' || CURRENT_ROLE();
+    -- banking's own data, demo and models load only when banking (fs) is one of the account's industries
+    banking    BOOLEAN;
 BEGIN
     IF (scope_u NOT IN ('ALL', 'RETAIL', 'TEXT', 'DEMO', 'RESET', 'PROVISION', 'DEMO_PROVISION', 'MODELS', 'CONTENT', 'CONTENT_PROVISION')) THEN
         RETURN 'Unknown scope ' || scope_u || ': use ALL, RETAIL, TEXT, DEMO, RESET, PROVISION, DEMO_PROVISION, MODELS, CONTENT or CONTENT_PROVISION';
@@ -90,6 +92,9 @@ BEGIN
     IF (search IS NULL) THEN
         SELECT COUNT(*) > 0 INTO :search FROM AIHOL.INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = 'SEARCH_LAB';
     END IF;
+    -- no INDUSTRIES set (accounts from before industry packs): banking, as before
+    SELECT COALESCE(MAX(ARRAY_CONTAINS('fs'::VARIANT, SPLIT(REPLACE(LOWER(VALUE), ' ', ''), ','))), TRUE) INTO :banking
+      FROM AIHOL.LAB.SETUP_CONFIG WHERE KEY = 'INDUSTRIES';
 
     CREATE SCHEMA IF NOT EXISTS AIHOL.RETAIL;
     CREATE STAGE IF NOT EXISTS AIHOL.RETAIL.ORS_SEED;
@@ -140,6 +145,11 @@ BEGIN
         -- MODELS: the DS1 and DS4 models the Fast-forward catch-ups copy from (setup/10c_ml_reference.sql)
         ARRAY_CONSTRUCT('Pre-train the DS1 and DS4 models', 'MODELS',        'EXECUTE IMMEDIATE FROM ' || repo || 'setup/10c_ml_reference.sql'));
     FOR i IN 0 TO ARRAY_SIZE(all_steps) - 1 DO
+        -- without banking, provisioning keeps only the steps every lab needs
+        IF (NOT banking AND scope_u IN ('PROVISION', 'DEMO_PROVISION', 'MODELS', 'ALL', 'RETAIL', 'TEXT', 'DEMO')
+            AND all_steps[i][0]::VARCHAR NOT IN ('Fetch the lab repository', 'Lab wake schedule')) THEN
+            CONTINUE;
+        END IF;
         IF (ARRAY_CONTAINS(scope_u::VARIANT, SPLIT(all_steps[i][1]::VARCHAR, ','))
             OR (all_steps[i][1]::VARCHAR = 'SEARCH' AND search AND scope_u IN ('ALL', 'RETAIL', 'TEXT', 'PROVISION'))
             OR (all_steps[i][1]::VARCHAR = 'DEMO_SEARCH' AND search AND scope_u IN ('DEMO', 'DEMO_PROVISION'))) THEN
@@ -165,7 +175,7 @@ BEGIN
         UPDATE AIHOL.LAB.DATA_LOAD_LOG SET STATUS = 'DONE', FINISHED_AT = CURRENT_TIMESTAMP()
          WHERE RUN_ID = :run_id AND STEP_NO = :step_no;
     END FOR;
-    IF (scope_u IN ('ALL', 'RETAIL', 'TEXT', 'PROVISION')) THEN
+    IF (banking AND scope_u IN ('ALL', 'RETAIL', 'TEXT', 'PROVISION')) THEN
         ALTER STAGE AIHOL.RETAIL.FINCRIME_EVIDENCE REFRESH;
     END IF;
     RETURN IFF(scope_u = 'RESET', 'Reset attendee work', IFF(scope_u = 'PROVISION', 'Provisioned the lab', 'Loaded ' || scope_u || ' lab data')) || ': ' || step_total || ' steps in '
