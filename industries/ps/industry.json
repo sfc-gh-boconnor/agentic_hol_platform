@@ -164,7 +164,7 @@
     "minutes": 1.2,
     "aiCalls": 400,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: whole install 75 s (tables, 400 AI notes, 100 examination PDFs, grants)"
+    "measuredOn": "test account, 2026-12-07, AIHOL_WH Small: whole install 75 s (tables, 400 AI notes, 100 examination PDFs, grants)"
   },
   "ui": {
     "welcome": {

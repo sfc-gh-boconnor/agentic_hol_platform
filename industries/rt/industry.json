@@ -98,7 +98,7 @@
     "minutes": 1.3,
     "aiCalls": 600,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 21 s, AI reviews 26 s, receipt images 22 s, grants 3 s",
+    "measuredOn": "test account, 2026-12-07, AIHOL_WH Small: tables 21 s, AI reviews 26 s, receipt images 22 s, grants 3 s",
     "demo": "generate/05_demo.sql"
   },
   "ui": {

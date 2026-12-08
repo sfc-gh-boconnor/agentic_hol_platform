@@ -1169,7 +1169,7 @@
     "minutes": 1.2,
     "aiCalls": 400,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 28 s, AI discharge summaries 21 s, referral PDFs 15 s, grants 4 s"
+    "measuredOn": "test account, 2026-12-07, AIHOL_WH Small: tables 28 s, AI discharge summaries 21 s, referral PDFs 15 s, grants 4 s"
    },
    "architecture": {
     "lanes": [
@@ -1985,7 +1985,7 @@
     "minutes": 1.2,
     "aiCalls": 400,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH: tables 18 s, AI technician notes 27 s, inspection PDFs 18 s, grants 4 s"
+    "measuredOn": "test account, 2026-12-07, AIHOL_WH: tables 18 s, AI technician notes 27 s, inspection PDFs 18 s, grants 4 s"
    },
    "architecture": {
     "lanes": [
@@ -2834,7 +2834,7 @@
     "minutes": 1.2,
     "aiCalls": 400,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: whole install 75 s (tables, 400 AI notes, 100 examination PDFs, grants)"
+    "measuredOn": "test account, 2026-12-07, AIHOL_WH Small: whole install 75 s (tables, 400 AI notes, 100 examination PDFs, grants)"
    },
    "architecture": {
     "lanes": [
@@ -3763,7 +3763,7 @@
     "minutes": 1.3,
     "aiCalls": 600,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 21 s, AI reviews 26 s, receipt images 22 s, grants 3 s",
+    "measuredOn": "test account, 2026-12-07, AIHOL_WH Small: tables 21 s, AI reviews 26 s, receipt images 22 s, grants 3 s",
     "demo": "generate/05_demo.sql"
    },
    "architecture": {
@@ -4544,7 +4544,7 @@
     "minutes": 1.3,
     "aiCalls": 400,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 26 s, AI transcripts 27 s, bill PDFs 16 s, grants 3 s"
+    "measuredOn": "test account, 2026-12-07, AIHOL_WH Small: tables 26 s, AI transcripts 27 s, bill PDFs 16 s, grants 3 s"
    },
    "architecture": {
     "lanes": [
@@ -5372,7 +5372,7 @@
     "minutes": 1.3,
     "aiCalls": 400,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 25 s, AI reviews 30 s, folio PDFs 17 s, grants 3 s (78 s in all)"
+    "measuredOn": "test account, 2026-12-07, AIHOL_WH Small: tables 25 s, AI reviews 30 s, folio PDFs 17 s, grants 3 s (78 s in all)"
    },
    "architecture": {
     "lanes": [
