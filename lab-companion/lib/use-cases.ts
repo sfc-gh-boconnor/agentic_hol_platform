@@ -32,9 +32,9 @@ export function invalidReason(u: any, moduleCodes: Set<string>, industries: Indu
     if (!s || !moduleCodes.has(s.code)) return `unknown module ${s?.code}`
     if (!isText(s.why)) return `step ${s.code} has no why`
   }
-  // banking use cases end on a stop in the executive demo; other industries' demos come later
+  // banking use cases end on a stop in its bespoke tour; other packs may end on a stop of their own demo
   if (industryId === "fs" && (!u.demo || !isDemoStop(u.demo.tour, u.demo.stop))) return `unknown demo stop ${u.demo?.tour}/${u.demo?.stop}`
-  if (industryId !== "fs" && u.demo !== undefined) return "only banking use cases have demo stops so far"
+  if (industryId !== "fs" && u.demo !== undefined && !ind?.demo?.stops.some((s) => s.id === u.demo?.stop)) return `unknown demo stop ${u.demo?.stop}`
   if (u.whyNow !== undefined) {
     if (!Array.isArray(u.whyNow)) return "whyNow must be a list"
     for (const w of u.whyNow) {

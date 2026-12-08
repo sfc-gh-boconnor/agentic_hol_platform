@@ -1125,7 +1125,8 @@
       }
      ]
     }
-   }
+   },
+   "demo": null
   },
   {
    "id": "hc",
@@ -1750,7 +1751,8 @@
      ],
      "joinKeys": []
     }
-   }
+   },
+   "demo": null
   },
   {
    "id": "mf",
@@ -2398,7 +2400,8 @@
      ],
      "joinKeys": []
     }
-   }
+   },
+   "demo": null
   },
   {
    "id": "ps",
@@ -3117,7 +3120,8 @@
      ],
      "joinKeys": []
     }
-   }
+   },
+   "demo": null
   },
   {
    "id": "rt",
@@ -3158,7 +3162,8 @@
     "minutes": 1.3,
     "aiCalls": 600,
     "credits": null,
-    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 21 s, AI reviews 26 s, receipt images 22 s, grants 3 s"
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH Small: tables 21 s, AI reviews 26 s, receipt images 22 s, grants 3 s",
+    "demo": "generate/05_demo.sql"
    },
    "architecture": {
     "lanes": [
@@ -3672,7 +3677,7 @@
     "features": {
      "dataMap": true,
      "architecture": true,
-     "executiveDemo": false,
+     "executiveDemo": true,
      "regulations": false
     },
     "dataMap": {
@@ -3723,6 +3728,118 @@
      ],
      "joinKeys": []
     }
+   },
+   "demo": {
+    "title": "Retail on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: one definition of sales, where it comes from, and the shoppers going quiet before they leave.",
+    "leader": {
+     "headline": "See the finished retail data products in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of sales, channels and shoppers about to lapse. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "One version of the last 90 days",
+      "story": [
+       "Finance, trading and stores each had their own sales number.",
+       "Now one definition of sales sits under every report and every AI answer."
+      ],
+      "sql": "SELECT SALES_90D, BASKETS_90D, ACTIVE_MEMBERS_90D, ONLINE_SHARE FROM AIHOL_DEMO.RT.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "SALES_90D",
+         "label": "Sales, last 90 days",
+         "format": "gbp"
+        },
+        {
+         "column": "BASKETS_90D",
+         "label": "Baskets",
+         "format": "number"
+        },
+        {
+         "column": "ACTIVE_MEMBERS_90D",
+         "label": "Members who shopped",
+         "format": "number"
+        },
+        {
+         "column": "ONLINE_SHARE",
+         "label": "Online share of baskets",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "RT-C0",
+       "RT-DA2"
+      ],
+      "outcome": "The weekly trading meeting starts from the same number, not a debate about whose is right."
+     },
+     {
+      "id": "regions",
+      "title": "Where the sales come from",
+      "story": [
+       "Regional managers wait days for a cut of sales by region.",
+       "Anyone can ask in plain English and get the answer from the governed definition."
+      ],
+      "sql": "SELECT REGION, SALES_90D FROM AIHOL_DEMO.RT.DEMO_SALES_BY_REGION ORDER BY SALES_90D DESC",
+      "view": {
+       "type": "bar",
+       "x": "REGION",
+       "y": "SALES_90D",
+       "label": "Sales in the last 90 days, by region",
+       "format": "gbp"
+      },
+      "took": [
+       "RT-DA2"
+      ],
+      "outcome": "Questions about performance are answered in the meeting, not the week after."
+     },
+     {
+      "id": "channels",
+      "title": "Store and online, month by month",
+      "story": [
+       "The online and store teams report on different systems.",
+       "Both channels now sit side by side on one copy of the data."
+      ],
+      "sql": "SELECT MONTH, CHANNEL, SALES FROM AIHOL_DEMO.RT.DEMO_MONTHLY_SALES ORDER BY MONTH, CHANNEL",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "SALES",
+       "series": "CHANNEL",
+       "label": "Monthly sales by channel",
+       "format": "gbp"
+      },
+      "took": [
+       "RT-C0",
+       "RT-DA2"
+      ],
+      "outcome": "Channel decisions are made on the whole picture of the shopper."
+     },
+     {
+      "id": "going-quiet",
+      "title": "The shoppers going quiet",
+      "story": [
+       "By the time a member is counted as lost, the chance to win them back has gone.",
+       "The lab's model spots the pattern early: Bronze members who only shop online go quiet far more often.",
+       "That tells the CRM team exactly whom to call first."
+      ],
+      "sql": "SELECT SEGMENT, QUIET_SHARE FROM AIHOL_DEMO.RT.DEMO_LAPSE_BY_SEGMENT ORDER BY QUIET_SHARE DESC",
+      "view": {
+       "type": "bar",
+       "x": "SEGMENT",
+       "y": "QUIET_SHARE",
+       "label": "Share of members with no basket in the last 120 days",
+       "format": "percent"
+      },
+      "took": [
+       "RT-DS1"
+      ],
+      "outcome": "Win-back offers go to the members most likely to leave, before they do."
+     }
+    ]
    }
   },
   {
@@ -4359,7 +4476,8 @@
      ],
      "joinKeys": []
     }
-   }
+   },
+   "demo": null
   },
   {
    "id": "tv",
@@ -4983,7 +5101,8 @@
      ],
      "joinKeys": []
     }
-   }
+   },
+   "demo": null
   }
  ],
  "modules": [

@@ -8,9 +8,10 @@
 // setup/16); in local dev, the file on disk. Anything this app version can't show (an explainer it
 // doesn't have) is dropped, and anything malformed is skipped.
 import { querySnowflake } from "@/lib/snowflake"
-import type { ArchItem, Architecture, CatchUp, Check, Industry, IndustryUi, LabContent, Module, Pathways, Platform, PlatformLayerId, Step, UseCase } from "@/lib/content"
+import type { ArchItem, Architecture, CatchUp, Check, DemoColumn, DemoFormat, DemoStop, DemoView, Industry, IndustryUi, LabContent, Module, PackDemo, Pathways, Platform, PlatformLayerId, Step, UseCase } from "@/lib/content"
 import { EMPTY_ARCHITECTURE } from "@/lib/content"
 import { clearMedia, warmMedia } from "@/lib/media-cache"
+import { demoSqlProblem, demoViewProblem } from "@/lib/demo-format.mjs"
 
 const CACHE_MS = 5 * 60 * 1000
 const REPO = "@AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/"
@@ -139,6 +140,32 @@ export function cleanPlatform(raw: any): Platform {
   }
 }
 
+/** A pack's executive demo made safe: a stop whose SQL isn't one read of its own demo schema is dropped */
+export function cleanDemo(raw: any, id: string): PackDemo | null {
+  if (!raw || typeof raw !== "object" || id === "fs") return null
+  const fmt = (v: unknown): DemoFormat => (["number", "percent", "gbp", "text"].includes(v as string) ? v : "number") as DemoFormat
+  const cols = (v: unknown): DemoColumn[] => (Array.isArray(v) ? v : []).flatMap((c: any) =>
+    text(c?.column) ? [{ column: c.column, label: text(c.label) || c.column, format: fmt(c.format) }] : [])
+  const stops = (Array.isArray(raw.stops) ? raw.stops : []).flatMap((s: any): DemoStop[] => {
+    if (!/^[a-z0-9-]+$/.test(text(s?.id)) || !text(s?.title)) return []
+    const bad = demoSqlProblem(s.sql, id) ?? demoViewProblem(s.view)
+    if (bad) { console.warn(new Date().toISOString(), `[demo] ${id} stop ${s.id} skipped: ${bad}`); return [] }
+    const v = s.view
+    const view: DemoView =
+      v.type === "kpi" ? { type: "kpi", metrics: cols(v.metrics) }
+      : v.type === "table" ? { type: "table", columns: cols(v.columns) }
+      : v.type === "points" ? { type: "points", lat: v.lat, lon: v.lon, label: v.label, value: text(v.value) || undefined, format: fmt(v.format) }
+      : v.type === "line" ? { type: "line", x: v.x, y: v.y, series: text(v.series) || undefined, label: text(v.label), format: fmt(v.format) }
+      : { type: "bar", x: v.x, y: v.y, label: text(v.label), format: fmt(v.format) }
+    return [{ id: s.id, title: s.title, story: strings(s.story), sql: s.sql, view, took: strings(s.took), outcome: text(s.outcome) }]
+  })
+  if (!stops.length) return null
+  return {
+    title: text(raw.title), description: text(raw.description),
+    leader: { headline: text(raw.leader?.headline), text: text(raw.leader?.text) }, stops,
+  }
+}
+
 function cleanIndustries(raw: any, doc: any): Industry[] {
   const list = (Array.isArray(raw) ? raw : []).flatMap((i: any): Industry[] => {
     if (!/^[a-z][a-z0-9]*$/.test(text(i?.id)) || !text(i?.title)) return []
@@ -148,6 +175,7 @@ function cleanIndustries(raw: any, doc: any): Industry[] {
       tracks: i.tracks && typeof i.tracks === "object" ? i.tracks : {},
       architecture: (i.architecture?.lanes ? i.architecture : EMPTY_ARCHITECTURE) as Architecture,
       platform: cleanPlatform(i.platform),
+      demo: cleanDemo(i.demo, i.id),
       pathways: (i.pathways && typeof i.pathways === "object" ? i.pathways : {}) as Pathways,
       useCases: Array.isArray(i.useCases) ? i.useCases.filter((u: unknown) => typeof u === "string") : [],
       ui: cleanUi(i.ui, i.title),
@@ -159,6 +187,7 @@ function cleanIndustries(raw: any, doc: any): Industry[] {
     id: "fs", title: "Banking and Financial Services", summary: "", business: [], accent: "", codePrefix: "", tracks: {},
     architecture: (doc?.architecture?.lanes ? doc.architecture : EMPTY_ARCHITECTURE) as Architecture,
     platform: cleanPlatform(null),
+    demo: null,
     pathways: (doc?.pathways && typeof doc.pathways === "object" ? doc.pathways : {}) as Pathways,
     useCases: (Array.isArray(doc?.useCases) ? doc.useCases : []).map((u: any) => text(u?.id)).filter(Boolean),
     ui: cleanUi(null, "Banking and Financial Services"),

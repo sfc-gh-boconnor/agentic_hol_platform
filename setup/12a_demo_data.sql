@@ -15,8 +15,14 @@
 USE ROLE AIHOL_ADMIN;
 USE WAREHOUSE AIHOL_WH;
 
-CREATE OR REPLACE DATABASE AIHOL_DEMO
-    COMMENT = 'Executive demo for the Lab Companion tour: a self-contained copy of the lab data plus DEMO_ objects. Not part of the lab.';
+-- Other industry packs keep their demos in AIHOL_DEMO.<ID> (LAB.INSTALL_INDUSTRY_DEMO): rebuilding
+-- banking's demo replaces only banking's schemas, never the database
+CREATE DATABASE IF NOT EXISTS AIHOL_DEMO
+    COMMENT = 'Executive demos for the Lab Companion tour: a self-contained copy of the lab data plus DEMO_ objects, and AIHOL_DEMO.<ID> per industry pack. Not part of the lab.';
+DROP SCHEMA IF EXISTS AIHOL_DEMO.RAW_DATA;
+DROP SCHEMA IF EXISTS AIHOL_DEMO.RETAIL;
+DROP SCHEMA IF EXISTS AIHOL_DEMO.INSIGHTS;
+DROP SCHEMA IF EXISTS AIHOL_DEMO.EXEC;
 DROP SCHEMA IF EXISTS AIHOL_DEMO.PUBLIC;
 
 -- The lab data, frozen as it is now (zero-copy: no extra storage until it changes)

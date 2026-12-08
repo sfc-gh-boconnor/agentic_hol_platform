@@ -134,6 +134,14 @@ BEGIN
                 || ' WAREHOUSE = AIHOL_WH USER_TASK_TIMEOUT_MS = 10800000'
                 || ' COMMENT = ''Install industry pack ' || pack || ' in the background (LAB.INSTALL_INDUSTRY)'''
                 || ' AS CALL AIHOL.LAB.INSTALL_INDUSTRY(''' || pack || ''')';
+            -- the executive demo builds after the pack (lab first), only when the install succeeds;
+            -- EXECUTE TASK on the root runs the graph, so the child must be resumed
+            EXECUTE IMMEDIATE 'CREATE OR REPLACE TASK AIHOL.LAB.INSTALL_INDUSTRY_DEMO_' || UPPER(pack)
+                || ' WAREHOUSE = AIHOL_WH USER_TASK_TIMEOUT_MS = 3600000'
+                || ' COMMENT = ''Build the ' || pack || ' executive demo after its install (LAB.INSTALL_INDUSTRY_DEMO)'''
+                || ' AFTER AIHOL.LAB.INSTALL_INDUSTRY_' || UPPER(pack)
+                || ' AS CALL AIHOL.LAB.INSTALL_INDUSTRY_DEMO(''' || pack || ''')';
+            EXECUTE IMMEDIATE 'ALTER TASK AIHOL.LAB.INSTALL_INDUSTRY_DEMO_' || UPPER(pack) || ' RESUME';
             EXECUTE IMMEDIATE 'EXECUTE TASK AIHOL.LAB.INSTALL_INDUSTRY_' || UPPER(pack);
             started := started || IFF(started = '', '', ', ') || pack;
         END IF;
@@ -171,3 +179,94 @@ SELECT r.INDUSTRY,
  GROUP BY r.INDUSTRY, r.STARTED_AT, r.RUN_ID;
 
 GRANT SELECT ON VIEW AIHOL.LAB.INDUSTRY_STATUS TO ROLE AIHOL_PARTICIPANT;
+
+-- -----------------------------------------------------
+-- An industry's executive demo: industry.json install.demo (generate/<name>.sql) builds
+-- ready-made results in AIHOL_DEMO.<ID>, which the Lab Companion's /demo tour reads
+-- (industries/<id>/demo/demo.json). Runs as its own task after the pack install, so the lab
+-- opens first. Attendees can read the schema, never write to it.
+-- -----------------------------------------------------
+CREATE OR REPLACE PROCEDURE AIHOL.LAB.INSTALL_INDUSTRY_DEMO(ID VARCHAR)
+RETURNS VARCHAR
+LANGUAGE SQL
+COMMENT = 'Build one industry pack''s executive demo in AIHOL_DEMO.<ID> from its install.demo script, logged to LAB.DATA_LOAD_LOG'
+EXECUTE AS CALLER
+AS
+$$
+DECLARE
+    pack     VARCHAR DEFAULT LOWER(TRIM(ID));
+    repo     VARCHAR DEFAULT '@AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/';
+    run_id   VARCHAR DEFAULT UUID_STRING();
+    scope_u  VARCHAR;
+    schema_n VARCHAR;
+    manifest VARIANT;
+    script   VARCHAR;
+    t0       TIMESTAMP_LTZ DEFAULT CURRENT_TIMESTAMP();
+    use_role VARCHAR DEFAULT 'USE ROLE ' || CURRENT_ROLE();
+BEGIN
+    IF (NOT REGEXP_LIKE(pack, '[a-z][a-z0-9]{0,15}') OR pack = 'fs') THEN
+        RETURN 'Bad industry id ' || ID || ' (banking builds its demo with LOAD_LAB_DATA(''DEMO''))';
+    END IF;
+    SELECT COALESCE(MAX(VALUE), :repo) INTO :repo FROM AIHOL.LAB.SETUP_CONFIG WHERE KEY = 'INDUSTRY_SOURCE';
+    IF (NOT REGEXP_LIKE(repo, '@[A-Za-z0-9_."]+/([A-Za-z0-9_./-]*/)?')) THEN
+        RETURN 'Bad INDUSTRY_SOURCE ' || repo;
+    END IF;
+    scope_u := 'INDUSTRY_DEMO:' || UPPER(pack);
+    schema_n := 'AIHOL_DEMO.' || UPPER(pack);
+    LET rs RESULTSET := (EXECUTE IMMEDIATE 'SELECT $1 AS M FROM ' || repo || 'industries/' || pack
+        || '/industry.json (FILE_FORMAT => ''AIHOL.LAB.JSON_FILE'')');
+    LET c CURSOR FOR rs;
+    FOR r IN c DO
+        manifest := r.M;
+    END FOR;
+    IF (manifest IS NULL OR manifest:id::VARCHAR <> pack) THEN
+        RETURN 'No industry pack ' || pack || ' in the lab repository';
+    END IF;
+    script := manifest:install:demo::VARCHAR;
+    IF (script IS NULL) THEN
+        RETURN 'Industry ' || pack || ' has no executive demo (install.demo)';
+    END IF;
+    INSERT INTO AIHOL.LAB.DATA_LOAD_LOG (RUN_ID, SCOPE, STEP_NO, STEP_TOTAL, STEP_NAME, STATUS, STARTED_AT)
+        VALUES (:run_id, :scope_u, 1, 1, 'Build the executive demo', 'RUNNING', CURRENT_TIMESTAMP());
+    IF (NOT REGEXP_LIKE(script, 'generate/[a-z0-9_/-]+[.]sql') OR CONTAINS(script, '..')) THEN
+        UPDATE AIHOL.LAB.DATA_LOAD_LOG SET STATUS = 'FAILED', FINISHED_AT = CURRENT_TIMESTAMP(),
+               ERROR_MESSAGE = 'Bad demo script path ' || :script || ': must be generate/<name>.sql'
+         WHERE RUN_ID = :run_id;
+        RETURN 'Bad demo script path in industries/' || pack || '/industry.json';
+    END IF;
+    -- the pack's own schema, rebuilt each time; banking's schemas and other packs' are untouched
+    CREATE DATABASE IF NOT EXISTS AIHOL_DEMO
+        COMMENT = 'Executive demos for the Lab Companion tour. Not part of the lab.';
+    EXECUTE IMMEDIATE 'CREATE OR REPLACE SCHEMA ' || schema_n
+        || ' COMMENT = ''Executive demo for industry pack ' || pack || ': ready-made results the tour reads''';
+    EXECUTE IMMEDIATE 'USE SCHEMA ' || schema_n;
+    EXECUTE IMMEDIATE 'EXECUTE IMMEDIATE FROM ' || repo || 'industries/' || pack || '/' || script;
+    EXECUTE IMMEDIATE :use_role;
+    -- read-only for attendees
+    GRANT USAGE ON DATABASE AIHOL_DEMO TO ROLE AIHOL_PARTICIPANT;
+    EXECUTE IMMEDIATE 'GRANT USAGE ON SCHEMA ' || schema_n || ' TO ROLE AIHOL_PARTICIPANT';
+    EXECUTE IMMEDIATE 'GRANT SELECT ON ALL TABLES IN SCHEMA ' || schema_n || ' TO ROLE AIHOL_PARTICIPANT';
+    EXECUTE IMMEDIATE 'GRANT SELECT ON ALL VIEWS IN SCHEMA ' || schema_n || ' TO ROLE AIHOL_PARTICIPANT';
+    UPDATE AIHOL.LAB.DATA_LOAD_LOG SET STATUS = 'DONE', FINISHED_AT = CURRENT_TIMESTAMP() WHERE RUN_ID = :run_id;
+    RETURN 'Built the ' || pack || ' executive demo in ' || DATEDIFF('second', t0, CURRENT_TIMESTAMP()) || ' s';
+EXCEPTION
+    WHEN OTHER THEN
+        LET err VARCHAR := SQLERRM;
+        EXECUTE IMMEDIATE :use_role;
+        UPDATE AIHOL.LAB.DATA_LOAD_LOG SET STATUS = 'FAILED', FINISHED_AT = CURRENT_TIMESTAMP(), ERROR_MESSAGE = :err
+         WHERE RUN_ID = :run_id;
+        RAISE;
+END;
+$$;
+
+-- One row per industry demo: its latest build
+CREATE OR REPLACE VIEW AIHOL.LAB.INDUSTRY_DEMO_STATUS
+    COMMENT = 'Industry executive demos: one row per industry, its latest build, status and minutes'
+AS
+SELECT LOWER(SPLIT_PART(SCOPE, ':', 2)) AS INDUSTRY, STATUS, ERROR_MESSAGE, STARTED_AT,
+       ROUND(DATEDIFF('second', STARTED_AT, COALESCE(FINISHED_AT, CURRENT_TIMESTAMP())) / 60, 1) AS MINUTES, RUN_ID
+  FROM AIHOL.LAB.DATA_LOAD_LOG
+ WHERE STARTSWITH(SCOPE, 'INDUSTRY_DEMO:')
+QUALIFY ROW_NUMBER() OVER (PARTITION BY SCOPE ORDER BY STARTED_AT DESC) = 1;
+
+GRANT SELECT ON VIEW AIHOL.LAB.INDUSTRY_DEMO_STATUS TO ROLE AIHOL_PARTICIPANT;

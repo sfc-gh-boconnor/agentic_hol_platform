@@ -9,6 +9,7 @@ import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 
 import { join, relative, dirname } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { spawnSync } from "node:child_process"
+import { demoProblems } from "../lib/demo-format.mjs"
 
 const APP = dirname(dirname(fileURLToPath(import.meta.url)))
 const ROOT = dirname(APP)
@@ -115,6 +116,7 @@ const DEFAULTS = {
   talkingPoints: "core/C2_data_product_tour.md",
   architecture: "core/architecture.json",
   platform: "core/platform.json",
+  demo: "demo/demo.json",
   pathways: "core/pathways.json",
   vignettes: "modules",
   catchups: "catchup",
@@ -255,6 +257,14 @@ function loadPack(id) {
     for (const c of b?.modules ?? []) if (!ownCodes.has(c)) problems.push(`${rel(path("platform"))}: ${b.name} names unknown module ${c}`)
   }
 
+  // Executive demo: banking keeps its bespoke tour; any other pack with demo/demo.json gets the
+  // generic one, and the demo feature turns on with it
+  let demo = null
+  if (id !== "fs" && existsSync(path("demo"))) {
+    demo = JSON.parse(readFileSync(path("demo"), "utf8"))
+    for (const p of demoProblems(demo, id, ownCodes)) problems.push(`${rel(path("demo"))}: ${p}`)
+  }
+
   const readJson = (key, empty) => (existsSync(path(key)) ? JSON.parse(readFileSync(path(key), "utf8")) : empty)
   const pathways = readJson("pathways", {})
   const useCases = readJson("useCases", []).map((u) => ({ ...u, industry: id }))
@@ -262,7 +272,8 @@ function loadPack(id) {
     id, title: meta.title, summary: meta.summary, business: meta.business ?? [], accent: meta.accent ?? "",
     codePrefix: prefix, tracks: meta.tracks, install: meta.install ?? {},
     architecture, platform, pathways, useCases: useCases.map((u) => u.id),
-    ui: buildUi(meta, id, prefix, pathways),
+    ui: (() => { const ui = buildUi(meta, id, prefix, pathways); if (demo) ui.features.executiveDemo = true; return ui })(),
+    demo,
   }
   return { industry, mods, cus, checks, prereqs, pathways, useCases }
 }
@@ -302,6 +313,11 @@ const cuIds = new Set()
 for (const c of catchups) { if (cuIds.has(c.id)) problems.push(`catch-up ${c.id} is defined by two packs`); cuIds.add(c.id) }
 for (const c of catchups) for (const m of c.modules ?? []) if (!codes.has(m)) problems.push(`catch-up ${c.id}: unknown module ${m}`)
 for (const u of useCases) for (const s of u.steps ?? []) if (!codes.has(s.code)) problems.push(`use case ${u.id}: unknown module ${s.code}`)
+// a use case outside banking may end on a stop of its own industry's demo
+for (const u of useCases) if (u.industry !== "fs" && u.demo) {
+  const ind = industries.find((i) => i.id === u.industry)
+  if (!ind?.demo?.stops?.some((s) => s.id === u.demo.stop)) problems.push(`use case ${u.id}: no stop ${u.demo.stop} in the ${u.industry} demo`)
+}
 if (problems.length) throw new Error(`Content problems:\n  ${problems.join("\n  ")}`)
 
 // The first pack (banking) also fills the old top-level fields, so screens that don't yet pick an

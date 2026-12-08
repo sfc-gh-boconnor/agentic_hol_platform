@@ -6,7 +6,7 @@ import type { Industry } from "@/lib/content"
 const industry = (id: string, business: string[]): Industry => ({
   id, title: id, summary: "", accent: "", codePrefix: "", business, tracks: {},
   architecture: { lanes: [], governance: { name: "", icon: "ShieldCheck", detail: "", modules: [] }, intro: "", points: [] },
-  platform: cleanPlatform(null), pathways: {}, useCases: [],
+  platform: cleanPlatform(null), demo: null, pathways: {}, useCases: [],
   ui: { appTitle: id, eyebrow: id, welcome: { headline: "", intro: [], demoLabel: "" }, benefits: [], productCards: { intro: "", cards: [] }, howItWorks: [], noteLabel: "", pathwayIntro: "",
     features: { dataMap: true, architecture: true, executiveDemo: false, regulations: false }, dataMap: { products: [], joinKeys: [] } },
 })
@@ -33,6 +33,6 @@ describe("industry packs", () => {
     expect(invalidReason({ ...base, industry: "rt", business: "Corporate" }, codes, inds)).toMatch(/unknown business/)
     expect(invalidReason({ ...base, industry: "zz", business: "Stores" }, codes, inds)).toMatch(/unknown industry/)
     // demo stops only exist for banking so far
-    expect(invalidReason({ ...base, industry: "rt", business: "Stores", demo: { tour: "retail", stop: "profit" } }, codes, inds)).toMatch(/demo stops/)
+    expect(invalidReason({ ...base, industry: "rt", business: "Stores", demo: { tour: "retail", stop: "profit" } }, codes, inds)).toMatch(/unknown demo stop/)
   })
 })

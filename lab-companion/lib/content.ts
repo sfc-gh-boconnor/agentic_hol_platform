@@ -99,6 +99,32 @@ export type Platform = {
   ecosystem: ArchItem[]
 }
 
+/**
+ * An industry's executive demo (industries/<id>/demo/demo.json): a click-through tour of finished
+ * results for a leader. Each stop runs one read-only SELECT on AIHOL_DEMO.<ID>, built by the pack's
+ * demo script after the lab data, and shows it as one view.
+ */
+export type DemoFormat = "number" | "percent" | "gbp" | "text"
+export type DemoColumn = { column: string; label: string; format: DemoFormat }
+export type DemoView =
+  | { type: "kpi"; metrics: DemoColumn[] }
+  | { type: "table"; columns: DemoColumn[] }
+  | { type: "bar"; x: string; y: string; label: string; format: DemoFormat }
+  | { type: "line"; x: string; y: string; series?: string; label: string; format: DemoFormat }
+  | { type: "points"; lat: string; lon: string; label: string; value?: string; format: DemoFormat }
+export type DemoStop = {
+  id: string
+  title: string
+  /** two or three short lines for a leader: the problem, what changed, why it matters */
+  story: string[]
+  sql: string
+  view: DemoView
+  /** module codes that build this result in the lab */
+  took: string[]
+  outcome: string
+}
+export type PackDemo = { title: string; description: string; leader: { headline: string; text: string }; stops: DemoStop[] }
+
 export type Pathways = Record<string, { blurb: string; modules: string[] }>
 
 /** One step of a use case: a module, and what it contributes to the outcome. */
@@ -118,7 +144,7 @@ export type UseCase = {
   roles: string[]
   steps: UseCaseStep[]
   /** finished stop in the executive demo; only industries with a demo have one */
-  demo?: { tour: "retail" | "corporate"; stop: string }
+  demo?: { tour?: string; stop: string }
   /** Industry pack the use case belongs to; missing means banking ("fs") */
   industry?: string
   /** ISO date the use case was added: recent ones show a New badge */
@@ -140,6 +166,8 @@ export type Industry = {
   architecture: Architecture
   /** the Architecture tab: shared overview, then this industry's platform diagram */
   platform: Platform
+  /** the executive demo for packs without a bespoke tour (null when the pack has none) */
+  demo: PackDemo | null
   pathways: Pathways
   /** ids of this industry's use cases */
   useCases: string[]

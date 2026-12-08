@@ -42,6 +42,7 @@ export function PathwayHome({
   executiveDemo = false,
   pathwayIntro = "",
   codePrefix = "",
+  leader,
 }: {
   pathways: Record<string, { blurb: string; modules: string[] }>
   useCases: UseCase[]
@@ -54,6 +55,8 @@ export function PathwayHome({
   pathwayIntro?: string
   /** module code prefix of the industry, e.g. RT- */
   codePrefix?: string
+  /** the pack's words for the For leaders card (demo.json leader); banking's when absent */
+  leader?: { headline: string; text: string }
 }) {
   const names = Object.keys(pathways)
   const views = VIEWS.filter((v) => v.id !== "leader" || executiveDemo)
@@ -115,7 +118,7 @@ export function PathwayHome({
       </div>
 
       {view === "usecase" && <UseCaseCards useCases={useCases} newIds={newIds} byCode={byCode} done={done} />}
-      {view === "leader" && executiveDemo && <LeaderCard />}
+      {view === "leader" && executiveDemo && <LeaderCard {...leader} />}
 
       {view === "role" && (
       <Card>
