@@ -48,6 +48,24 @@ EXCEPTION
 END;
 $$;
 
+-- Hackathon teams (setup/22): each team's database, role and, from step 23, warehouse
+EXECUTE IMMEDIATE $$
+DECLARE
+    c CURSOR FOR SELECT TEAM_DB, TEAM_ROLE, TEAM_WH FROM AIHOL.LAB.TEAMS;
+BEGIN
+    FOR t IN c DO
+        EXECUTE IMMEDIATE 'DROP DATABASE IF EXISTS ' || t.TEAM_DB;
+        EXECUTE IMMEDIATE 'DROP ROLE IF EXISTS ' || t.TEAM_ROLE;
+        IF (t.TEAM_WH IS NOT NULL) THEN
+            EXECUTE IMMEDIATE 'DROP WAREHOUSE IF EXISTS ' || t.TEAM_WH;
+        END IF;
+    END FOR;
+    RETURN 'teams removed';
+EXCEPTION
+    WHEN OTHER THEN RETURN 'no hackathon teams';   -- setup/22 never ran
+END;
+$$;
+
 -- Multi-user notebook pools: AIHOL_NOTEBOOK_POOL_2, _3, ... (one per 100 attendees) and their AIHOL_NB_ roles.
 -- AIHOL_NOTEBOOK_POOL itself belongs to the event platform and stays.
 EXECUTE IMMEDIATE $$

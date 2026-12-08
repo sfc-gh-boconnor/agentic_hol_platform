@@ -1,4 +1,6 @@
+import Link from "next/link"
 import { PageHeader } from "@/components/page-header"
+import { Button } from "@/components/ui/button"
 import { PathwayHome } from "@/components/lab/pathway-home"
 import { Welcome } from "@/components/lab/welcome"
 import { MyLabAccount } from "@/components/lab/my-lab-account"
@@ -25,6 +27,7 @@ export default async function Home() {
         eyebrow={industry?.ui.eyebrow ?? "Hands-on lab"}
         title="Build with your data, your way"
         description={industry?.summary || "Pick your industry, then a role or a use case: every module runs on data generated in this account."}
+        actions={<Button asChild variant="outline" size="sm"><Link href="/hackathon">Hackathon</Link></Button>}
       />
       <MyLabAccount />
       <IndustryPicker industries={options} current={industry?.id ?? ""} />

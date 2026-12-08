@@ -63,10 +63,14 @@ EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/11b_catc
 EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/04_lab_companion.sql;
 -- 17 grants AIHOL_LAB_OPS on LAB_PROGRESS, which 04 creates
 EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/17_multi_user.sql;
+EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/22_teams.sql;
+EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/23_judging.sql;
 EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/05_wake_schedule.sql;
 -- industry packs: installer and shared generators
 EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/20_industries.sql;
 EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/21_generators.sql;
+EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/24a_docs_listing.sql;
+EXECUTE IMMEDIATE FROM @AIHOL_SETUP.PUBLIC.HOL_REPO/branches/main/setup/24_team_mentor.sql;
 
 -- -----------------------------------------------------
 -- 3. Switch on AI (models from any region, as DataOps events do), then check it

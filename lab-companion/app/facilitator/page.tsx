@@ -8,6 +8,8 @@ import { DataRefresh } from "@/components/lab/data-refresh"
 import { EmptyState } from "@/components/empty-state"
 import { getContent } from "@/lib/live-content"
 import { isLabAdmin, isLabHelper } from "@/lib/lab-mode"
+import { facilitatorView } from "@/lib/hackathon"
+import { FacilitatorActions, TeamList } from "@/components/hackathon/facilitator-actions"
 
 export const dynamic = "force-dynamic"
 
@@ -32,7 +34,19 @@ export default async function FacilitatorPage() {
       />
       <HelperConsole />
       <FacilitatorBoard modules={modules} />
+      {admin && <HackathonTeams />}
       {admin && <DataRefresh />}
     </main>
+  )
+}
+
+async function HackathonTeams() {
+  const h = await facilitatorView()
+  return (
+    <section className="space-y-4">
+      <h2 className="text-lg font-semibold">Hackathon</h2>
+      <FacilitatorActions visible={h.leaderboardVisible} judges={h.judges} />
+      <TeamList teams={h.teams} />
+    </section>
   )
 }

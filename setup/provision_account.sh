@@ -89,10 +89,14 @@ run_sql setup/11b_catchup_runner.sql
 run_sql setup/04_lab_companion.sql
 # 17 grants AIHOL_LAB_OPS on LAB_PROGRESS, which 04 creates
 run_sql setup/17_multi_user.sql
+run_sql setup/22_teams.sql
+run_sql setup/23_judging.sql
 run_sql setup/05_wake_schedule.sql
 # industry packs: the installer and the shared generators (people, AI text, PDFs, images)
 run_sql setup/20_industries.sql
 run_sql setup/21_generators.sql
+run_sql setup/24a_docs_listing.sql
+run_sql setup/24_team_mentor.sql
 
 step "4/5 Record the lab settings (the app shows 'Setting up your lab' from now on)"
 LAB_START="${LAB_START:-${EVENT_START_DATETIME:-}}"
