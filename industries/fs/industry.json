@@ -35,7 +35,8 @@
     "vignettes": "vignettes",
     "catchups": "setup/catchup",
     "useCases": "lab-companion/lib/use-cases.json",
-    "checks": "lab-companion/lib/checks.ts"
+    "checks": "lab-companion/lib/checks.ts",
+    "platform": "industries/fs/core/platform.json"
   },
   "install": {
     "note": "Banking still uses the original setup scripts (01-10c, 12a-12g) until it moves to industries/fs/generate; measured times come from the Banking HOL",

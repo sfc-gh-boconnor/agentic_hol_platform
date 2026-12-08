@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, ArrowLeftRight } from "lucide-react"
 import type { ReactNode } from "react"
 import { ModuleChips } from "@/components/lab/architecture"
 import { cn } from "@/lib/utils"
+import type { Platform, PlatformOverview as Overview } from "@/lib/content"
 
 type Box = { name: string; detail?: string; modules?: string[] }
 
@@ -51,99 +52,77 @@ function Side({ title, note, items, align }: { title: string; note: string; item
   )
 }
 
-const USERS: Box[] = [
-  { name: "Relationship managers", detail: "client briefings and next best action" },
-  { name: "Payments operations", detail: "stuck payments, SLA and alerts" },
-  { name: "Analysts and data scientists", detail: "notebooks, semantic views, models" },
-  { name: "Model risk and audit", detail: "evidence, lineage, model cards" },
-]
+// Iceberg-backed storage gets the ice tint
+const isIce = (b: Box) => /iceberg|postgres/i.test(`${b.name} ${b.detail ?? ""}`)
 
-const EXPERIENCE: Box[] = [
-  { name: "Cortex Agents and MCP", detail: "run as the user; governed tools", modules: ["OPS1", "OPS2", "AI1", "AI2", "AI3"] },
-  { name: "Snowflake CoWork", detail: "chat, dashboards, automations", modules: ["OPS3", "OPS4"] },
-  { name: "Apps and reports", detail: "Streamlit, App Runtime, services", modules: ["DA0", "APP0", "APP1"] },
-  { name: "Snowsight and notebooks", detail: "SQL, Python, maps, Cortex Code", modules: ["DA1", "DA3"] },
-]
+const Heading = ({ title, note }: { title: string; note: string }) => (
+  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <span className="font-heading text-sm font-black uppercase tracking-wide text-[var(--sf-mid-blue)] dark:text-[var(--sf-star-blue)]">{title}</span>
+    <span className="text-[11px] text-muted-foreground">{note}</span>
+  </div>
+)
 
-const INTELLIGENCE: Box[] = [
-  { name: "Semantic views", detail: "one set of business definitions", modules: ["DA2", "DA6"] },
-  { name: "Cortex AI SQL", detail: "text, images, PDFs in plain SQL", modules: ["AI4"] },
-  { name: "Cortex Search", detail: "calls and case notes", modules: ["AI5"] },
-  { name: "ML and Model Registry", detail: "train, register, monitor", modules: ["DS1", "DS2", "DS4"] },
-]
+function Horizon({ title, note, items }: { title: string; note: string; items: Box[] }) {
+  if (!items.length) return null
+  return (
+    <div className="mt-3 rounded-lg bg-[var(--sf-mid-blue)] p-3 text-white">
+      <div className="mb-2 flex flex-wrap items-baseline gap-x-3">
+        <span className="font-heading text-xs font-black uppercase tracking-wide">{title}</span>
+        <span className="text-[11px] text-white/80">{note}</span>
+      </div>
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{items.map((b) => <Tile key={b.name} b={b} tone="gov" />)}</div>
+    </div>
+  )
+}
 
-const COMPUTE: Box[] = [
-  { name: "Virtual warehouses", detail: "AIHOL_WH; interactive warehouse for the ops floor", modules: ["DE3"] },
-  { name: "Notebook and ML job pools", detail: "container compute for Python and training", modules: ["DS1"] },
-  { name: "Spark on Snowflake", detail: "PySpark via Snowpark Connect", modules: ["DE4"] },
-  { name: "Pipelines", detail: "dbt, dynamic tables, Pipeline Builder", modules: ["DE1", "DE2"] },
-]
+/** The shared Snowflake layers, the same for every industry (core/platform.json) */
+export function PlatformOverview({ overview }: { overview: Overview }) {
+  return (
+    <div className="rounded-xl border-2 border-[var(--sf-blue)] p-3">
+      <Heading title={overview.title} note={overview.note} />
+      <div className="space-y-2">
+        {overview.layers.map((l) => (
+          <Layer key={l.id} title={l.title} note={l.note}>
+            {l.items.map((b) => <Tile key={b.name} b={b} tone={l.id === "storage" && isIce(b) ? "ice" : "default"} />)}
+          </Layer>
+        ))}
+      </div>
+      <Horizon {...overview.horizon} />
+    </div>
+  )
+}
 
-const DATA: Box[] = [
-  { name: "Open Iceberg tables", detail: "RAW_DATA: read-only, readable by other engines", modules: ["C0", "C1"] },
-  { name: "Data products", detail: "ANALYTICS marts and DP_* Iceberg products", modules: ["DE1", "DA5"] },
-  { name: "Snowflake Postgres mirror", detail: "operational events kept current as Iceberg", modules: ["DE3"] },
-  { name: "Stages and registries", detail: "evidence files, models, notebooks, app artefacts under the same roles", modules: ["DE5", "DS1"] },
-]
-
-const GOVERN: Box[] = [
-  { name: "Access: roles", detail: "AIHOL_ADMIN owns the data and platform. AIHOL_PARTICIPANT reads RAW_DATA and builds in a personal database. AIHOL_RESTRICTED sees masked data", modules: ["GOV1", "GOV5"] },
-  { name: "Protect: masking and tags", detail: "masking policies by role, personal data tags, network rules and policies on every egress and ingress", modules: ["GOV1", "GOV4", "GOV5"] },
-  { name: "Trust: lineage and audit", detail: "lineage, access history, AI observability traces", modules: ["GOV2", "GOV3"] },
-  { name: "AI and requests", detail: "model access via roles, AI Gateway, data subject requests", modules: ["GOV4"] },
-]
-
-export function PlatformDiagram() {
+/** One industry on the platform: its users, sources, what each layer does for it, and its ecosystem */
+export function PlatformDiagram({ platform }: { platform: Platform }) {
+  const { overview } = platform
+  const cols = (n: number) => (n >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : n === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2")
   return (
     <div className="space-y-3">
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-        {USERS.map((b) => <Tile key={b.name} b={b} />)}
-      </div>
-      <ArrowDown className="mx-auto h-5 w-5 text-primary" aria-hidden />
+      {platform.users.length > 0 && (
+        <>
+          <div className={cn("grid gap-2", cols(platform.users.length))}>
+            {platform.users.map((b) => <Tile key={b.name} b={b} />)}
+          </div>
+          <ArrowDown className="mx-auto h-5 w-5 text-primary" aria-hidden />
+        </>
+      )}
 
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)_minmax(0,1fr)]">
-        <Side
-          align="left"
-          title="Sources"
-          note="Land once, no copies"
-          items={[
-            { name: "Bank systems", detail: "payments, clients, retail, calls, complaints", modules: ["C0"] },
-            { name: "Operational Postgres", detail: "live payment events", modules: ["DE3"] },
-            { name: "Marketplace", detail: "Snowflake Docs extension", modules: ["AI3"] },
-            { name: "OpenRouteService", detail: "routing in Snowflake for drive times", modules: ["DA4"] },
-          ]}
-        />
+        <Side align="left" title="Sources" note="Land once, no copies" items={platform.sources} />
 
         <div className="rounded-xl border-2 border-[var(--sf-blue)] p-3">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-heading text-sm font-black uppercase tracking-wide text-[var(--sf-mid-blue)] dark:text-[var(--sf-star-blue)]">Snowflake AI Data Cloud</span>
-            <span className="text-[11px] text-muted-foreground">One governed platform: data, compute and AI together</span>
-          </div>
+          <Heading title={overview.title} note={overview.note} />
           <div className="space-y-2">
-            <Layer title="Experience" note="Where people and agents use it">{EXPERIENCE.map((b) => <Tile key={b.name} b={b} />)}</Layer>
-            <Layer title="Intelligence" note="Business meaning and AI on the same data">{INTELLIGENCE.map((b) => <Tile key={b.name} b={b} />)}</Layer>
-            <Layer title="Compute" note="Elastic engines, one copy of the data">{COMPUTE.map((b) => <Tile key={b.name} b={b} />)}</Layer>
-            <Layer title="Storage" note="Open table format, no lock-in">{DATA.map((b, i) => <Tile key={b.name} b={b} tone={i < 3 ? "ice" : "default"} />)}</Layer>
+            {overview.layers.map((l) => platform.layers[l.id].length > 0 && (
+              <Layer key={l.id} title={l.title} note={l.note} cols={cols(platform.layers[l.id].length)}>
+                {platform.layers[l.id].map((b) => <Tile key={b.name} b={b} tone={l.id === "storage" && isIce(b) ? "ice" : "default"} />)}
+              </Layer>
+            ))}
           </div>
-          <div className="mt-3 rounded-lg bg-[var(--sf-mid-blue)] p-3 text-white">
-            <div className="mb-2 flex flex-wrap items-baseline gap-x-3">
-              <span className="font-heading text-xs font-black uppercase tracking-wide">Snowflake Horizon Catalog</span>
-              <span className="text-[11px] text-white/80">Governance applied once, enforced in every layer above, including AI answers</span>
-            </div>
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">{GOVERN.map((b) => <Tile key={b.name} b={b} tone="gov" />)}</div>
-          </div>
+          <Horizon title={overview.horizon.title} note={overview.horizon.note} items={platform.governance} />
         </div>
 
-        <Side
-          align="right"
-          title="Open ecosystem"
-          note="Iceberg keeps the data portable"
-          items={[
-            { name: "Other engines", detail: "Spark, Trino, Flink and others read the same Iceberg tables" },
-            { name: "BI and AI tools", detail: "connect with the same roles and policies" },
-            { name: "Partners and regulators", detail: "governed sharing without copying" },
-          ]}
-        />
+        <Side align="right" title="Open ecosystem" note="Open formats keep the data portable" items={platform.ecosystem} />
       </div>
     </div>
   )

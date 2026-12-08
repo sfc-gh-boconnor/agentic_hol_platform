@@ -80,6 +80,25 @@ export type Architecture = {
 }
 
 /** Persona pathways (core/pathways.json): the order attendees work through vignettes. */
+/** The shared platform overview (core/platform.json): the same Snowflake layers for every industry */
+export type PlatformLayerId = "experience" | "intelligence" | "compute" | "storage"
+export type PlatformOverview = {
+  title: string
+  note: string
+  intro: string
+  layers: { id: PlatformLayerId; title: string; note: string; items: ArchItem[] }[]
+  horizon: { title: string; note: string; items: ArchItem[] }
+}
+/** One industry on that platform (industries/<id>/core/platform.json); items carry module chips */
+export type Platform = {
+  overview: PlatformOverview
+  users: ArchItem[]
+  sources: ArchItem[]
+  layers: Record<PlatformLayerId, ArchItem[]>
+  governance: ArchItem[]
+  ecosystem: ArchItem[]
+}
+
 export type Pathways = Record<string, { blurb: string; modules: string[] }>
 
 /** One step of a use case: a module, and what it contributes to the outcome. */
@@ -119,6 +138,8 @@ export type Industry = {
   /** module family (letters before the number) -> persona shown in the app */
   tracks: Record<string, string>
   architecture: Architecture
+  /** the Architecture tab: shared overview, then this industry's platform diagram */
+  platform: Platform
   pathways: Pathways
   /** ids of this industry's use cases */
   useCases: string[]

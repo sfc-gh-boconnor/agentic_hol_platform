@@ -1,0 +1,173 @@
+{
+  "users": [
+    {
+      "name": "Analysts",
+      "detail": "the duty gap and where it comes from"
+    },
+    {
+      "name": "Investigators",
+      "detail": "networks behind a case"
+    },
+    {
+      "name": "Frontline officers",
+      "detail": "which loads to check"
+    },
+    {
+      "name": "Local resilience teams",
+      "detail": "communities to protect first"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Freight and companies",
+      "detail": "consignments, ports, importers",
+      "modules": [
+        "PS-C0",
+        "PS-DA1",
+        "PS-FO1"
+      ]
+    },
+    {
+      "name": "Agencies and links",
+      "detail": "case records and who holds them",
+      "modules": [
+        "PS-INV1",
+        "PS-GOV1"
+      ]
+    },
+    {
+      "name": "Notes and records",
+      "detail": "officer notes and travel applications",
+      "modules": [
+        "PS-INV1",
+        "PS-FO1"
+      ]
+    },
+    {
+      "name": "Flood areas",
+      "detail": "risk areas and neighbourhoods",
+      "modules": [
+        "PS-DG1"
+      ]
+    }
+  ],
+  "layers": {
+    "experience": [
+      {
+        "name": "Border and revenue assistant",
+        "detail": "answers about companies and freight",
+        "modules": [
+          "PS-AI1"
+        ]
+      },
+      {
+        "name": "Snowsight and Cortex Code",
+        "detail": "SQL and notebooks",
+        "modules": [
+          "PS-C0",
+          "PS-FO1"
+        ]
+      }
+    ],
+    "intelligence": [
+      {
+        "name": "Border and revenue semantic view",
+        "detail": "the duty gap defined once",
+        "modules": [
+          "PS-DA1"
+        ]
+      },
+      {
+        "name": "Cortex Search",
+        "detail": "officer notes",
+        "modules": [
+          "PS-INV1"
+        ]
+      },
+      {
+        "name": "Risk model",
+        "detail": "consignments worth a second look",
+        "modules": [
+          "PS-FO1"
+        ]
+      },
+      {
+        "name": "Flood priority",
+        "detail": "neighbourhoods ranked by need",
+        "modules": [
+          "PS-DG1"
+        ]
+      }
+    ],
+    "compute": [
+      {
+        "name": "Virtual warehouses",
+        "detail": "AIHOL_WH for SQL, search and graph walks",
+        "modules": [
+          "PS-INV1"
+        ]
+      },
+      {
+        "name": "Notebook compute",
+        "detail": "Python feature engineering and training",
+        "modules": [
+          "PS-FO1"
+        ]
+      }
+    ],
+    "storage": [
+      {
+        "name": "Border and revenue tables",
+        "detail": "freight, companies, applications, cases",
+        "modules": [
+          "PS-C0"
+        ]
+      },
+      {
+        "name": "Officer notes",
+        "detail": "text in the account",
+        "modules": [
+          "PS-INV1"
+        ]
+      },
+      {
+        "name": "Analytics outputs",
+        "detail": "network entities and flood priority",
+        "modules": [
+          "PS-INV1",
+          "PS-DG1"
+        ]
+      }
+    ]
+  },
+  "governance": [
+    {
+      "name": "Need to know by agency",
+      "detail": "each agency sees its own case records",
+      "modules": [
+        "PS-GOV1"
+      ]
+    },
+    {
+      "name": "Mask personal details",
+      "detail": "names and dates of birth by role",
+      "modules": [
+        "PS-GOV1"
+      ]
+    }
+  ],
+  "ecosystem": [
+    {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+    },
+    {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+    },
+    {
+      "name": "Other agencies",
+      "detail": "governed sharing without copying"
+    }
+  ]
+}

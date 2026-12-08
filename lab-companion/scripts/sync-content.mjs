@@ -114,6 +114,7 @@ const DEFAULTS = {
   core: [["core/C0_README.md", "core/C0_tour.sql"], ["core/C1_README.md", "core/C1_first_query.sql"]],
   talkingPoints: "core/C2_data_product_tour.md",
   architecture: "core/architecture.json",
+  platform: "core/platform.json",
   pathways: "core/pathways.json",
   vignettes: "modules",
   catchups: "catchup",
@@ -122,6 +123,12 @@ const DEFAULTS = {
 }
 const problems = []
 let missingMedia = 0
+
+// The shared platform overview, the same for every industry
+const OVERVIEW = JSON.parse(readFileSync(join(ROOT, "core/platform.json"), "utf8"))
+const LAYER_IDS = ["experience", "intelligence", "compute", "storage"]
+if (OVERVIEW.layers.map((l) => l.id).join() !== LAYER_IDS.join()) problems.push(`core/platform.json: layers must be ${LAYER_IDS.join(", ")}`)
+const emptyPlatform = () => ({ users: [], sources: [], layers: Object.fromEntries(LAYER_IDS.map((l) => [l, []])), governance: [], ecosystem: [] })
 
 
 // What the app says about an industry (home page, header, data map, nav): industry.json "ui", with
@@ -237,13 +244,24 @@ function loadPack(id) {
     ;({ checks, prereqs } = JSON.parse(ev.stdout))
   }
 
+  // Platform diagram: this industry's users, sources, layers, governance and ecosystem; the shared
+  // overview (core/platform.json in the engine) rides along so the app needs no extra document
+  const platform = { overview: OVERVIEW, ...emptyPlatform(), ...(existsSync(path("platform")) ? JSON.parse(readFileSync(path("platform"), "utf8")) : {}) }
+  if (!existsSync(path("platform"))) problems.push(`${rel(path("platform"))}: missing (the Architecture tab draws it)`)
+  const ownCodes = new Set(mods.map((m) => m.code))
+  const platformItems = [...platform.users, ...platform.sources, ...Object.values(platform.layers).flat(), ...platform.governance, ...platform.ecosystem]
+  for (const b of platformItems) {
+    if (!b?.name) problems.push(`${rel(path("platform"))}: an item has no name`)
+    for (const c of b?.modules ?? []) if (!ownCodes.has(c)) problems.push(`${rel(path("platform"))}: ${b.name} names unknown module ${c}`)
+  }
+
   const readJson = (key, empty) => (existsSync(path(key)) ? JSON.parse(readFileSync(path(key), "utf8")) : empty)
   const pathways = readJson("pathways", {})
   const useCases = readJson("useCases", []).map((u) => ({ ...u, industry: id }))
   const industry = {
     id, title: meta.title, summary: meta.summary, business: meta.business ?? [], accent: meta.accent ?? "",
     codePrefix: prefix, tracks: meta.tracks, install: meta.install ?? {},
-    architecture, pathways, useCases: useCases.map((u) => u.id),
+    architecture, platform, pathways, useCases: useCases.map((u) => u.id),
     ui: buildUi(meta, id, prefix, pathways),
   }
   return { industry, mods, cus, checks, prereqs, pathways, useCases }

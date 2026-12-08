@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest"
-import { MODULE_CODE, cleanModule } from "@/lib/live-content"
+import { MODULE_CODE, cleanModule, cleanPlatform } from "@/lib/live-content"
 import { invalidReason } from "@/lib/use-cases"
 import type { Industry } from "@/lib/content"
 
 const industry = (id: string, business: string[]): Industry => ({
   id, title: id, summary: "", accent: "", codePrefix: "", business, tracks: {},
   architecture: { lanes: [], governance: { name: "", icon: "ShieldCheck", detail: "", modules: [] }, intro: "", points: [] },
-  pathways: {}, useCases: [],
+  platform: cleanPlatform(null), pathways: {}, useCases: [],
   ui: { appTitle: id, eyebrow: id, welcome: { headline: "", intro: [], demoLabel: "" }, benefits: [], productCards: { intro: "", cards: [] }, howItWorks: [], noteLabel: "", pathwayIntro: "",
     features: { dataMap: true, architecture: true, executiveDemo: false, regulations: false }, dataMap: { products: [], joinKeys: [] } },
 })

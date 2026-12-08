@@ -58,3 +58,24 @@ export function IndustryPicker({ industries, current }: { industries: IndustryOp
     </Card>
   )
 }
+
+/** A compact industry switch for pages below the home page (e.g. Architecture) */
+export function IndustrySwitch({ industries, current }: { industries: { id: string; title: string }[]; current: string }) {
+  const router = useRouter()
+  const [pending, start] = useTransition()
+  if (industries.length < 2) return null
+  return (
+    <select
+      aria-label="Industry"
+      value={current}
+      disabled={pending}
+      onChange={(e) => {
+        document.cookie = `lab_industry=${encodeURIComponent(e.target.value)}; path=/; max-age=31536000; samesite=lax`
+        start(() => router.refresh())
+      }}
+      className="h-9 rounded-md border bg-background px-3 text-sm"
+    >
+      {industries.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}
+    </select>
+  )
+}

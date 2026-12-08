@@ -262,6 +262,362 @@
      }
     ]
    },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Relationship managers",
+      "detail": "client briefings and next best action"
+     },
+     {
+      "name": "Payments operations",
+      "detail": "stuck payments, SLA and alerts"
+     },
+     {
+      "name": "Analysts and data scientists",
+      "detail": "notebooks, semantic views, models"
+     },
+     {
+      "name": "Model risk and audit",
+      "detail": "evidence, lineage, model cards"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Bank systems",
+      "detail": "payments, clients, retail, calls, complaints",
+      "modules": [
+       "C0"
+      ]
+     },
+     {
+      "name": "Operational Postgres",
+      "detail": "live payment events",
+      "modules": [
+       "DE3"
+      ]
+     },
+     {
+      "name": "Marketplace",
+      "detail": "Snowflake Docs extension",
+      "modules": [
+       "AI3"
+      ]
+     },
+     {
+      "name": "OpenRouteService",
+      "detail": "routing in Snowflake for drive times",
+      "modules": [
+       "DA4"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Cortex Agents and MCP",
+       "detail": "run as the user; governed tools",
+       "modules": [
+        "OPS1",
+        "OPS2",
+        "AI1",
+        "AI2",
+        "AI3"
+       ]
+      },
+      {
+       "name": "Snowflake CoWork",
+       "detail": "chat, dashboards, automations",
+       "modules": [
+        "OPS3",
+        "OPS4"
+       ]
+      },
+      {
+       "name": "Apps and reports",
+       "detail": "Streamlit, App Runtime, services",
+       "modules": [
+        "DA0",
+        "APP0",
+        "APP1"
+       ]
+      },
+      {
+       "name": "Snowsight and notebooks",
+       "detail": "SQL, Python, maps, Cortex Code",
+       "modules": [
+        "DA1",
+        "DA3"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Semantic views",
+       "detail": "one set of business definitions",
+       "modules": [
+        "DA2",
+        "DA6"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "text, images, PDFs in plain SQL",
+       "modules": [
+        "AI4"
+       ]
+      },
+      {
+       "name": "Cortex Search",
+       "detail": "calls and case notes",
+       "modules": [
+        "AI5"
+       ]
+      },
+      {
+       "name": "ML and Model Registry",
+       "detail": "train, register, monitor",
+       "modules": [
+        "DS1",
+        "DS2",
+        "DS4"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH; interactive warehouse for the ops floor",
+       "modules": [
+        "DE3"
+       ]
+      },
+      {
+       "name": "Notebook and ML job pools",
+       "detail": "container compute for Python and training",
+       "modules": [
+        "DS1"
+       ]
+      },
+      {
+       "name": "Spark on Snowflake",
+       "detail": "PySpark via Snowpark Connect",
+       "modules": [
+        "DE4"
+       ]
+      },
+      {
+       "name": "Pipelines",
+       "detail": "dbt, dynamic tables, Pipeline Builder",
+       "modules": [
+        "DE1",
+        "DE2"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Open Iceberg tables",
+       "detail": "RAW_DATA: read-only, readable by other engines",
+       "modules": [
+        "C0",
+        "C1"
+       ]
+      },
+      {
+       "name": "Data products",
+       "detail": "ANALYTICS marts and DP_* Iceberg products",
+       "modules": [
+        "DE1",
+        "DA5"
+       ]
+      },
+      {
+       "name": "Snowflake Postgres mirror",
+       "detail": "operational events kept current as Iceberg",
+       "modules": [
+        "DE3"
+       ]
+      },
+      {
+       "name": "Stages and registries",
+       "detail": "evidence files, models, notebooks, app artefacts under the same roles",
+       "modules": [
+        "DE5",
+        "DS1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Access: roles",
+      "detail": "AIHOL_ADMIN owns the data and platform. AIHOL_PARTICIPANT reads RAW_DATA and builds in a personal database. AIHOL_RESTRICTED sees masked data",
+      "modules": [
+       "GOV1",
+       "GOV5"
+      ]
+     },
+     {
+      "name": "Protect: masking and tags",
+      "detail": "masking policies by role, personal data tags, network rules and policies on every egress and ingress",
+      "modules": [
+       "GOV1",
+       "GOV4",
+       "GOV5"
+      ]
+     },
+     {
+      "name": "Trust: lineage and audit",
+      "detail": "lineage, access history, AI observability traces",
+      "modules": [
+       "GOV2",
+       "GOV3"
+      ]
+     },
+     {
+      "name": "AI and requests",
+      "detail": "model access via roles, AI Gateway, data subject requests",
+      "modules": [
+       "GOV4"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino, Flink and others read the same Iceberg tables"
+     },
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Partners and regulators",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
    "pathways": {
     "Data Engineer": {
      "blurb": "Autonomous data engineering and real-time analytics: Iceberg sources to tested, self-scheduling data products with dbt, Pipeline Builder and dynamic tables, then streaming payments served by an interactive warehouse, and PySpark pipelines run and monitored on Snowflake with no cluster.",
@@ -930,6 +1286,283 @@
      }
     ]
    },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Operations managers",
+      "detail": "beds, wards and patient flow"
+     },
+     {
+      "name": "Clinical analysts",
+      "detail": "discharge letters and follow-up"
+     },
+     {
+      "name": "Data scientists",
+      "detail": "readmission risk"
+     },
+     {
+      "name": "Information governance",
+      "detail": "patient data by care team"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Patient administration",
+      "detail": "patients, admissions, wards",
+      "modules": [
+       "HC-C0",
+       "HC-DS1"
+      ]
+     },
+     {
+      "name": "Beds and clinics",
+      "detail": "occupancy and clinic slots",
+      "modules": [
+       "HC-C0",
+       "HC-OPS1"
+      ]
+     },
+     {
+      "name": "Letters",
+      "detail": "discharge summaries and referrals",
+      "modules": [
+       "HC-CA1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Patient flow assistant",
+       "detail": "answers about admissions and stays",
+       "modules": [
+        "HC-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "HC-C0",
+        "HC-DS1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Patient flow semantic view",
+       "detail": "admissions, length of stay, readmissions, occupancy",
+       "modules": [
+        "HC-OPS1"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "follow-up plans from discharge letters; referral triage",
+       "modules": [
+        "HC-CA1"
+       ]
+      },
+      {
+       "name": "Readmission model",
+       "detail": "patients likely to come back",
+       "modules": [
+        "HC-DS1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "HC-CA1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "HC-DS1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Hospital tables",
+       "detail": "hospitals, wards, patients, admissions",
+       "modules": [
+        "HC-C0"
+       ]
+      },
+      {
+       "name": "Letters as text",
+       "detail": "discharge summaries and referrals",
+       "modules": [
+        "HC-CA1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "discharge insights and worklists",
+       "modules": [
+        "HC-CA1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask patient identifiers",
+      "detail": "names, address and contact details by role",
+      "modules": [
+       "HC-GOV1"
+      ]
+     },
+     {
+      "name": "Care team access",
+      "detail": "each team sees its own patients",
+      "modules": [
+       "HC-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Partner organisations",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
    "pathways": {
     "Operations Manager": {
      "blurb": "See which wards are full and when, and give site managers one trusted definition of bed occupancy they can question in plain English.",
@@ -1280,6 +1913,286 @@
      {
       "title": "Commercial data is protected where it lives",
       "body": "Contract values and supplier contacts are masked by role, and NDA suppliers are hidden, on the same table everyone queries."
+     }
+    ]
+   },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Reliability engineers",
+      "detail": "machines about to fail"
+     },
+     {
+      "name": "Supply chain analysts",
+      "detail": "late suppliers and spend"
+     },
+     {
+      "name": "Plant analysts",
+      "detail": "what technicians found"
+     },
+     {
+      "name": "Governance",
+      "detail": "supplier commercial data"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Machines and sensors",
+      "detail": "vibration, temperature, failures",
+      "modules": [
+       "MF-C0",
+       "MF-RE1"
+      ]
+     },
+     {
+      "name": "Suppliers and orders",
+      "detail": "purchase orders and deliveries",
+      "modules": [
+       "MF-C0",
+       "MF-SC1"
+      ]
+     },
+     {
+      "name": "Notes and inspections",
+      "detail": "technician notes and inspection PDFs",
+      "modules": [
+       "MF-DA1",
+       "MF-AI1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Plant assistant agent",
+       "detail": "answers about machines and inspections",
+       "modules": [
+        "MF-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "MF-C0",
+        "MF-RE1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Supply chain semantic view",
+       "detail": "on-time rate and spend by supplier",
+       "modules": [
+        "MF-SC1"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "issues from notes; fields from inspection PDFs",
+       "modules": [
+        "MF-DA1",
+        "MF-AI1"
+       ]
+      },
+      {
+       "name": "Failure model",
+       "detail": "machines likely to break down",
+       "modules": [
+        "MF-RE1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "MF-DA1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "MF-RE1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Plant tables",
+       "detail": "plants, lines, machines, sensors, work orders",
+       "modules": [
+        "MF-C0"
+       ]
+      },
+      {
+       "name": "Inspection PDFs",
+       "detail": "reports in a stage",
+       "modules": [
+        "MF-AI1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "note insights and inspection fields",
+       "modules": [
+        "MF-DA1",
+        "MF-AI1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask supplier contacts",
+      "detail": "contact name, email and phone by role",
+      "modules": [
+       "MF-GOV1"
+      ]
+     },
+     {
+      "name": "Protect commercial terms",
+      "detail": "prices seen only by those who need them",
+      "modules": [
+       "MF-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Suppliers and customers",
+      "detail": "governed sharing without copying"
      }
     ]
    },
@@ -1678,6 +2591,300 @@
      }
     ]
    },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Analysts",
+      "detail": "the duty gap and where it comes from"
+     },
+     {
+      "name": "Investigators",
+      "detail": "networks behind a case"
+     },
+     {
+      "name": "Frontline officers",
+      "detail": "which loads to check"
+     },
+     {
+      "name": "Local resilience teams",
+      "detail": "communities to protect first"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Freight and companies",
+      "detail": "consignments, ports, importers",
+      "modules": [
+       "PS-C0",
+       "PS-DA1",
+       "PS-FO1"
+      ]
+     },
+     {
+      "name": "Agencies and links",
+      "detail": "case records and who holds them",
+      "modules": [
+       "PS-INV1",
+       "PS-GOV1"
+      ]
+     },
+     {
+      "name": "Notes and records",
+      "detail": "officer notes and travel applications",
+      "modules": [
+       "PS-INV1",
+       "PS-FO1"
+      ]
+     },
+     {
+      "name": "Flood areas",
+      "detail": "risk areas and neighbourhoods",
+      "modules": [
+       "PS-DG1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Border and revenue assistant",
+       "detail": "answers about companies and freight",
+       "modules": [
+        "PS-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "PS-C0",
+        "PS-FO1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Border and revenue semantic view",
+       "detail": "the duty gap defined once",
+       "modules": [
+        "PS-DA1"
+       ]
+      },
+      {
+       "name": "Cortex Search",
+       "detail": "officer notes",
+       "modules": [
+        "PS-INV1"
+       ]
+      },
+      {
+       "name": "Risk model",
+       "detail": "consignments worth a second look",
+       "modules": [
+        "PS-FO1"
+       ]
+      },
+      {
+       "name": "Flood priority",
+       "detail": "neighbourhoods ranked by need",
+       "modules": [
+        "PS-DG1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL, search and graph walks",
+       "modules": [
+        "PS-INV1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "PS-FO1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Border and revenue tables",
+       "detail": "freight, companies, applications, cases",
+       "modules": [
+        "PS-C0"
+       ]
+      },
+      {
+       "name": "Officer notes",
+       "detail": "text in the account",
+       "modules": [
+        "PS-INV1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "network entities and flood priority",
+       "modules": [
+        "PS-INV1",
+        "PS-DG1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Need to know by agency",
+      "detail": "each agency sees its own case records",
+      "modules": [
+       "PS-GOV1"
+      ]
+     },
+     {
+      "name": "Mask personal details",
+      "detail": "names and dates of birth by role",
+      "modules": [
+       "PS-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Other agencies",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
    "pathways": {
     "Data Analyst": {
      "blurb": "Put one trusted number on the duty gap by port, commodity and importer, and ask it in plain English.",
@@ -2070,6 +3277,292 @@
      }
     ]
    },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Store and regional managers",
+      "detail": "what is selling and what shoppers say"
+     },
+     {
+      "name": "Loyalty and CRM teams",
+      "detail": "members about to lapse"
+     },
+     {
+      "name": "Analysts and data scientists",
+      "detail": "semantic views, notebooks, models"
+     },
+     {
+      "name": "Privacy and governance",
+      "detail": "consent and shopper data"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Stores and online orders",
+      "detail": "baskets, products, stores",
+      "modules": [
+       "RT-C0"
+      ]
+     },
+     {
+      "name": "Loyalty programme",
+      "detail": "members and consent",
+      "modules": [
+       "RT-C0",
+       "RT-GOV1"
+      ]
+     },
+     {
+      "name": "Reviews",
+      "detail": "what shoppers write",
+      "modules": [
+       "RT-DA1"
+      ]
+     },
+     {
+      "name": "Receipt images",
+      "detail": "scanned receipts",
+      "modules": [
+       "RT-AI1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Store assistant agent",
+       "detail": "answers about baskets and receipts",
+       "modules": [
+        "RT-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "RT-C0",
+        "RT-DS1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Sales semantic view",
+       "detail": "one definition of sales, baskets and members",
+       "modules": [
+        "RT-DA2"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "review sentiment and topics; receipt fields from images",
+       "modules": [
+        "RT-DA1",
+        "RT-AI1"
+       ]
+      },
+      {
+       "name": "Lapse model",
+       "detail": "members likely to stop shopping",
+       "modules": [
+        "RT-DS1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "RT-DA1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "RT-DS1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Retail tables",
+       "detail": "shoppers, stores, products, baskets",
+       "modules": [
+        "RT-C0"
+       ]
+      },
+      {
+       "name": "Review and receipt files",
+       "detail": "text and images in the account",
+       "modules": [
+        "RT-DA1",
+        "RT-AI1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "review insights and receipt fields",
+       "modules": [
+        "RT-DA1",
+        "RT-AI1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask shopper contact details",
+      "detail": "email and phone masked by role",
+      "modules": [
+       "RT-GOV1"
+      ]
+     },
+     {
+      "name": "Respect consent",
+      "detail": "rows only for members who opted in",
+      "modules": [
+       "RT-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Suppliers and brands",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
    "pathways": {
     "Data Analyst": {
      "blurb": "Turn product reviews into ranked issues with AI SQL, then give the business one trusted definition of sales it can question in plain English.",
@@ -2392,6 +3885,285 @@
      {
       "title": "Subscriber data is protected where it lives",
       "body": "Contact details and birthdays are masked by role, and marketing only sees customers who consented."
+     }
+    ]
+   },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Network operations",
+      "detail": "cell sites about to fail"
+     },
+     {
+      "name": "Customer experience",
+      "detail": "what customers say on calls"
+     },
+     {
+      "name": "Data scientists",
+      "detail": "customers about to leave"
+     },
+     {
+      "name": "Governance",
+      "detail": "subscriber data and consent"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Network",
+      "detail": "cell sites, hourly KPIs, outages",
+      "modules": [
+       "TC-C0",
+       "TC-NO1"
+      ]
+     },
+     {
+      "name": "Subscribers",
+      "detail": "plans, usage, bills",
+      "modules": [
+       "TC-C0",
+       "TC-DS1"
+      ]
+     },
+     {
+      "name": "Calls and bills",
+      "detail": "call transcripts, chats and bill PDFs",
+      "modules": [
+       "TC-CX1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Network assistant agent",
+       "detail": "answers about site health and outages",
+       "modules": [
+        "TC-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "TC-C0",
+        "TC-DS1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Site alerts",
+       "detail": "each site against its own last 7 days",
+       "modules": [
+        "TC-NO1"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "sentiment, reason and intent to leave from calls",
+       "modules": [
+        "TC-CX1"
+       ]
+      },
+      {
+       "name": "Churn model",
+       "detail": "customers likely to give notice",
+       "modules": [
+        "TC-DS1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "TC-NO1",
+        "TC-CX1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "TC-DS1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Telco tables",
+       "detail": "sites, KPIs, outages, subscribers, tickets",
+       "modules": [
+        "TC-C0"
+       ]
+      },
+      {
+       "name": "Transcripts and bills",
+       "detail": "text and documents in the account",
+       "modules": [
+        "TC-CX1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "site alerts and call insights",
+       "modules": [
+        "TC-NO1",
+        "TC-CX1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask subscriber contacts",
+      "detail": "email, phone and address by role",
+      "modules": [
+       "TC-GOV1"
+      ]
+     },
+     {
+      "name": "Respect consent",
+      "detail": "marketing only for those who opted in",
+      "modules": [
+       "TC-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Partners and regulators",
+      "detail": "governed sharing without copying"
      }
     ]
    },
@@ -2749,6 +4521,283 @@
      {
       "title": "Guest data is protected where it lives",
       "body": "Contact details and birthdays are masked by role, and marketing only sees guests who consented."
+     }
+    ]
+   },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Revenue managers",
+      "detail": "occupancy, ADR and RevPAR"
+     },
+     {
+      "name": "Guest experience",
+      "detail": "reviews and service recovery"
+     },
+     {
+      "name": "Data scientists",
+      "detail": "bookings about to cancel"
+     },
+     {
+      "name": "Governance",
+      "detail": "guest data and consent"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Hotels and nights",
+      "detail": "rooms, nightly occupancy, rates",
+      "modules": [
+       "TV-C0",
+       "TV-RM1"
+      ]
+     },
+     {
+      "name": "Bookings and guests",
+      "detail": "channels, rate plans, loyalty",
+      "modules": [
+       "TV-C0",
+       "TV-DS1"
+      ]
+     },
+     {
+      "name": "Reviews and folios",
+      "detail": "reviews, complaint emails, spend",
+      "modules": [
+       "TV-GX1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Revenue assistant agent",
+       "detail": "answers about each hotel's performance",
+       "modules": [
+        "TV-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "TV-C0",
+        "TV-DS1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Revenue semantic view",
+       "detail": "one definition of occupancy, ADR and RevPAR",
+       "modules": [
+        "TV-RM1"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "sentiment, topic and compensation requests",
+       "modules": [
+        "TV-GX1"
+       ]
+      },
+      {
+       "name": "Cancellation model",
+       "detail": "bookings likely to cancel",
+       "modules": [
+        "TV-DS1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "TV-GX1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "TV-DS1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Hotel tables",
+       "detail": "hotels, guests, bookings, nights, spend",
+       "modules": [
+        "TV-C0"
+       ]
+      },
+      {
+       "name": "Reviews and emails",
+       "detail": "guest text in the account",
+       "modules": [
+        "TV-GX1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "review insights and service recovery list",
+       "modules": [
+        "TV-GX1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask guest contacts",
+      "detail": "email, phone and address by role",
+      "modules": [
+       "TV-GOV1"
+      ]
+     },
+     {
+      "name": "Respect consent",
+      "detail": "offers only for guests who opted in",
+      "modules": [
+       "TV-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Partners and travel sellers",
+      "detail": "governed sharing without copying"
      }
     ]
    },

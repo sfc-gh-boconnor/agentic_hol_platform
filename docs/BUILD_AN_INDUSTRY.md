@@ -20,7 +20,8 @@ How every industry under `industries/<id>/` is built and proven. Retail (`indust
 | `generate/04_serve.sql` | grants only: `USAGE` on the schema and `SELECT` on its tables to `AIHOL_PARTICIPANT` and `AIHOL_RESTRICTED`, `READ` on stages, table comments |
 | `core/C0_README.md` + `core/C0_tour.sql` | the data tour, code `XX-C0` |
 | `core/C2_data_product_tour.md` | one intro line + `## Talking points` as `1. **Title.** Body.` |
-| `core/architecture.json` | 3 to 5 lanes, items with module chips, one governance band |
+| `core/architecture.json` | 3 to 5 lanes, items with module chips, one governance band (drawn on the Data map) |
+| `core/platform.json` | the Architecture tab: `users`, `sources`, `layers` {experience, intelligence, compute, storage}, `governance`, `ecosystem`; each item `name`, `detail`, `modules` (this pack's codes only). The shared overview above it is the engine's `core/platform.json` |
 | `core/pathways.json` | persona to `{blurb, modules}` |
 | `modules/xx-<family><n>_<name>/README.md` + `xx-<family><n>.sql` | one module each: README in the vignette format (see `AGENTS.md` and retail), `.sql` the answer key |
 | `catchup/<name>.sql` + `catchup/catchups.json` | a Fast-forward for any module another module builds on; `{{ LAB_DB }}` / `{{ LAB_ROLE }}` templates, `CALL AIHOL.LAB.CATCHUP_STEP(n, total, 'text')` |

@@ -1,0 +1,156 @@
+{
+  "users": [
+    {
+      "name": "Operations managers",
+      "detail": "beds, wards and patient flow"
+    },
+    {
+      "name": "Clinical analysts",
+      "detail": "discharge letters and follow-up"
+    },
+    {
+      "name": "Data scientists",
+      "detail": "readmission risk"
+    },
+    {
+      "name": "Information governance",
+      "detail": "patient data by care team"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Patient administration",
+      "detail": "patients, admissions, wards",
+      "modules": [
+        "HC-C0",
+        "HC-DS1"
+      ]
+    },
+    {
+      "name": "Beds and clinics",
+      "detail": "occupancy and clinic slots",
+      "modules": [
+        "HC-C0",
+        "HC-OPS1"
+      ]
+    },
+    {
+      "name": "Letters",
+      "detail": "discharge summaries and referrals",
+      "modules": [
+        "HC-CA1"
+      ]
+    }
+  ],
+  "layers": {
+    "experience": [
+      {
+        "name": "Patient flow assistant",
+        "detail": "answers about admissions and stays",
+        "modules": [
+          "HC-AI1"
+        ]
+      },
+      {
+        "name": "Snowsight and Cortex Code",
+        "detail": "SQL and notebooks",
+        "modules": [
+          "HC-C0",
+          "HC-DS1"
+        ]
+      }
+    ],
+    "intelligence": [
+      {
+        "name": "Patient flow semantic view",
+        "detail": "admissions, length of stay, readmissions, occupancy",
+        "modules": [
+          "HC-OPS1"
+        ]
+      },
+      {
+        "name": "Cortex AI SQL",
+        "detail": "follow-up plans from discharge letters; referral triage",
+        "modules": [
+          "HC-CA1"
+        ]
+      },
+      {
+        "name": "Readmission model",
+        "detail": "patients likely to come back",
+        "modules": [
+          "HC-DS1"
+        ]
+      }
+    ],
+    "compute": [
+      {
+        "name": "Virtual warehouses",
+        "detail": "AIHOL_WH for SQL and AI functions",
+        "modules": [
+          "HC-CA1"
+        ]
+      },
+      {
+        "name": "Notebook compute",
+        "detail": "Python feature engineering and training",
+        "modules": [
+          "HC-DS1"
+        ]
+      }
+    ],
+    "storage": [
+      {
+        "name": "Hospital tables",
+        "detail": "hospitals, wards, patients, admissions",
+        "modules": [
+          "HC-C0"
+        ]
+      },
+      {
+        "name": "Letters as text",
+        "detail": "discharge summaries and referrals",
+        "modules": [
+          "HC-CA1"
+        ]
+      },
+      {
+        "name": "Analytics outputs",
+        "detail": "discharge insights and worklists",
+        "modules": [
+          "HC-CA1"
+        ]
+      }
+    ]
+  },
+  "governance": [
+    {
+      "name": "Mask patient identifiers",
+      "detail": "names, address and contact details by role",
+      "modules": [
+        "HC-GOV1"
+      ]
+    },
+    {
+      "name": "Care team access",
+      "detail": "each team sees its own patients",
+      "modules": [
+        "HC-GOV1"
+      ]
+    }
+  ],
+  "ecosystem": [
+    {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+    },
+    {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+    },
+    {
+      "name": "Partner organisations",
+      "detail": "governed sharing without copying"
+    }
+  ]
+}

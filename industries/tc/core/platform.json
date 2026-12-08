@@ -1,0 +1,158 @@
+{
+  "users": [
+    {
+      "name": "Network operations",
+      "detail": "cell sites about to fail"
+    },
+    {
+      "name": "Customer experience",
+      "detail": "what customers say on calls"
+    },
+    {
+      "name": "Data scientists",
+      "detail": "customers about to leave"
+    },
+    {
+      "name": "Governance",
+      "detail": "subscriber data and consent"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Network",
+      "detail": "cell sites, hourly KPIs, outages",
+      "modules": [
+        "TC-C0",
+        "TC-NO1"
+      ]
+    },
+    {
+      "name": "Subscribers",
+      "detail": "plans, usage, bills",
+      "modules": [
+        "TC-C0",
+        "TC-DS1"
+      ]
+    },
+    {
+      "name": "Calls and bills",
+      "detail": "call transcripts, chats and bill PDFs",
+      "modules": [
+        "TC-CX1"
+      ]
+    }
+  ],
+  "layers": {
+    "experience": [
+      {
+        "name": "Network assistant agent",
+        "detail": "answers about site health and outages",
+        "modules": [
+          "TC-AI1"
+        ]
+      },
+      {
+        "name": "Snowsight and Cortex Code",
+        "detail": "SQL and notebooks",
+        "modules": [
+          "TC-C0",
+          "TC-DS1"
+        ]
+      }
+    ],
+    "intelligence": [
+      {
+        "name": "Site alerts",
+        "detail": "each site against its own last 7 days",
+        "modules": [
+          "TC-NO1"
+        ]
+      },
+      {
+        "name": "Cortex AI SQL",
+        "detail": "sentiment, reason and intent to leave from calls",
+        "modules": [
+          "TC-CX1"
+        ]
+      },
+      {
+        "name": "Churn model",
+        "detail": "customers likely to give notice",
+        "modules": [
+          "TC-DS1"
+        ]
+      }
+    ],
+    "compute": [
+      {
+        "name": "Virtual warehouses",
+        "detail": "AIHOL_WH for SQL and AI functions",
+        "modules": [
+          "TC-NO1",
+          "TC-CX1"
+        ]
+      },
+      {
+        "name": "Notebook compute",
+        "detail": "Python feature engineering and training",
+        "modules": [
+          "TC-DS1"
+        ]
+      }
+    ],
+    "storage": [
+      {
+        "name": "Telco tables",
+        "detail": "sites, KPIs, outages, subscribers, tickets",
+        "modules": [
+          "TC-C0"
+        ]
+      },
+      {
+        "name": "Transcripts and bills",
+        "detail": "text and documents in the account",
+        "modules": [
+          "TC-CX1"
+        ]
+      },
+      {
+        "name": "Analytics outputs",
+        "detail": "site alerts and call insights",
+        "modules": [
+          "TC-NO1",
+          "TC-CX1"
+        ]
+      }
+    ]
+  },
+  "governance": [
+    {
+      "name": "Mask subscriber contacts",
+      "detail": "email, phone and address by role",
+      "modules": [
+        "TC-GOV1"
+      ]
+    },
+    {
+      "name": "Respect consent",
+      "detail": "marketing only for those who opted in",
+      "modules": [
+        "TC-GOV1"
+      ]
+    }
+  ],
+  "ecosystem": [
+    {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+    },
+    {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+    },
+    {
+      "name": "Partners and regulators",
+      "detail": "governed sharing without copying"
+    }
+  ]
+}

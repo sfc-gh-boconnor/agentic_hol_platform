@@ -11,7 +11,8 @@ Each folder is one industry. An event installs the industries its customers come
 | `industry.json` | id, title, summary, `codePrefix`, business lines, accent colour, persona `tracks`, install cost | - |
 | `core/C0_README.md` + `.sql`, `core/C1_README.md` + `.sql` | the industry's data tour and first query | Banking `core/C0`, `C1` |
 | `core/C2_data_product_tour.md` | intro and `## Talking points` for the Architecture tab | Banking `core/C2` |
-| `core/architecture.json` | lanes, items, governance band | Banking `core/architecture.json` |
+| `core/architecture.json` | lanes, items, governance band (Data map) | Banking `core/architecture.json` |
+| `core/platform.json` | users, sources, layers, governance, ecosystem (Architecture tab) | `industries/fs/core/platform.json` |
 | `core/pathways.json` | persona pathways (persona: blurb, modules) | Banking `core/pathways.json` |
 | `modules/<code>_<name>/README.md` + `.sql` | lab modules, the vignette format in `AGENTS.md` | Banking `vignettes/` |
 | `catchup/<name>.sql` + `catchup/catchups.json` | Fast-forward scripts | Banking `setup/catchup/` |

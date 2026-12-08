@@ -8,7 +8,7 @@
 // setup/16); in local dev, the file on disk. Anything this app version can't show (an explainer it
 // doesn't have) is dropped, and anything malformed is skipped.
 import { querySnowflake } from "@/lib/snowflake"
-import type { Architecture, CatchUp, Check, Industry, IndustryUi, LabContent, Module, Pathways, Step, UseCase } from "@/lib/content"
+import type { ArchItem, Architecture, CatchUp, Check, Industry, IndustryUi, LabContent, Module, Pathways, Platform, PlatformLayerId, Step, UseCase } from "@/lib/content"
 import { EMPTY_ARCHITECTURE } from "@/lib/content"
 import { clearMedia, warmMedia } from "@/lib/media-cache"
 
@@ -115,6 +115,30 @@ function cleanUi(raw: any, title: string): IndustryUi {
   }
 }
 
+const LAYER_IDS: PlatformLayerId[] = ["experience", "intelligence", "compute", "storage"]
+const items = (v: unknown): ArchItem[] => (Array.isArray(v) ? v : []).flatMap((b: any) =>
+  text(b?.name) ? [{ name: b.name, detail: text(b.detail), modules: strings(b.modules) }] : [])
+
+/** An industry's platform diagram made safe; content loaded before it existed draws nothing */
+export function cleanPlatform(raw: any): Platform {
+  const o = raw && typeof raw === "object" ? raw : {}
+  const ov = o.overview ?? {}
+  const layers = Array.isArray(ov.layers) ? ov.layers : []
+  return {
+    overview: {
+      title: text(ov.title), note: text(ov.note), intro: text(ov.intro),
+      layers: LAYER_IDS.map((id) => {
+        const l = layers.find((x: any) => x?.id === id) ?? {}
+        return { id, title: text(l.title) || id[0].toUpperCase() + id.slice(1), note: text(l.note), items: items(l.items) }
+      }),
+      horizon: { title: text(ov.horizon?.title), note: text(ov.horizon?.note), items: items(ov.horizon?.items) },
+    },
+    users: items(o.users), sources: items(o.sources),
+    layers: Object.fromEntries(LAYER_IDS.map((id) => [id, items(o.layers?.[id])])) as Platform["layers"],
+    governance: items(o.governance), ecosystem: items(o.ecosystem),
+  }
+}
+
 function cleanIndustries(raw: any, doc: any): Industry[] {
   const list = (Array.isArray(raw) ? raw : []).flatMap((i: any): Industry[] => {
     if (!/^[a-z][a-z0-9]*$/.test(text(i?.id)) || !text(i?.title)) return []
@@ -123,6 +147,7 @@ function cleanIndustries(raw: any, doc: any): Industry[] {
       business: Array.isArray(i.business) ? i.business.filter((b: unknown) => typeof b === "string") : [],
       tracks: i.tracks && typeof i.tracks === "object" ? i.tracks : {},
       architecture: (i.architecture?.lanes ? i.architecture : EMPTY_ARCHITECTURE) as Architecture,
+      platform: cleanPlatform(i.platform),
       pathways: (i.pathways && typeof i.pathways === "object" ? i.pathways : {}) as Pathways,
       useCases: Array.isArray(i.useCases) ? i.useCases.filter((u: unknown) => typeof u === "string") : [],
       ui: cleanUi(i.ui, i.title),
@@ -133,6 +158,7 @@ function cleanIndustries(raw: any, doc: any): Industry[] {
   return [{
     id: "fs", title: "Banking and Financial Services", summary: "", business: [], accent: "", codePrefix: "", tracks: {},
     architecture: (doc?.architecture?.lanes ? doc.architecture : EMPTY_ARCHITECTURE) as Architecture,
+    platform: cleanPlatform(null),
     pathways: (doc?.pathways && typeof doc.pathways === "object" ? doc.pathways : {}) as Pathways,
     useCases: (Array.isArray(doc?.useCases) ? doc.useCases : []).map((u: any) => text(u?.id)).filter(Boolean),
     ui: cleanUi(null, "Banking and Financial Services"),

@@ -1,0 +1,159 @@
+{
+  "users": [
+    {
+      "name": "Reliability engineers",
+      "detail": "machines about to fail"
+    },
+    {
+      "name": "Supply chain analysts",
+      "detail": "late suppliers and spend"
+    },
+    {
+      "name": "Plant analysts",
+      "detail": "what technicians found"
+    },
+    {
+      "name": "Governance",
+      "detail": "supplier commercial data"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Machines and sensors",
+      "detail": "vibration, temperature, failures",
+      "modules": [
+        "MF-C0",
+        "MF-RE1"
+      ]
+    },
+    {
+      "name": "Suppliers and orders",
+      "detail": "purchase orders and deliveries",
+      "modules": [
+        "MF-C0",
+        "MF-SC1"
+      ]
+    },
+    {
+      "name": "Notes and inspections",
+      "detail": "technician notes and inspection PDFs",
+      "modules": [
+        "MF-DA1",
+        "MF-AI1"
+      ]
+    }
+  ],
+  "layers": {
+    "experience": [
+      {
+        "name": "Plant assistant agent",
+        "detail": "answers about machines and inspections",
+        "modules": [
+          "MF-AI1"
+        ]
+      },
+      {
+        "name": "Snowsight and Cortex Code",
+        "detail": "SQL and notebooks",
+        "modules": [
+          "MF-C0",
+          "MF-RE1"
+        ]
+      }
+    ],
+    "intelligence": [
+      {
+        "name": "Supply chain semantic view",
+        "detail": "on-time rate and spend by supplier",
+        "modules": [
+          "MF-SC1"
+        ]
+      },
+      {
+        "name": "Cortex AI SQL",
+        "detail": "issues from notes; fields from inspection PDFs",
+        "modules": [
+          "MF-DA1",
+          "MF-AI1"
+        ]
+      },
+      {
+        "name": "Failure model",
+        "detail": "machines likely to break down",
+        "modules": [
+          "MF-RE1"
+        ]
+      }
+    ],
+    "compute": [
+      {
+        "name": "Virtual warehouses",
+        "detail": "AIHOL_WH for SQL and AI functions",
+        "modules": [
+          "MF-DA1"
+        ]
+      },
+      {
+        "name": "Notebook compute",
+        "detail": "Python feature engineering and training",
+        "modules": [
+          "MF-RE1"
+        ]
+      }
+    ],
+    "storage": [
+      {
+        "name": "Plant tables",
+        "detail": "plants, lines, machines, sensors, work orders",
+        "modules": [
+          "MF-C0"
+        ]
+      },
+      {
+        "name": "Inspection PDFs",
+        "detail": "reports in a stage",
+        "modules": [
+          "MF-AI1"
+        ]
+      },
+      {
+        "name": "Analytics outputs",
+        "detail": "note insights and inspection fields",
+        "modules": [
+          "MF-DA1",
+          "MF-AI1"
+        ]
+      }
+    ]
+  },
+  "governance": [
+    {
+      "name": "Mask supplier contacts",
+      "detail": "contact name, email and phone by role",
+      "modules": [
+        "MF-GOV1"
+      ]
+    },
+    {
+      "name": "Protect commercial terms",
+      "detail": "prices seen only by those who need them",
+      "modules": [
+        "MF-GOV1"
+      ]
+    }
+  ],
+  "ecosystem": [
+    {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+    },
+    {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+    },
+    {
+      "name": "Suppliers and customers",
+      "detail": "governed sharing without copying"
+    }
+  ]
+}
