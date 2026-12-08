@@ -450,6 +450,7 @@
           "why": "the account a transaction hit"
         }
       ]
-    }
+    },
+    "pathwayIntro": "Most pathways start with C0 and C1; data scientists start with DS0."
   }
 }

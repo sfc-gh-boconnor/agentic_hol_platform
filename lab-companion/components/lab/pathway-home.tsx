@@ -40,6 +40,8 @@ export function PathwayHome({
   newIds = [],
   modules,
   executiveDemo = false,
+  pathwayIntro = "",
+  codePrefix = "",
 }: {
   pathways: Record<string, { blurb: string; modules: string[] }>
   useCases: UseCase[]
@@ -48,16 +50,31 @@ export function PathwayHome({
   modules: ModuleSummary[]
   /** the industry has a finished tour: show the For leaders tab */
   executiveDemo?: boolean
+  /** first line of the Choose your pathway card, from the pack (ui.pathwayIntro) */
+  pathwayIntro?: string
+  /** module code prefix of the industry, e.g. RT- */
+  codePrefix?: string
 }) {
   const names = Object.keys(pathways)
   const views = VIEWS.filter((v) => v.id !== "leader" || executiveDemo)
   const [persona, setPersona] = useState<string | null>(null)
   const [view, setView] = useState<View>("role")
   useEffect(() => {
-    setPersona(localStorage.getItem("hol_persona"))
+    // a persona remembered from another industry doesn't exist here: forget it
+    const saved = localStorage.getItem("hol_persona")
+    if (saved && names.includes(saved)) setPersona(saved)
+    else if (saved) localStorage.removeItem("hol_persona")
     const v = localStorage.getItem("hol_view") as View | null
     if (v && views.some((x) => x.id === v)) setView(v)
   }, [])
+  // switching industry re-renders with new pathways but keeps this state
+  const nameKey = names.join("|")
+  useEffect(() => {
+    if (persona && !names.includes(persona)) {
+      setPersona(null)
+      localStorage.removeItem("hol_persona")
+    }
+  }, [nameKey])
   const choose = (p: string) => {
     setPersona(p)
     localStorage.setItem("hol_persona", p)
@@ -83,6 +100,8 @@ export function PathwayHome({
 
   const byCode = Object.fromEntries(modules.map((m) => [m.code, m]))
   const path = view === "role" && persona ? pathways[persona] : null
+  const personaUseCases = path ? useCases.filter((u) => u.roles.includes(persona!)) : []
+  const intro = pathwayIntro || `Start with ${codePrefix}C0, then follow your pathway.`
   const others = path ? modules.filter((m) => !path.modules.includes(m.code)) : modules
 
   return (
@@ -103,7 +122,7 @@ export function PathwayHome({
         <CardHeader>
           <CardTitle>Choose your pathway</CardTitle>
           <CardDescription>
-            Most pathways start with C0 and C1; data scientists start with DS0. Each vignette stands alone - if it lists a prerequisite you have not built, run the catch-up script it names.
+            {intro} Each module stands alone: if it lists a prerequisite you have not built, press <strong>Fast-forward</strong> on the module page.
             {progress.data?.user && <> Signed in as <strong>{progress.data.user}</strong>.</>}
           </CardDescription>
         </CardHeader>
@@ -130,6 +149,13 @@ export function PathwayHome({
           })}
         </CardContent>
       </Card>
+      )}
+
+      {path && personaUseCases.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Use cases for {persona}</h2>
+          <UseCaseCards useCases={personaUseCases} newIds={newIds} byCode={byCode} done={done} />
+        </section>
       )}
 
       {path && (

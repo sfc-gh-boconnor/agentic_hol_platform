@@ -102,6 +102,7 @@ function cleanUi(raw: any, title: string): IndustryUi {
     },
     howItWorks: strings(o.howItWorks),
     noteLabel: text(o.noteLabel) || "In your organisation",
+    pathwayIntro: text(o.pathwayIntro),
     features: { dataMap: f.dataMap !== false, architecture: f.architecture !== false, executiveDemo: f.executiveDemo === true, regulations: f.regulations === true },
     dataMap: {
       products: (Array.isArray(o.dataMap?.products) ? o.dataMap.products : []).flatMap((p: any) => text(p?.id) && text(p?.name) ? [{

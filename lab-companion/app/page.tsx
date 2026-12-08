@@ -35,7 +35,7 @@ export default async function Home() {
           <span className="font-semibold">Reload lab content</span> on the Facilitator page.
         </p>
       )}
-      <PathwayHome pathways={content.pathways} useCases={useCases} newIds={useCases.filter((u) => isNew(u)).map((u) => u.id)} modules={modules} executiveDemo={!!industry?.ui.features.executiveDemo} />
+      <PathwayHome pathways={content.pathways} useCases={useCases} newIds={useCases.filter((u) => isNew(u)).map((u) => u.id)} modules={modules} executiveDemo={!!industry?.ui.features.executiveDemo} pathwayIntro={industry?.ui.pathwayIntro} codePrefix={industry?.codePrefix} />
     </main>
   )
 }

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { getModules } from "@/lib/live-content"
 import { getUseCase, getUseCases, isNew } from "@/lib/use-cases"
+import { getIndustries } from "@/lib/industry"
 import { aboutDuration } from "@/lib/format"
 import { ExternalAccessBadge } from "@/components/lab/external-access-notice"
 
@@ -20,7 +21,10 @@ export default async function UseCasePage({ params }: { params: Promise<{ id: st
   const modules = await getModules()
   const steps = u.steps.map((s) => ({ ...s, m: modules.find((x) => x.code === s.code) })).filter((s) => s.m)
   const minutes = steps.reduce((t, s) => t + (s.m?.minutes ?? 0), 0)
-  const others = (await getUseCases()).filter((x) => x.id !== u.id)
+  const industryId = u.industry ?? "fs"
+  const others = (await getUseCases()).filter((x) => x.id !== u.id && (x.industry ?? "fs") === industryId)
+  const industry = (await getIndustries()).find((i) => i.id === industryId)
+  const demo = u.demo && industry?.ui.features.executiveDemo ? u.demo : null
 
   return (
     <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
@@ -91,13 +95,16 @@ export default async function UseCasePage({ params }: { params: Promise<{ id: st
         </div>
 
         <div className="space-y-4">
+          {demo && (
           <Card>
             <CardHeader><CardTitle className="flex items-center gap-2"><Presentation className="size-4" /> See it finished</CardTitle></CardHeader>
             <CardContent className="space-y-3 text-sm">
               <p className="text-muted-foreground">The executive demo shows this use case already built, on its own copy of the data.</p>
-              <Button asChild className="w-full"><Link href={`/demo?tour=${u.demo.tour}&stop=${u.demo.stop}`}>Open the demo <ArrowRight className="size-4" /></Link></Button>
+              <Button asChild className="w-full"><Link href={`/demo?tour=${demo.tour}&stop=${demo.stop}`}>Open the demo <ArrowRight className="size-4" /></Link></Button>
             </CardContent>
           </Card>
+          )}
+          {others.length > 0 && (
           <Card>
             <CardHeader><CardTitle>Other use cases</CardTitle></CardHeader>
             <CardContent className="space-y-2 text-sm">
@@ -108,6 +115,7 @@ export default async function UseCasePage({ params }: { params: Promise<{ id: st
               ))}
             </CardContent>
           </Card>
+          )}
         </div>
       </div>
     </main>

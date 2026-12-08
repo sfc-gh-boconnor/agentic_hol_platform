@@ -98,7 +98,8 @@ export type UseCase = {
   outcome: string
   roles: string[]
   steps: UseCaseStep[]
-  demo: { tour: "retail" | "corporate"; stop: string }
+  /** finished stop in the executive demo; only industries with a demo have one */
+  demo?: { tour: "retail" | "corporate"; stop: string }
   /** Industry pack the use case belongs to; missing means banking ("fs") */
   industry?: string
   /** ISO date the use case was added: recent ones show a New badge */
@@ -149,6 +150,8 @@ export type IndustryUi = {
   howItWorks: string[]
   /** title of the card that ties a module to the attendee's own organisation, e.g. "In your bank" */
   noteLabel: string
+  /** first line of the Choose your pathway card */
+  pathwayIntro: string
   features: { dataMap: boolean; architecture: boolean; executiveDemo: boolean; regulations: boolean }
   dataMap: { products: DataProduct[]; joinKeys: JoinKey[] }
 }

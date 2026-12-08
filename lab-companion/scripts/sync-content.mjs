@@ -160,6 +160,7 @@ function buildUi(meta, id, prefix, pathways) {
       "Paste the prompts, then press Check my work to confirm it worked.",
     ],
     noteLabel: ui.noteLabel ?? "In your organisation",
+    pathwayIntro: ui.pathwayIntro ?? `Start with ${prefix}C0, then follow your pathway.`,
     features: { dataMap: true, architecture: true, executiveDemo: false, regulations: false, ...(ui.features ?? {}) },
     dataMap: { products: ui.dataMap?.products ?? derivedProducts, joinKeys: ui.dataMap?.joinKeys ?? [] },
   }

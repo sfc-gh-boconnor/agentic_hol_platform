@@ -445,6 +445,7 @@
      "Paste the prompts, then press Check my work to confirm it worked."
     ],
     "noteLabel": "In your bank",
+    "pathwayIntro": "Most pathways start with C0 and C1; data scientists start with DS0.",
     "features": {
      "dataMap": true,
      "architecture": true,
@@ -1046,6 +1047,7 @@
      "Paste the prompts, then press Check my work to confirm it worked."
     ],
     "noteLabel": "In your trust",
+    "pathwayIntro": "Start with HC-C0, then follow your pathway.",
     "features": {
      "dataMap": true,
      "architecture": true,
@@ -1398,6 +1400,7 @@
      "Paste the prompts, then press Check my work to confirm it worked."
     ],
     "noteLabel": "In your plant",
+    "pathwayIntro": "Start with MF-C0, then follow your pathway.",
     "features": {
      "dataMap": true,
      "architecture": true,
@@ -1807,6 +1810,7 @@
      "Paste the prompts, then press Check my work to confirm it worked."
     ],
     "noteLabel": "In your agency",
+    "pathwayIntro": "Start with PS-C0, then follow your pathway.",
     "features": {
      "dataMap": true,
      "architecture": true,
@@ -2171,6 +2175,7 @@
      "Paste the prompts, then press Check my work to confirm it worked."
     ],
     "noteLabel": "In your business",
+    "pathwayIntro": "Start with RT-C0, then follow your pathway.",
     "features": {
      "dataMap": true,
      "architecture": true,
@@ -2507,6 +2512,7 @@
      "Paste the prompts, then press Check my work to confirm it worked."
     ],
     "noteLabel": "In your network",
+    "pathwayIntro": "Start with TC-C0, then follow your pathway.",
     "features": {
      "dataMap": true,
      "architecture": true,
@@ -2863,6 +2869,7 @@
      "Paste the prompts, then press Check my work to confirm it worked."
     ],
     "noteLabel": "In your hotels",
+    "pathwayIntro": "Start with TV-C0, then follow your pathway.",
     "features": {
      "dataMap": true,
      "architecture": true,
