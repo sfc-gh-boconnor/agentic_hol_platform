@@ -9,6 +9,11 @@
   python3 dataops-integration/hol_event.py rerun <slug> --account ABC123   # ... or just these accounts
   python3 dataops-integration/hol_event.py end <slug> --yes      # decommission accounts (irreversible)
 
+A hackathon picks its industries (written to dataops-integration/events/<slug>.json, which
+configure_event_account.sh reads; commit and push it before the build date):
+  python3 dataops-integration/hol_event.py create <slug> ... --industries rt,hc \
+      --industry-repo rt=https://github.com/<org>/agentic_hol_retail.git
+
 Token: DATAOPS_TOKEN, or the macOS keychain item "dataops-token". It is a
 DataOps (app.dataops.live) personal access token with api scope; the same token
 works for the event admin API and the project pipelines.
@@ -145,9 +150,40 @@ def set_event_repo(slug, repo):
     print(f"Event {slug} will install {repo} (DataOps {PROJECT}: {path})")
 
 
+def write_event_industries(slug, industries, repo_args, dry_run=False):
+    """Record the event's industries for configure_event_account.sh: dataops-integration/events/<slug>.json"""
+    ids = [i.strip() for i in industries.split(",") if i.strip()]
+    for i in ids:
+        if not re.fullmatch(r"[a-z][a-z0-9]{0,15}", i):
+            sys.exit(f"--industries: bad id {i!r}")
+    repos = {}
+    for r in repo_args or []:
+        pid, _, url = r.partition("=")
+        if pid not in ids:
+            sys.exit(f"--industry-repo {pid}: not in --industries")
+        if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+\.git", url):
+            sys.exit(f"--industry-repo {pid}: want https://github.com/<owner>/<repo>.git, got {url!r}")
+        repos[pid] = url
+    local = Path(__file__).resolve().parent.parent / "industries"
+    for i in ids:
+        if i not in repos and not (local / i / "industry.json").is_file():
+            sys.exit(f"Industry {i}: no pack in this repo, so give its repo with --industry-repo {i}=<url>")
+    out = Path(__file__).resolve().parent / "events" / f"{slug}.json"
+    if dry_run:
+        print(f"Would write {out.name}: industries {','.join(ids)}, repos {repos or 'none'}")
+        return
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps({"industries": ",".join(ids), "industryRepos": repos}, indent=2) + "\n")
+    print(f"Wrote {out.relative_to(out.parent.parent.parent)}: commit and push it before the build date")
+
+
 def cmd_create(args):
     if not INSTRUCTIONS.exists():
         sys.exit(f"Missing {INSTRUCTIONS}")
+    if args.industry_repo and not args.industries:
+        sys.exit("--industry-repo needs --industries")
+    if args.industries:
+        write_event_industries(args.slug, args.industries, args.industry_repo, args.dry_run)
     if args.repo and not args.dry_run:
         set_event_repo(args.slug, args.repo)
     now = dt.datetime.now(dt.timezone.utc)
@@ -261,6 +297,9 @@ def main():
     c.add_argument("--passwordless", action="store_true", help="DataOps passwordless event (only settable at creation)")
     c.add_argument("--repo", help="public GitHub copy of the pack this event installs (default: the project's REMOTE_REPO_URL)")
     c.add_argument("--wait", action="store_true", help="wait until every account is ready")
+    c.add_argument("--industries", help="industry packs to install, e.g. rt,hc (default: the repo's own)")
+    c.add_argument("--industry-repo", action="append", metavar="ID=URL",
+                   help="a pack's own repo, e.g. rt=https://github.com/<org>/agentic_hol_retail.git (repeat)")
     c.add_argument("--dry-run", action="store_true")
     for name in ("status", "instructions"):
         sub.add_parser(name).add_argument("slug")

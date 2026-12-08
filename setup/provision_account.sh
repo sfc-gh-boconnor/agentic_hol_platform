@@ -102,8 +102,24 @@ SEARCH_FLAG=$([[ "${HOL_ENABLE_SEARCH:-1}" == "1" ]] && echo TRUE || echo FALSE)
 # Which industry packs this event installs (industries/<id>), comma separated; default banking only
 INDUSTRIES="${HOL_INDUSTRIES:-fs}"
 [[ "$INDUSTRIES" =~ ^[a-z][a-z0-9]*(,[a-z][a-z0-9]*)*$ ]] || { echo "Invalid HOL_INDUSTRIES: '$INDUSTRIES' (e.g. fs,rt,ps)"; exit 1; }
-for i in ${INDUSTRIES//,/ }; do [[ -f "industries/$i/industry.json" ]] || { echo "No industry pack industries/$i"; exit 1; }; done
+# Packs in their own repos (hackathon): HOL_INDUSTRY_REPOS='{"rt":"https://github.com/<org>/agentic_hol_retail.git"}'
+REPOS_JSON=$(HOL_INDUSTRY_REPOS="${HOL_INDUSTRY_REPOS:-}" python3 -c '
+import json, os, re, sys
+raw = os.environ["HOL_INDUSTRY_REPOS"].strip()
+if not raw: sys.exit(0)
+try: d = json.loads(raw)
+except ValueError: sys.exit("HOL_INDUSTRY_REPOS is not JSON")
+if not isinstance(d, dict): sys.exit("HOL_INDUSTRY_REPOS must be an object of id -> repo URL")
+for k, v in d.items():
+    if not re.fullmatch(r"[a-z][a-z0-9]{0,15}", k) or not re.fullmatch(r"https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+[.]git", str(v)):
+        sys.exit(f"HOL_INDUSTRY_REPOS: bad entry {k}: {v} (want id: https://github.com/<org>/<repo>.git)")
+print(json.dumps(d, separators=(",", ":")))') || exit 1
+for i in ${INDUSTRIES//,/ }; do
+  [[ -f "industries/$i/industry.json" ]] || [[ "$REPOS_JSON" == *"\"$i\":"* ]] \
+    || { echo "No industry pack industries/$i (and none in HOL_INDUSTRY_REPOS)"; exit 1; }
+done
 echo "  Industries: $INDUSTRIES"
+[[ -n "$REPOS_JSON" ]] && echo "  Industry repos: $REPOS_JSON"
 [[ "$SEARCH_FLAG" == "FALSE" ]] && echo "  Cortex Search lab off (HOL_ENABLE_SEARCH=0): AI5 will show as skippable"
 [[ "$LEAD" =~ ^[0-9]+$ ]] || { echo "LAB_WAKE_LEAD_MINUTES must be a whole number"; exit 1; }
 [[ "${INSTALL_MODE:-SELF}" =~ ^(SELF|DATAOPS)$ ]] || { echo "Invalid INSTALL_MODE: '$INSTALL_MODE' (SELF or DATAOPS)"; exit 1; }
@@ -118,12 +134,20 @@ INSERT INTO AIHOL.LAB.SETUP_CONFIG (KEY, VALUE) VALUES
   ('LAB_START', NULLIF('<% lab_start %>', '')), ('LAB_END', NULLIF('<% lab_end %>', '')),
   ('WAKE_LEAD_MINUTES', '$LEAD'), ('INCLUDE_SEARCH', '$SEARCH_FLAG'),
   ('SETUP_REQUESTED_AT', CURRENT_TIMESTAMP()::VARCHAR),
-  ('INSTALL_MODE', '${INSTALL_MODE:-SELF}'), ('INDUSTRIES', '$INDUSTRIES');" > /tmp/hol_start_setup.log 2>&1 \
+  ('INSTALL_MODE', '${INSTALL_MODE:-SELF}'), ('INDUSTRIES', '$INDUSTRIES')
+  $([[ -n "$REPOS_JSON" ]] && echo ", ('INDUSTRY_REPOS', '$REPOS_JSON')");" > /tmp/hol_start_setup.log 2>&1 \
   && ! grep -q "─ Error" /tmp/hol_start_setup.log \
   || { echo "FAILED: could not record the lab settings (see /tmp/hol_start_setup.log)"; grep -A6 "─ Error" /tmp/hol_start_setup.log | head -10; exit 1; }
 
 step "5/5 Start the lab setup in the background, then build the Lab Companion alongside it"
 # The data load first: it doesn't need the app, so the two run side by side (saves the ~6 min build).
+# Packs in their own repos are connected first, so the content load finds them
+if [[ -n "$REPOS_JSON" ]]; then
+  snow sql -c "$CONN" --role AIHOL_ADMIN -q "USE WAREHOUSE AIHOL_SETUP_WH; CALL AIHOL.LAB.CONNECT_INDUSTRY_REPOS()" > /tmp/hol_repos.log 2>&1 \
+    && ! grep -q "─ Error" /tmp/hol_repos.log \
+    || { echo "FAILED: could not connect the industry repos (see /tmp/hol_repos.log)"; grep -A6 "─ Error" /tmp/hol_repos.log | head -10; exit 1; }
+  echo "  Industry repos connected"
+fi
 snow sql -c "$CONN" --role AIHOL_ADMIN -q "EXECUTE TASK AIHOL.LAB.PROVISION_LAB" > /tmp/hol_start_setup.log 2>&1 \
   && ! grep -q "─ Error" /tmp/hol_start_setup.log \
   || { echo "FAILED: could not start the lab setup (see /tmp/hol_start_setup.log)"; grep -A6 "─ Error" /tmp/hol_start_setup.log | head -10; exit 1; }

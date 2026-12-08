@@ -94,6 +94,18 @@ GRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE $ROLE;
 GRANT DATABASE ROLE SNOWFLAKE.CORTEX_USER TO ROLE PUBLIC;" > /dev/null
 
 # ---- The lab ---------------------------------------------------------------
+# Which industries this event installs: dataops-integration/events/<EVENT_SLUG>.json, written by
+# hol_event.py create --industries (and committed to this repo before the build date):
+#   {"industries": "rt,hc", "industryRepos": {"rt": "https://github.com/<org>/agentic_hol_retail.git"}}
+# No file: the repo's own default (provision_account.sh INDUSTRIES).
+EVENT_CFG="$ROOT/dataops-integration/events/${EVENT_SLUG:-none}.json"
+if [[ -f "$EVENT_CFG" ]]; then
+  HOL_INDUSTRIES=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("industries", ""))' "$EVENT_CFG")
+  HOL_INDUSTRY_REPOS=$(python3 -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1])).get("industryRepos", {})))' "$EVENT_CFG")
+  [[ "$HOL_INDUSTRY_REPOS" == "{}" ]] && HOL_INDUSTRY_REPOS=""
+  export HOL_INDUSTRIES HOL_INDUSTRY_REPOS
+  echo "Event $EVENT_SLUG: industries ${HOL_INDUSTRIES:-default}"
+fi
 bash "$ROOT/setup/provision_account.sh" "$CONN"
 # The rest needs a warehouse and the connection has none; provision_account.sh's own
 # setting ends with that script, so set it again here (AIHOL_WH exists from setup 00)
