@@ -61,8 +61,12 @@ BEGIN
     IF (repos IS NULL OR TYPEOF(repos) <> 'OBJECT' OR ARRAY_SIZE(OBJECT_KEYS(repos)) = 0) THEN
         RETURN 'No industry repos (SETUP_CONFIG INDUSTRY_REPOS): every pack is read from the lab repo';
     END IF;
-    SELECT COUNT(*) > 0 INTO :has_pat FROM AIHOL_SETUP.INFORMATION_SCHEMA.SECRETS
-     WHERE SECRET_SCHEMA = 'PUBLIC' AND SECRET_NAME = 'GITHUB_PAT';
+    BEGIN
+        DESCRIBE SECRET AIHOL_SETUP.PUBLIC.GITHUB_PAT;
+        has_pat := TRUE;
+    EXCEPTION
+        WHEN OTHER THEN has_pat := FALSE;   -- public repos: no secret
+    END;
     LET rs RESULTSET := (SELECT f.KEY AS P, f.VALUE::VARCHAR AS U FROM TABLE(FLATTEN(INPUT => :repos)) f);
     LET c CURSOR FOR rs;
     FOR r IN c DO
