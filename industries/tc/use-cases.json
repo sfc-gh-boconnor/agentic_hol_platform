@@ -11,6 +11,7 @@
       { "code": "TC-NO1", "why": "Flag degrading sites, measure the warning they give and define network health once." },
       { "code": "TC-AI1", "why": "Build an agent on the semantic view with a site health tool." }
     ],
+    "demo": { "stop": "signal-buildup" },
     "addedOn": "2026-12-07"
   },
   {
@@ -25,6 +26,7 @@
       { "code": "TC-DS1", "why": "Build features, train a classification model and score every subscriber." },
       { "code": "TC-GOV1", "why": "Make sure only consenting customers ever reach the retention list." }
     ],
+    "demo": { "stop": "churn-mix" },
     "addedOn": "2026-12-07"
   },
   {

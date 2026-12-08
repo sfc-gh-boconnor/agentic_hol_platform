@@ -1,0 +1,146 @@
+{
+  "title": "Manufacturing on one governed data platform",
+  "description": "A click-through tour of what the lab builds, ready made: machines about to fail, the suppliers going late and the breakdown patterns locked in technician notes.",
+  "leader": {
+    "headline": "See the finished manufacturing data products in 10 minutes, no hands-on needed",
+    "text": "A click-through tour of unplanned failures, sensor drift and supplier reliability. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+  },
+  "stops": [
+    {
+      "id": "headline",
+      "title": "The cost of one platform not talking to another",
+      "story": [
+        "Eighty-three unplanned machine stops in six months, each one a manual hunt for parts, a repair crew and a production hole.",
+        "Across six plants those stops consumed 1,610 hours of line time and over £6 million in lost output.",
+        "The sensor data, the supplier records and the technician notes all existed. None of them spoke to each other."
+      ],
+      "sql": "SELECT FAILURES_6M, DOWNTIME_HOURS, LOST_REVENUE_GBP, PART_LATE_RATE FROM AIHOL_DEMO.MF.DEMO_HEADLINE",
+      "view": {
+        "type": "kpi",
+        "metrics": [
+          { "column": "FAILURES_6M", "label": "Unplanned failures, last 6 months", "format": "number" },
+          { "column": "DOWNTIME_HOURS", "label": "Line hours lost", "format": "number" },
+          { "column": "LOST_REVENUE_GBP", "label": "Lost output", "format": "gbp" },
+          { "column": "PART_LATE_RATE", "label": "Parts arriving late", "format": "percent" }
+        ]
+      },
+      "took": ["MF-C0"],
+      "outcome": "Every team starts the morning from the same set of numbers, not a debate about whose spreadsheet is right."
+    },
+    {
+      "id": "machine-age",
+      "title": "The highest-return maintenance decision costs nothing",
+      "story": [
+        "Legacy machines installed before 2015 broke down at 40%, three times the 13% rate of newer equipment.",
+        "That gap was always in the data. No one could act on it because age records, sensor readings and failure logs lived in separate systems."
+      ],
+      "sql": "SELECT VINTAGE, FAILURE_RATE FROM AIHOL_DEMO.MF.DEMO_MACHINE_AGE ORDER BY FAILURE_RATE DESC",
+      "view": {
+        "type": "bar",
+        "x": "VINTAGE",
+        "y": "FAILURE_RATE",
+        "label": "Share of machines that failed in the last 6 months",
+        "format": "percent"
+      },
+      "took": ["MF-RE1"],
+      "outcome": "Maintenance budget goes to the machines most likely to stop the line, not the ones that were serviced last."
+    },
+    {
+      "id": "sensor-drift",
+      "title": "The breakdown arrives fourteen days early in the data",
+      "story": [
+        "Vibration climbs from about 3 mm/s to over 5 mm/s in the two weeks before a machine fails.",
+        "A classification model trained on that drift scores every machine each morning and flags which ones to inspect before the shift starts."
+      ],
+      "sql": "SELECT MONTH, READING_TYPE, AVG_VIBRATION FROM AIHOL_DEMO.MF.DEMO_SENSOR_DRIFT ORDER BY MONTH, READING_TYPE",
+      "view": {
+        "type": "line",
+        "x": "MONTH",
+        "y": "AVG_VIBRATION",
+        "series": "READING_TYPE",
+        "label": "Monthly average vibration (mm/s)",
+        "format": "number"
+      },
+      "took": ["MF-RE1"],
+      "outcome": "A planned stop that costs a few hours of downtime replaces a breakdown that costs up to £6,500 an hour in lost output."
+    },
+    {
+      "id": "fault-mix",
+      "title": "AI reads 400 technician notes so the analyst does not have to",
+      "story": [
+        "Belt misalignment and overheating cause half of all breakdowns, but that pattern was locked in handwritten maintenance notes.",
+        "One AI SQL query classifies every note by fault type and flags which planned services caught a problem early.",
+        "Maintenance schedules can now be built on what actually breaks, not on gut feel."
+      ],
+      "sql": "SELECT FAILURE_MODE, FAILURES FROM AIHOL_DEMO.MF.DEMO_FAULT_MIX ORDER BY FAILURES DESC",
+      "view": {
+        "type": "bar",
+        "x": "FAILURE_MODE",
+        "y": "FAILURES",
+        "label": "Unplanned breakdowns by fault type, last 6 months"
+      },
+      "took": ["MF-DA1"],
+      "outcome": "Recurring fault patterns, spotted by AI across 400 notes, tell the reliability team where to focus preventive work."
+    },
+    {
+      "id": "late-by-ship",
+      "title": "One rule explains a third of all late parts",
+      "story": [
+        "Parts shipped by sea arrive late 33% of the time, against 8–9% by road.",
+        "That difference was always in the purchase order data, but no single team owned the question until it was defined once in a semantic view."
+      ],
+      "sql": "SELECT SHIP_MODE, LATE_RATE FROM AIHOL_DEMO.MF.DEMO_LATE_BY_SHIP ORDER BY LATE_RATE DESC",
+      "view": {
+        "type": "bar",
+        "x": "SHIP_MODE",
+        "y": "LATE_RATE",
+        "label": "Share of delivered orders that arrived late",
+        "format": "percent"
+      },
+      "took": ["MF-SC1"],
+      "outcome": "Procurement knows exactly which orders to watch and which buffer stock to hold, from a single consistent measure."
+    },
+    {
+      "id": "supplier-collapse",
+      "title": "Three suppliers went from normal to broken in August",
+      "story": [
+        "Three suppliers ran at a normal 17% late rate until August 2026, then jumped to 69%.",
+        "One definition of late, inside a semantic view, makes that spike visible in a single query.",
+        "An agent can alert procurement the week a supplier starts to slip, not the week a line stops."
+      ],
+      "sql": "SELECT ORDER_MONTH, SUPPLIER_GROUP, LATE_RATE FROM AIHOL_DEMO.MF.DEMO_SUPPLIER_COLLAPSE ORDER BY ORDER_MONTH, SUPPLIER_GROUP",
+      "view": {
+        "type": "line",
+        "x": "ORDER_MONTH",
+        "y": "LATE_RATE",
+        "series": "SUPPLIER_GROUP",
+        "label": "Monthly late-delivery rate by supplier group",
+        "format": "percent"
+      },
+      "took": ["MF-SC1"],
+      "outcome": "The procurement team sees supplier deterioration as it starts, not after a line has already stopped for want of a part."
+    },
+    {
+      "id": "repair-impact",
+      "title": "Every plant, ranked by what downtime actually cost",
+      "story": [
+        "Repair bills are a fraction of lost output: Brindle Cross spent £138k on repairs and lost £1.35m in production.",
+        "That ratio is consistent across all six plants and makes the business case for predictive maintenance self-evident."
+      ],
+      "sql": "SELECT PLANT_NAME, REGION, FAILURES, DOWNTIME_HOURS, LOST_REVENUE_GBP, REPAIR_COST_GBP FROM AIHOL_DEMO.MF.DEMO_LOST_BY_PLANT ORDER BY LOST_REVENUE_GBP DESC",
+      "view": {
+        "type": "table",
+        "columns": [
+          { "column": "PLANT_NAME", "label": "Plant" },
+          { "column": "REGION", "label": "Region" },
+          { "column": "FAILURES", "label": "Failures", "format": "number" },
+          { "column": "DOWNTIME_HOURS", "label": "Downtime (hrs)", "format": "number" },
+          { "column": "LOST_REVENUE_GBP", "label": "Lost output", "format": "gbp" },
+          { "column": "REPAIR_COST_GBP", "label": "Repair cost", "format": "gbp" }
+        ]
+      },
+      "took": ["MF-C0", "MF-RE1"],
+      "outcome": "The board sees one number per plant, grounded in the same sensor, failure and production data the engineers use every day."
+    }
+  ]
+}

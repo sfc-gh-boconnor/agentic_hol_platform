@@ -1,0 +1,143 @@
+{
+  "title": "Brightwave Telecom on one governed data platform",
+  "description": "A click-through tour of what the lab builds, ready made: network early warning, the subscriber mix driving churn, and the governance gate on every campaign.",
+  "leader": {
+    "headline": "See a network, subscriber and customer tour in 10 minutes, no hands-on needed",
+    "text": "A click-through tour of degrading cell sites, the subscribers most likely to leave and what the call centre is hearing. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+  },
+  "stops": [
+    {
+      "id": "headline",
+      "title": "One operator's vital signs",
+      "story": [
+        "Network, commercial and customer teams each tracked different numbers on different systems.",
+        "Now one definition of subscriber count, churn and revenue sits under every report and every AI answer."
+      ],
+      "sql": "SELECT SUBSCRIBER_COUNT, CHURN_RATE_PCT, OUTAGES_NOV, AVG_MONTHLY_BILL_GBP FROM AIHOL_DEMO.TC.DEMO_HEADLINE",
+      "view": {
+        "type": "kpi",
+        "metrics": [
+          { "column": "SUBSCRIBER_COUNT", "label": "Subscribers", "format": "number" },
+          { "column": "CHURN_RATE_PCT", "label": "Churn rate", "format": "percent" },
+          { "column": "OUTAGES_NOV", "label": "Outages this month", "format": "number" },
+          { "column": "AVG_MONTHLY_BILL_GBP", "label": "Avg monthly bill", "format": "gbp" }
+        ]
+      },
+      "took": ["TC-C0"],
+      "outcome": "The executive dashboard starts from one number, not a debate about whose figure is right."
+    },
+    {
+      "id": "network-regions",
+      "title": "Where calls are dropping",
+      "story": [
+        "Regional managers waited days for a cut of dropped calls by region.",
+        "Anyone can ask in plain English and get the answer from the governed network definition."
+      ],
+      "sql": "SELECT REGION, AVG_DROPPED_CALL_RATE FROM AIHOL_DEMO.TC.DEMO_DROPPED_BY_REGION ORDER BY AVG_DROPPED_CALL_RATE DESC",
+      "view": {
+        "type": "bar",
+        "x": "REGION",
+        "y": "AVG_DROPPED_CALL_RATE",
+        "label": "Average dropped-call rate by region, November 2026",
+        "format": "percent"
+      },
+      "took": ["TC-C0", "TC-NO1"],
+      "outcome": "Network investment decisions are made on the whole picture, not one region's self-report."
+    },
+    {
+      "id": "signal-buildup",
+      "title": "The 72-hour warning before an outage",
+      "story": [
+        "By the time a cell site failed, engineers had no time to act — the outage was already live.",
+        "The lab's alerts track each site against its own history and flag a drift 72 hours ahead.",
+        "Degrading sites show a rising dropped-call rate that stable sites never show."
+      ],
+      "sql": "SELECT KPI_DAY, SITE_TYPE, AVG_DROPPED_CALL_RATE FROM AIHOL_DEMO.TC.DEMO_SIGNAL_BUILDUP ORDER BY KPI_DAY, SITE_TYPE",
+      "view": {
+        "type": "line",
+        "x": "KPI_DAY",
+        "y": "AVG_DROPPED_CALL_RATE",
+        "series": "SITE_TYPE",
+        "label": "Daily average dropped-call rate",
+        "format": "percent"
+      },
+      "took": ["TC-NO1"],
+      "outcome": "Field teams are dispatched before customers notice, not after the complaints come in."
+    },
+    {
+      "id": "churn-mix",
+      "title": "The mix that really drives churn",
+      "story": [
+        "Poor coverage and the July price rise each raised churn on their own.",
+        "The lab's model found that together they are five times more dangerous than either alone.",
+        "That tells retention exactly who to call first — before the contract ends."
+      ],
+      "sql": "SELECT SEGMENT, CHURN_RATE FROM AIHOL_DEMO.TC.DEMO_CHURN_MIX ORDER BY CHURN_RATE DESC",
+      "view": {
+        "type": "bar",
+        "x": "SEGMENT",
+        "y": "CHURN_RATE",
+        "label": "Share of subscribers who gave notice, by risk segment",
+        "format": "percent"
+      },
+      "took": ["TC-DS1"],
+      "outcome": "Retention offers go to the subscribers most at risk, not the loudest ticket raisers."
+    },
+    {
+      "id": "billing-impact",
+      "title": "The price rise in the revenue",
+      "story": [
+        "Finance could not see the revenue impact of the July price rise until weeks after the month close.",
+        "Every bill now flows into one billing table and is visible the same day."
+      ],
+      "sql": "SELECT MONTH, TOTAL_REVENUE_GBP FROM AIHOL_DEMO.TC.DEMO_BILLING_TREND ORDER BY MONTH",
+      "view": {
+        "type": "line",
+        "x": "MONTH",
+        "y": "TOTAL_REVENUE_GBP",
+        "label": "Monthly subscriber revenue",
+        "format": "gbp"
+      },
+      "took": ["TC-C0", "TC-DS1"],
+      "outcome": "The commercial team sees the billing impact of any change before the month is out."
+    },
+    {
+      "id": "call-reasons",
+      "title": "What the call centre is really hearing",
+      "story": [
+        "Call-centre teams logged tickets by category, but no one read the actual transcripts at scale.",
+        "AI SQL scores every call for sentiment, reason and intent to leave in one query."
+      ],
+      "sql": "SELECT CATEGORY, TICKET_COUNT FROM AIHOL_DEMO.TC.DEMO_TICKET_REASONS ORDER BY TICKET_COUNT DESC",
+      "view": {
+        "type": "bar",
+        "x": "CATEGORY",
+        "y": "TICKET_COUNT",
+        "label": "Support tickets by category",
+        "format": "number"
+      },
+      "took": ["TC-CX1"],
+      "outcome": "The CX team acts on every conversation, not just the ones that reached an escalation."
+    },
+    {
+      "id": "consent-gate",
+      "title": "Only reach customers who said yes",
+      "story": [
+        "Marketing campaigns sometimes included customers who had withheld consent, creating regulatory risk.",
+        "A row access policy on the governed subscriber table means only consenting customers are ever visible outside the admin role."
+      ],
+      "sql": "SELECT PRODUCT, TOTAL_SUBSCRIBERS, CONSENTED, CONSENTED_PCT FROM AIHOL_DEMO.TC.DEMO_CONSENT_GATE",
+      "view": {
+        "type": "table",
+        "columns": [
+          { "column": "PRODUCT", "label": "Product", "format": "text" },
+          { "column": "TOTAL_SUBSCRIBERS", "label": "Total subscribers", "format": "number" },
+          { "column": "CONSENTED", "label": "Consented", "format": "number" },
+          { "column": "CONSENTED_PCT", "label": "Consent rate", "format": "percent" }
+        ]
+      },
+      "took": ["TC-GOV1"],
+      "outcome": "No campaign ever reaches a subscriber who said no — the policy, not a process, enforces it."
+    }
+  ]
+}

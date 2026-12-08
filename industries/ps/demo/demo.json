@@ -1,0 +1,147 @@
+{
+  "title": "UK Public Sector on one governed data platform",
+  "description": "A click-through tour of what the lab builds, ready made: the duty gap at the border, a hidden logistics network, flood communities put first and case records shared on a need-to-know basis.",
+  "leader": {
+    "headline": "See the finished border, revenue and resilience data products in 10 minutes, no hands-on needed",
+    "text": "A click-through tour of the duty gap, the network behind the van, the communities no plan has reached and a governed case register. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+  },
+  "stops": [
+    {
+      "id": "headline",
+      "title": "One year of freight across the border",
+      "story": [
+        "Border agencies and the revenue body each quoted a different number for duty at risk.",
+        "One platform now holds 200,000 consignments, every port and every importer, with the duty gap defined once.",
+        "Every question, model and agent that comes next starts from the same figure."
+      ],
+      "sql": "SELECT TOTAL_CONSIGNMENTS, DUTY_DECLARED_GBP, DUTY_GAP_GBP, NON_COMPLIANT_EXAMS FROM AIHOL_DEMO.PS.DEMO_HEADLINE",
+      "view": {
+        "type": "kpi",
+        "metrics": [
+          { "column": "TOTAL_CONSIGNMENTS", "label": "Consignments, last 12 months", "format": "number" },
+          { "column": "DUTY_DECLARED_GBP", "label": "Duty declared", "format": "gbp" },
+          { "column": "DUTY_GAP_GBP", "label": "Estimated duty gap", "format": "gbp" },
+          { "column": "NON_COMPLIANT_EXAMS", "label": "Non-compliant examinations", "format": "number" }
+        ]
+      },
+      "took": ["PS-C0", "PS-DA1"],
+      "outcome": "The joint taskforce meeting starts from the same duty figure, not a debate about whose number to use."
+    },
+    {
+      "id": "duty-by-port",
+      "title": "Where the duty gap is largest",
+      "story": [
+        "Freight declared its weight at the port and nobody could compare the numbers across ports.",
+        "One definition of the duty gap, applied to all 8 ports at once, puts two ports far ahead of the others."
+      ],
+      "sql": "SELECT PORT_NAME, DUTY_GAP_GBP FROM AIHOL_DEMO.PS.DEMO_DUTY_BY_PORT ORDER BY DUTY_GAP_GBP DESC",
+      "view": {
+        "type": "bar",
+        "x": "PORT_NAME",
+        "y": "DUTY_GAP_GBP",
+        "label": "Estimated duty gap by port of entry",
+        "format": "gbp"
+      },
+      "took": ["PS-DA1"],
+      "outcome": "Resources for examination and seizure go to the two ports where duty at risk is greatest."
+    },
+    {
+      "id": "tobacco-trend",
+      "title": "Tobacco at the hotspot ports, month by month",
+      "story": [
+        "Tobacco loads were clearing two ports at a rate the system never compared month by month.",
+        "A year of data, side by side, shows the concentration is consistent: not seasonal, not chance.",
+        "That pattern points to deliberate routing and gives the officer a reason to look."
+      ],
+      "sql": "SELECT MONTH, PORT_GROUP, CONSIGNMENTS FROM AIHOL_DEMO.PS.DEMO_TOBACCO_MONTHLY ORDER BY MONTH, PORT_GROUP",
+      "view": {
+        "type": "line",
+        "x": "MONTH",
+        "y": "CONSIGNMENTS",
+        "series": "PORT_GROUP",
+        "label": "Monthly tobacco consignments by port group",
+        "format": "number"
+      },
+      "took": ["PS-C0", "PS-DA1"],
+      "outcome": "The pattern of consistent over-concentration at two ports turns a hunch into an evidenced lead."
+    },
+    {
+      "id": "high-risk-importers",
+      "title": "The importers that drive the gap",
+      "story": [
+        "Duty risk was spread across 200 importers with no way to rank who mattered most.",
+        "Eight young tobacco importers account for most of the gap at the two hotspot ports.",
+        "The lab's risk model scores their November loads without naming them first."
+      ],
+      "sql": "SELECT IMPORTER_NAME, CONSIGNMENTS, DUTY_GAP_GBP, NON_COMPLIANT_EXAMS FROM AIHOL_DEMO.PS.DEMO_TOP_IMPORTERS",
+      "view": {
+        "type": "table",
+        "columns": [
+          { "column": "IMPORTER_NAME", "label": "Importer", "format": "text" },
+          { "column": "CONSIGNMENTS", "label": "Consignments", "format": "number" },
+          { "column": "DUTY_GAP_GBP", "label": "Duty gap", "format": "gbp" },
+          { "column": "NON_COMPLIANT_EXAMS", "label": "Non-compliant exams", "format": "number" }
+        ]
+      },
+      "took": ["PS-DA1", "PS-FO1"],
+      "outcome": "The eight importers driving most of the gap are on one list, with their examination history alongside."
+    },
+    {
+      "id": "network-web",
+      "title": "One van, four agencies",
+      "story": [
+        "A white panel van kept appearing near the coast at night. No single agency held the full picture.",
+        "Following shared handsets, vehicles and case records across four agencies builds the network in minutes."
+      ],
+      "sql": "SELECT AGENCY, CASES FROM AIHOL_DEMO.PS.DEMO_NETWORK ORDER BY CASES DESC",
+      "view": {
+        "type": "bar",
+        "x": "AGENCY",
+        "y": "CASES",
+        "label": "Agency cases linked to the logistics network",
+        "format": "number"
+      },
+      "took": ["PS-INV1"],
+      "outcome": "Cases spread across four agencies, joined by one vehicle: a lead for an officer to assess, not a finding."
+    },
+    {
+      "id": "flood-gaps",
+      "title": "The communities no plan has reached",
+      "story": [
+        "Risk scores alone miss the picture: wealthy riverside streets rank above deprived inland ones.",
+        "Combining high flood risk, no defences, vulnerability and no community plan reveals 106 neighbourhoods where action is overdue.",
+        "Two councils carry most of the gap. The resilience forum goes in knowing exactly where to act first."
+      ],
+      "sql": "SELECT LOCAL_AUTHORITY, PLANNING_GAPS FROM AIHOL_DEMO.PS.DEMO_FLOOD_GAPS ORDER BY PLANNING_GAPS DESC",
+      "view": {
+        "type": "bar",
+        "x": "LOCAL_AUTHORITY",
+        "y": "PLANNING_GAPS",
+        "label": "Neighbourhoods with no community flood plan, high risk and high vulnerability",
+        "format": "number"
+      },
+      "took": ["PS-DG1"],
+      "outcome": "The resilience forum acts on communities that need it most, not the ones that are easiest to find."
+    },
+    {
+      "id": "need-to-know",
+      "title": "One case register, shared on a need-to-know basis",
+      "story": [
+        "Four agencies each held their own case records. A joint taskforce could not see who else had a case on the same person or company.",
+        "Now one governed register holds the records. Each agency sees only its own cases, and sensitive names are masked until a need is declared."
+      ],
+      "sql": "SELECT TOTAL_CASES, AGENCIES, SENSITIVE_CASES, OPEN_CASES FROM AIHOL_DEMO.PS.DEMO_CASE_REGISTER",
+      "view": {
+        "type": "kpi",
+        "metrics": [
+          { "column": "TOTAL_CASES", "label": "Case records on one platform", "format": "number" },
+          { "column": "AGENCIES", "label": "Agencies sharing the register", "format": "number" },
+          { "column": "SENSITIVE_CASES", "label": "Records classed Official-Sensitive", "format": "number" },
+          { "column": "OPEN_CASES", "label": "Open cases", "format": "number" }
+        ]
+      },
+      "took": ["PS-GOV1"],
+      "outcome": "Adding an agency to the shared view is one row in an access table. The governance travels with the data."
+    }
+  ]
+}

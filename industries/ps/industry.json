@@ -142,6 +142,7 @@
   ],
   "externalLinks": [],
   "install": {
+    "demo": "generate/05_demo.sql",
     "steps": [
       {
         "name": "Public sector: people, companies, consignments, links, cases, flood areas",

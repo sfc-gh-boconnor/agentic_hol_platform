@@ -1165,6 +1165,7 @@
       "script": "generate/04_serve.sql"
      }
     ],
+    "demo": "generate/05_demo.sql",
     "minutes": 1.2,
     "aiCalls": 400,
     "credits": null,
@@ -1685,7 +1686,7 @@
     "features": {
      "dataMap": true,
      "architecture": true,
-     "executiveDemo": false,
+     "executiveDemo": true,
      "regulations": false
     },
     "dataMap": {
@@ -1752,7 +1753,196 @@
      "joinKeys": []
     }
    },
-   "demo": null
+   "demo": {
+    "title": "Healthcare and Life Sciences on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: bed pressure and patient flow, the patients most likely to come back, and clinical letters read by AI instead of by hand.",
+    "leader": {
+     "headline": "See the finished healthcare data products in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of occupancy, readmission risk and discharge follow-up. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "One version of the trust",
+      "story": [
+       "Five hospitals, one trust — until recently five different answers on how full the wards were.",
+       "One platform now gives every site manager the same number: admissions, length of stay, readmission rate and bed occupancy."
+      ],
+      "sql": "SELECT TOTAL_ADMISSIONS, AVG_LOS_DAYS, READMISSION_RATE_PCT, BED_OCCUPANCY_PCT FROM AIHOL_DEMO.HC.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "TOTAL_ADMISSIONS",
+         "label": "Admissions, last 12 months",
+         "format": "number"
+        },
+        {
+         "column": "AVG_LOS_DAYS",
+         "label": "Average length of stay (days)",
+         "format": "number"
+        },
+        {
+         "column": "READMISSION_RATE_PCT",
+         "label": "30-day readmission rate",
+         "format": "percent"
+        },
+        {
+         "column": "BED_OCCUPANCY_PCT",
+         "label": "Bed occupancy (all wards)",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "HC-C0",
+       "HC-OPS1"
+      ],
+      "outcome": "The board meeting starts from the same number, not a debate about whose occupancy figure is right."
+     },
+     {
+      "id": "wards-under-pressure",
+      "title": "Find the wards running full",
+      "story": [
+       "Elderly care wards fill faster than any other specialty, and at Wyndham Royal Infirmary they were above capacity for 284 days.",
+       "Before this platform those numbers lived in ward managers' spreadsheets, days after the event."
+      ],
+      "sql": "SELECT SPECIALTY, AVG_OCCUPANCY_PCT FROM AIHOL_DEMO.HC.DEMO_OCCUPANCY_BY_SPECIALTY ORDER BY AVG_OCCUPANCY_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "SPECIALTY",
+       "y": "AVG_OCCUPANCY_PCT",
+       "label": "Average bed occupancy, last 90 days (%)",
+       "format": "percent"
+      },
+      "took": [
+       "HC-OPS1"
+      ],
+      "outcome": "Site managers see which ward to prioritise for discharge planning before the morning safety huddle."
+     },
+     {
+      "id": "winter-surge",
+      "title": "When the pressure peaks",
+      "story": [
+       "Every winter, emergency admissions run a day longer, turning an 85% summer into a 99% January.",
+       "The trust now plans surge capacity from the same occupancy figure, not estimates from individual site teams."
+      ],
+      "sql": "SELECT MONTH, AVG_OCCUPANCY_PCT FROM AIHOL_DEMO.HC.DEMO_MONTHLY_OCCUPANCY ORDER BY MONTH",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "AVG_OCCUPANCY_PCT",
+       "label": "Trust-wide average bed occupancy by month (%)",
+       "format": "percent"
+      },
+      "took": [
+       "HC-OPS1"
+      ],
+      "outcome": "Operational teams model winter surge scenarios weeks earlier, with a single number everyone trusts."
+     },
+     {
+      "id": "readmission-risk",
+      "title": "Find the patients likely to come back",
+      "story": [
+       "Patients aged 75 or over, with three or more long-term conditions, sent home at the weekend come back as emergencies 36% of the time.",
+       "That is five times the rate for standard-risk patients.",
+       "A classification model built in SQL identifies them before the discharge letter is written."
+      ],
+      "sql": "SELECT RISK_GROUP, DISCHARGES, READMISSION_RATE_PCT FROM AIHOL_DEMO.HC.DEMO_READMISSION_BY_RISK ORDER BY READMISSION_RATE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "RISK_GROUP",
+       "y": "READMISSION_RATE_PCT",
+       "label": "30-day readmission rate by risk group (%)",
+       "format": "percent"
+      },
+      "took": [
+       "HC-DS1"
+      ],
+      "outcome": "Ward teams focus discharge planning where it cuts most readmissions, and commissioners see the evidence for community wrap-around care."
+     },
+     {
+      "id": "missed-appointments",
+      "title": "Close the missed-appointment gap",
+      "story": [
+       "Under-35s who do not receive a text reminder miss nearly one appointment in four.",
+       "The same age group sent a reminder misses one in twelve.",
+       "Closing that gap would reclaim thousands of clinic slots a year."
+      ],
+      "sql": "SELECT SEGMENT, APPOINTMENTS, DNA_RATE_PCT FROM AIHOL_DEMO.HC.DEMO_DNA_BY_SEGMENT ORDER BY DNA_RATE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "SEGMENT",
+       "y": "DNA_RATE_PCT",
+       "label": "Did-not-attend rate by reminder and age group (%)",
+       "format": "percent"
+      },
+      "took": [
+       "HC-OPS1"
+      ],
+      "outcome": "The outpatient team makes the case for universal SMS reminders with one number, not a hunch."
+     },
+     {
+      "id": "follow-up-plans",
+      "title": "Turn discharge letters into action lists",
+      "story": [
+       "Every discharge summary now yields a structured follow-up plan, extracted by AI from plain clinical text.",
+       "Community nurses and care co-ordinators know which patients to call before they leave the ward."
+      ],
+      "sql": "SELECT FOLLOW_UP, SUMMARIES FROM AIHOL_DEMO.HC.DEMO_FOLLOW_UP_PLANS ORDER BY SUMMARIES DESC",
+      "view": {
+       "type": "bar",
+       "x": "FOLLOW_UP",
+       "y": "SUMMARIES",
+       "label": "Discharge summaries by follow-up plan",
+       "format": "number"
+      },
+      "took": [
+       "HC-CA1"
+      ],
+      "outcome": "Clinical teams hand over to community care with a structured action list, not a pile of PDFs to read."
+     },
+     {
+      "id": "readmission-by-specialty",
+      "title": "See where readmissions come from",
+      "story": [
+       "Elderly care has the highest readmission rate because its patients are older and frailer, not because its care is worse.",
+       "The data makes that visible, so the right conversation happens: community support, not ward blame.",
+       "Commissioners can direct funding to where the evidence points."
+      ],
+      "sql": "SELECT SPECIALTY, ADMISSIONS, READMITTED, READMISSION_RATE_PCT FROM AIHOL_DEMO.HC.DEMO_READMISSION_BY_SPECIALTY ORDER BY READMISSION_RATE_PCT DESC",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "SPECIALTY",
+         "label": "Specialty",
+         "format": "text"
+        },
+        {
+         "column": "ADMISSIONS",
+         "label": "Discharges",
+         "format": "number"
+        },
+        {
+         "column": "READMITTED",
+         "label": "Readmitted within 30 days",
+         "format": "number"
+        },
+        {
+         "column": "READMISSION_RATE_PCT",
+         "label": "Readmission rate",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "HC-DS1"
+      ],
+      "outcome": "Clinicians and commissioners debate readmissions with evidence, distinguishing patient complexity from care quality."
+     }
+    ]
+   }
   },
   {
    "id": "mf",
@@ -1791,6 +1981,7 @@
       "script": "generate/04_serve.sql"
      }
     ],
+    "demo": "generate/05_demo.sql",
     "minutes": 1.2,
     "aiCalls": 400,
     "credits": null,
@@ -2319,7 +2510,7 @@
     "features": {
      "dataMap": true,
      "architecture": true,
-     "executiveDemo": false,
+     "executiveDemo": true,
      "regulations": false
     },
     "dataMap": {
@@ -2401,7 +2592,205 @@
      "joinKeys": []
     }
    },
-   "demo": null
+   "demo": {
+    "title": "Manufacturing on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: machines about to fail, the suppliers going late and the breakdown patterns locked in technician notes.",
+    "leader": {
+     "headline": "See the finished manufacturing data products in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of unplanned failures, sensor drift and supplier reliability. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "The cost of one platform not talking to another",
+      "story": [
+       "Eighty-three unplanned machine stops in six months, each one a manual hunt for parts, a repair crew and a production hole.",
+       "Across six plants those stops consumed 1,610 hours of line time and over £6 million in lost output.",
+       "The sensor data, the supplier records and the technician notes all existed. None of them spoke to each other."
+      ],
+      "sql": "SELECT FAILURES_6M, DOWNTIME_HOURS, LOST_REVENUE_GBP, PART_LATE_RATE FROM AIHOL_DEMO.MF.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "FAILURES_6M",
+         "label": "Unplanned failures, last 6 months",
+         "format": "number"
+        },
+        {
+         "column": "DOWNTIME_HOURS",
+         "label": "Line hours lost",
+         "format": "number"
+        },
+        {
+         "column": "LOST_REVENUE_GBP",
+         "label": "Lost output",
+         "format": "gbp"
+        },
+        {
+         "column": "PART_LATE_RATE",
+         "label": "Parts arriving late",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "MF-C0"
+      ],
+      "outcome": "Every team starts the morning from the same set of numbers, not a debate about whose spreadsheet is right."
+     },
+     {
+      "id": "machine-age",
+      "title": "The highest-return maintenance decision costs nothing",
+      "story": [
+       "Legacy machines installed before 2015 broke down at 40%, three times the 13% rate of newer equipment.",
+       "That gap was always in the data. No one could act on it because age records, sensor readings and failure logs lived in separate systems."
+      ],
+      "sql": "SELECT VINTAGE, FAILURE_RATE FROM AIHOL_DEMO.MF.DEMO_MACHINE_AGE ORDER BY FAILURE_RATE DESC",
+      "view": {
+       "type": "bar",
+       "x": "VINTAGE",
+       "y": "FAILURE_RATE",
+       "label": "Share of machines that failed in the last 6 months",
+       "format": "percent"
+      },
+      "took": [
+       "MF-RE1"
+      ],
+      "outcome": "Maintenance budget goes to the machines most likely to stop the line, not the ones that were serviced last."
+     },
+     {
+      "id": "sensor-drift",
+      "title": "The breakdown arrives fourteen days early in the data",
+      "story": [
+       "Vibration climbs from about 3 mm/s to over 5 mm/s in the two weeks before a machine fails.",
+       "A classification model trained on that drift scores every machine each morning and flags which ones to inspect before the shift starts."
+      ],
+      "sql": "SELECT MONTH, READING_TYPE, AVG_VIBRATION FROM AIHOL_DEMO.MF.DEMO_SENSOR_DRIFT ORDER BY MONTH, READING_TYPE",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "AVG_VIBRATION",
+       "series": "READING_TYPE",
+       "label": "Monthly average vibration (mm/s)",
+       "format": "number"
+      },
+      "took": [
+       "MF-RE1"
+      ],
+      "outcome": "A planned stop that costs a few hours of downtime replaces a breakdown that costs up to £6,500 an hour in lost output."
+     },
+     {
+      "id": "fault-mix",
+      "title": "AI reads 400 technician notes so the analyst does not have to",
+      "story": [
+       "Belt misalignment and overheating cause half of all breakdowns, but that pattern was locked in handwritten maintenance notes.",
+       "One AI SQL query classifies every note by fault type and flags which planned services caught a problem early.",
+       "Maintenance schedules can now be built on what actually breaks, not on gut feel."
+      ],
+      "sql": "SELECT FAILURE_MODE, FAILURES FROM AIHOL_DEMO.MF.DEMO_FAULT_MIX ORDER BY FAILURES DESC",
+      "view": {
+       "type": "bar",
+       "x": "FAILURE_MODE",
+       "y": "FAILURES",
+       "label": "Unplanned breakdowns by fault type, last 6 months"
+      },
+      "took": [
+       "MF-DA1"
+      ],
+      "outcome": "Recurring fault patterns, spotted by AI across 400 notes, tell the reliability team where to focus preventive work."
+     },
+     {
+      "id": "late-by-ship",
+      "title": "One rule explains a third of all late parts",
+      "story": [
+       "Parts shipped by sea arrive late 33% of the time, against 8–9% by road.",
+       "That difference was always in the purchase order data, but no single team owned the question until it was defined once in a semantic view."
+      ],
+      "sql": "SELECT SHIP_MODE, LATE_RATE FROM AIHOL_DEMO.MF.DEMO_LATE_BY_SHIP ORDER BY LATE_RATE DESC",
+      "view": {
+       "type": "bar",
+       "x": "SHIP_MODE",
+       "y": "LATE_RATE",
+       "label": "Share of delivered orders that arrived late",
+       "format": "percent"
+      },
+      "took": [
+       "MF-SC1"
+      ],
+      "outcome": "Procurement knows exactly which orders to watch and which buffer stock to hold, from a single consistent measure."
+     },
+     {
+      "id": "supplier-collapse",
+      "title": "Three suppliers went from normal to broken in August",
+      "story": [
+       "Three suppliers ran at a normal 17% late rate until August 2026, then jumped to 69%.",
+       "One definition of late, inside a semantic view, makes that spike visible in a single query.",
+       "An agent can alert procurement the week a supplier starts to slip, not the week a line stops."
+      ],
+      "sql": "SELECT ORDER_MONTH, SUPPLIER_GROUP, LATE_RATE FROM AIHOL_DEMO.MF.DEMO_SUPPLIER_COLLAPSE ORDER BY ORDER_MONTH, SUPPLIER_GROUP",
+      "view": {
+       "type": "line",
+       "x": "ORDER_MONTH",
+       "y": "LATE_RATE",
+       "series": "SUPPLIER_GROUP",
+       "label": "Monthly late-delivery rate by supplier group",
+       "format": "percent"
+      },
+      "took": [
+       "MF-SC1"
+      ],
+      "outcome": "The procurement team sees supplier deterioration as it starts, not after a line has already stopped for want of a part."
+     },
+     {
+      "id": "repair-impact",
+      "title": "Every plant, ranked by what downtime actually cost",
+      "story": [
+       "Repair bills are a fraction of lost output: Brindle Cross spent £138k on repairs and lost £1.35m in production.",
+       "That ratio is consistent across all six plants and makes the business case for predictive maintenance self-evident."
+      ],
+      "sql": "SELECT PLANT_NAME, REGION, FAILURES, DOWNTIME_HOURS, LOST_REVENUE_GBP, REPAIR_COST_GBP FROM AIHOL_DEMO.MF.DEMO_LOST_BY_PLANT ORDER BY LOST_REVENUE_GBP DESC",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "PLANT_NAME",
+         "label": "Plant"
+        },
+        {
+         "column": "REGION",
+         "label": "Region"
+        },
+        {
+         "column": "FAILURES",
+         "label": "Failures",
+         "format": "number"
+        },
+        {
+         "column": "DOWNTIME_HOURS",
+         "label": "Downtime (hrs)",
+         "format": "number"
+        },
+        {
+         "column": "LOST_REVENUE_GBP",
+         "label": "Lost output",
+         "format": "gbp"
+        },
+        {
+         "column": "REPAIR_COST_GBP",
+         "label": "Repair cost",
+         "format": "gbp"
+        }
+       ]
+      },
+      "took": [
+       "MF-C0",
+       "MF-RE1"
+      ],
+      "outcome": "The board sees one number per plant, grounded in the same sensor, failure and production data the engineers use every day."
+     }
+    ]
+   }
   },
   {
    "id": "ps",
@@ -2423,6 +2812,7 @@
     "dg": "Local Resilience"
    },
    "install": {
+    "demo": "generate/05_demo.sql",
     "steps": [
      {
       "name": "Public sector: people, companies, consignments, links, cases, flood areas",
@@ -3024,7 +3414,7 @@
     "features": {
      "dataMap": true,
      "architecture": true,
-     "executiveDemo": false,
+     "executiveDemo": true,
      "regulations": false
     },
     "dataMap": {
@@ -3121,7 +3511,218 @@
      "joinKeys": []
     }
    },
-   "demo": null
+   "demo": {
+    "title": "UK Public Sector on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: the duty gap at the border, a hidden logistics network, flood communities put first and case records shared on a need-to-know basis.",
+    "leader": {
+     "headline": "See the finished border, revenue and resilience data products in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of the duty gap, the network behind the van, the communities no plan has reached and a governed case register. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "One year of freight across the border",
+      "story": [
+       "Border agencies and the revenue body each quoted a different number for duty at risk.",
+       "One platform now holds 200,000 consignments, every port and every importer, with the duty gap defined once.",
+       "Every question, model and agent that comes next starts from the same figure."
+      ],
+      "sql": "SELECT TOTAL_CONSIGNMENTS, DUTY_DECLARED_GBP, DUTY_GAP_GBP, NON_COMPLIANT_EXAMS FROM AIHOL_DEMO.PS.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "TOTAL_CONSIGNMENTS",
+         "label": "Consignments, last 12 months",
+         "format": "number"
+        },
+        {
+         "column": "DUTY_DECLARED_GBP",
+         "label": "Duty declared",
+         "format": "gbp"
+        },
+        {
+         "column": "DUTY_GAP_GBP",
+         "label": "Estimated duty gap",
+         "format": "gbp"
+        },
+        {
+         "column": "NON_COMPLIANT_EXAMS",
+         "label": "Non-compliant examinations",
+         "format": "number"
+        }
+       ]
+      },
+      "took": [
+       "PS-C0",
+       "PS-DA1"
+      ],
+      "outcome": "The joint taskforce meeting starts from the same duty figure, not a debate about whose number to use."
+     },
+     {
+      "id": "duty-by-port",
+      "title": "Where the duty gap is largest",
+      "story": [
+       "Freight declared its weight at the port and nobody could compare the numbers across ports.",
+       "One definition of the duty gap, applied to all 8 ports at once, puts two ports far ahead of the others."
+      ],
+      "sql": "SELECT PORT_NAME, DUTY_GAP_GBP FROM AIHOL_DEMO.PS.DEMO_DUTY_BY_PORT ORDER BY DUTY_GAP_GBP DESC",
+      "view": {
+       "type": "bar",
+       "x": "PORT_NAME",
+       "y": "DUTY_GAP_GBP",
+       "label": "Estimated duty gap by port of entry",
+       "format": "gbp"
+      },
+      "took": [
+       "PS-DA1"
+      ],
+      "outcome": "Resources for examination and seizure go to the two ports where duty at risk is greatest."
+     },
+     {
+      "id": "tobacco-trend",
+      "title": "Tobacco at the hotspot ports, month by month",
+      "story": [
+       "Tobacco loads were clearing two ports at a rate the system never compared month by month.",
+       "A year of data, side by side, shows the concentration is consistent: not seasonal, not chance.",
+       "That pattern points to deliberate routing and gives the officer a reason to look."
+      ],
+      "sql": "SELECT MONTH, PORT_GROUP, CONSIGNMENTS FROM AIHOL_DEMO.PS.DEMO_TOBACCO_MONTHLY ORDER BY MONTH, PORT_GROUP",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "CONSIGNMENTS",
+       "series": "PORT_GROUP",
+       "label": "Monthly tobacco consignments by port group",
+       "format": "number"
+      },
+      "took": [
+       "PS-C0",
+       "PS-DA1"
+      ],
+      "outcome": "The pattern of consistent over-concentration at two ports turns a hunch into an evidenced lead."
+     },
+     {
+      "id": "high-risk-importers",
+      "title": "The importers that drive the gap",
+      "story": [
+       "Duty risk was spread across 200 importers with no way to rank who mattered most.",
+       "Eight young tobacco importers account for most of the gap at the two hotspot ports.",
+       "The lab's risk model scores their November loads without naming them first."
+      ],
+      "sql": "SELECT IMPORTER_NAME, CONSIGNMENTS, DUTY_GAP_GBP, NON_COMPLIANT_EXAMS FROM AIHOL_DEMO.PS.DEMO_TOP_IMPORTERS",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "IMPORTER_NAME",
+         "label": "Importer",
+         "format": "text"
+        },
+        {
+         "column": "CONSIGNMENTS",
+         "label": "Consignments",
+         "format": "number"
+        },
+        {
+         "column": "DUTY_GAP_GBP",
+         "label": "Duty gap",
+         "format": "gbp"
+        },
+        {
+         "column": "NON_COMPLIANT_EXAMS",
+         "label": "Non-compliant exams",
+         "format": "number"
+        }
+       ]
+      },
+      "took": [
+       "PS-DA1",
+       "PS-FO1"
+      ],
+      "outcome": "The eight importers driving most of the gap are on one list, with their examination history alongside."
+     },
+     {
+      "id": "network-web",
+      "title": "One van, four agencies",
+      "story": [
+       "A white panel van kept appearing near the coast at night. No single agency held the full picture.",
+       "Following shared handsets, vehicles and case records across four agencies builds the network in minutes."
+      ],
+      "sql": "SELECT AGENCY, CASES FROM AIHOL_DEMO.PS.DEMO_NETWORK ORDER BY CASES DESC",
+      "view": {
+       "type": "bar",
+       "x": "AGENCY",
+       "y": "CASES",
+       "label": "Agency cases linked to the logistics network",
+       "format": "number"
+      },
+      "took": [
+       "PS-INV1"
+      ],
+      "outcome": "Cases spread across four agencies, joined by one vehicle: a lead for an officer to assess, not a finding."
+     },
+     {
+      "id": "flood-gaps",
+      "title": "The communities no plan has reached",
+      "story": [
+       "Risk scores alone miss the picture: wealthy riverside streets rank above deprived inland ones.",
+       "Combining high flood risk, no defences, vulnerability and no community plan reveals 106 neighbourhoods where action is overdue.",
+       "Two councils carry most of the gap. The resilience forum goes in knowing exactly where to act first."
+      ],
+      "sql": "SELECT LOCAL_AUTHORITY, PLANNING_GAPS FROM AIHOL_DEMO.PS.DEMO_FLOOD_GAPS ORDER BY PLANNING_GAPS DESC",
+      "view": {
+       "type": "bar",
+       "x": "LOCAL_AUTHORITY",
+       "y": "PLANNING_GAPS",
+       "label": "Neighbourhoods with no community flood plan, high risk and high vulnerability",
+       "format": "number"
+      },
+      "took": [
+       "PS-DG1"
+      ],
+      "outcome": "The resilience forum acts on communities that need it most, not the ones that are easiest to find."
+     },
+     {
+      "id": "need-to-know",
+      "title": "One case register, shared on a need-to-know basis",
+      "story": [
+       "Four agencies each held their own case records. A joint taskforce could not see who else had a case on the same person or company.",
+       "Now one governed register holds the records. Each agency sees only its own cases, and sensitive names are masked until a need is declared."
+      ],
+      "sql": "SELECT TOTAL_CASES, AGENCIES, SENSITIVE_CASES, OPEN_CASES FROM AIHOL_DEMO.PS.DEMO_CASE_REGISTER",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "TOTAL_CASES",
+         "label": "Case records on one platform",
+         "format": "number"
+        },
+        {
+         "column": "AGENCIES",
+         "label": "Agencies sharing the register",
+         "format": "number"
+        },
+        {
+         "column": "SENSITIVE_CASES",
+         "label": "Records classed Official-Sensitive",
+         "format": "number"
+        },
+        {
+         "column": "OPEN_CASES",
+         "label": "Open cases",
+         "format": "number"
+        }
+       ]
+      },
+      "took": [
+       "PS-GOV1"
+      ],
+      "outcome": "Adding an agency to the shared view is one row in an access table. The governance travels with the data."
+     }
+    ]
+   }
   },
   {
    "id": "rt",
@@ -3838,6 +4439,66 @@
        "RT-DS1"
       ],
       "outcome": "Win-back offers go to the members most likely to leave, before they do."
+     },
+     {
+      "id": "shopper-voice",
+      "title": "What shoppers complain about",
+      "story": [
+       "Hundreds of reviews arrive and nobody has time to read them.",
+       "AI reads every one and groups them by topic, so the worst problems rise to the top.",
+       "The product team sees where stars are lost."
+      ],
+      "sql": "SELECT TOPIC, LOW_STAR_SHARE, REVIEWS FROM AIHOL_DEMO.RT.DEMO_REVIEW_TOPICS ORDER BY LOW_STAR_SHARE DESC",
+      "view": {
+       "type": "bar",
+       "x": "TOPIC",
+       "y": "LOW_STAR_SHARE",
+       "label": "Share of reviews with 2 stars or fewer, by topic",
+       "format": "percent"
+      },
+      "took": [
+       "RT-DA1"
+      ],
+      "outcome": "Fixes are aimed at the topics that cost the most stars."
+     },
+     {
+      "id": "consent",
+      "title": "Contact only who agreed",
+      "story": [
+       "Marketing wants every member; the rules allow only those who opted in.",
+       "Consent is held once and enforced in every query, report and AI answer.",
+       "Restricted users see masked contact details."
+      ],
+      "sql": "SELECT TIER, MEMBERS, CAN_CONTACT, CONSENT_SHARE FROM AIHOL_DEMO.RT.DEMO_CONSENT_BY_TIER ORDER BY TIER",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "TIER",
+         "label": "Loyalty tier",
+         "format": "text"
+        },
+        {
+         "column": "MEMBERS",
+         "label": "Members",
+         "format": "number"
+        },
+        {
+         "column": "CAN_CONTACT",
+         "label": "Can be contacted",
+         "format": "number"
+        },
+        {
+         "column": "CONSENT_SHARE",
+         "label": "Consent rate",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "RT-GOV1"
+      ],
+      "outcome": "Campaigns reach the members who agreed, and the audit trail shows it."
      }
     ]
    }
@@ -3879,6 +4540,7 @@
       "script": "generate/04_serve.sql"
      }
     ],
+    "demo": "generate/05_demo.sql",
     "minutes": 1.3,
     "aiCalls": 400,
     "credits": null,
@@ -4405,7 +5067,7 @@
     "features": {
      "dataMap": true,
      "architecture": true,
-     "executiveDemo": false,
+     "executiveDemo": true,
      "regulations": false
     },
     "dataMap": {
@@ -4477,7 +5139,197 @@
      "joinKeys": []
     }
    },
-   "demo": null
+   "demo": {
+    "title": "Brightwave Telecom on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: network early warning, the subscriber mix driving churn, and the governance gate on every campaign.",
+    "leader": {
+     "headline": "See a network, subscriber and customer tour in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of degrading cell sites, the subscribers most likely to leave and what the call centre is hearing. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "One operator's vital signs",
+      "story": [
+       "Network, commercial and customer teams each tracked different numbers on different systems.",
+       "Now one definition of subscriber count, churn and revenue sits under every report and every AI answer."
+      ],
+      "sql": "SELECT SUBSCRIBER_COUNT, CHURN_RATE_PCT, OUTAGES_NOV, AVG_MONTHLY_BILL_GBP FROM AIHOL_DEMO.TC.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "SUBSCRIBER_COUNT",
+         "label": "Subscribers",
+         "format": "number"
+        },
+        {
+         "column": "CHURN_RATE_PCT",
+         "label": "Churn rate",
+         "format": "percent"
+        },
+        {
+         "column": "OUTAGES_NOV",
+         "label": "Outages this month",
+         "format": "number"
+        },
+        {
+         "column": "AVG_MONTHLY_BILL_GBP",
+         "label": "Avg monthly bill",
+         "format": "gbp"
+        }
+       ]
+      },
+      "took": [
+       "TC-C0"
+      ],
+      "outcome": "The executive dashboard starts from one number, not a debate about whose figure is right."
+     },
+     {
+      "id": "network-regions",
+      "title": "Where calls are dropping",
+      "story": [
+       "Regional managers waited days for a cut of dropped calls by region.",
+       "Anyone can ask in plain English and get the answer from the governed network definition."
+      ],
+      "sql": "SELECT REGION, AVG_DROPPED_CALL_RATE FROM AIHOL_DEMO.TC.DEMO_DROPPED_BY_REGION ORDER BY AVG_DROPPED_CALL_RATE DESC",
+      "view": {
+       "type": "bar",
+       "x": "REGION",
+       "y": "AVG_DROPPED_CALL_RATE",
+       "label": "Average dropped-call rate by region, November 2026",
+       "format": "percent"
+      },
+      "took": [
+       "TC-C0",
+       "TC-NO1"
+      ],
+      "outcome": "Network investment decisions are made on the whole picture, not one region's self-report."
+     },
+     {
+      "id": "signal-buildup",
+      "title": "The 72-hour warning before an outage",
+      "story": [
+       "By the time a cell site failed, engineers had no time to act — the outage was already live.",
+       "The lab's alerts track each site against its own history and flag a drift 72 hours ahead.",
+       "Degrading sites show a rising dropped-call rate that stable sites never show."
+      ],
+      "sql": "SELECT KPI_DAY, SITE_TYPE, AVG_DROPPED_CALL_RATE FROM AIHOL_DEMO.TC.DEMO_SIGNAL_BUILDUP ORDER BY KPI_DAY, SITE_TYPE",
+      "view": {
+       "type": "line",
+       "x": "KPI_DAY",
+       "y": "AVG_DROPPED_CALL_RATE",
+       "series": "SITE_TYPE",
+       "label": "Daily average dropped-call rate",
+       "format": "percent"
+      },
+      "took": [
+       "TC-NO1"
+      ],
+      "outcome": "Field teams are dispatched before customers notice, not after the complaints come in."
+     },
+     {
+      "id": "churn-mix",
+      "title": "The mix that really drives churn",
+      "story": [
+       "Poor coverage and the July price rise each raised churn on their own.",
+       "The lab's model found that together they are five times more dangerous than either alone.",
+       "That tells retention exactly who to call first — before the contract ends."
+      ],
+      "sql": "SELECT SEGMENT, CHURN_RATE FROM AIHOL_DEMO.TC.DEMO_CHURN_MIX ORDER BY CHURN_RATE DESC",
+      "view": {
+       "type": "bar",
+       "x": "SEGMENT",
+       "y": "CHURN_RATE",
+       "label": "Share of subscribers who gave notice, by risk segment",
+       "format": "percent"
+      },
+      "took": [
+       "TC-DS1"
+      ],
+      "outcome": "Retention offers go to the subscribers most at risk, not the loudest ticket raisers."
+     },
+     {
+      "id": "billing-impact",
+      "title": "The price rise in the revenue",
+      "story": [
+       "Finance could not see the revenue impact of the July price rise until weeks after the month close.",
+       "Every bill now flows into one billing table and is visible the same day."
+      ],
+      "sql": "SELECT MONTH, TOTAL_REVENUE_GBP FROM AIHOL_DEMO.TC.DEMO_BILLING_TREND ORDER BY MONTH",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "TOTAL_REVENUE_GBP",
+       "label": "Monthly subscriber revenue",
+       "format": "gbp"
+      },
+      "took": [
+       "TC-C0",
+       "TC-DS1"
+      ],
+      "outcome": "The commercial team sees the billing impact of any change before the month is out."
+     },
+     {
+      "id": "call-reasons",
+      "title": "What the call centre is really hearing",
+      "story": [
+       "Call-centre teams logged tickets by category, but no one read the actual transcripts at scale.",
+       "AI SQL scores every call for sentiment, reason and intent to leave in one query."
+      ],
+      "sql": "SELECT CATEGORY, TICKET_COUNT FROM AIHOL_DEMO.TC.DEMO_TICKET_REASONS ORDER BY TICKET_COUNT DESC",
+      "view": {
+       "type": "bar",
+       "x": "CATEGORY",
+       "y": "TICKET_COUNT",
+       "label": "Support tickets by category",
+       "format": "number"
+      },
+      "took": [
+       "TC-CX1"
+      ],
+      "outcome": "The CX team acts on every conversation, not just the ones that reached an escalation."
+     },
+     {
+      "id": "consent-gate",
+      "title": "Only reach customers who said yes",
+      "story": [
+       "Marketing campaigns sometimes included customers who had withheld consent, creating regulatory risk.",
+       "A row access policy on the governed subscriber table means only consenting customers are ever visible outside the admin role."
+      ],
+      "sql": "SELECT PRODUCT, TOTAL_SUBSCRIBERS, CONSENTED, CONSENTED_PCT FROM AIHOL_DEMO.TC.DEMO_CONSENT_GATE",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "PRODUCT",
+         "label": "Product",
+         "format": "text"
+        },
+        {
+         "column": "TOTAL_SUBSCRIBERS",
+         "label": "Total subscribers",
+         "format": "number"
+        },
+        {
+         "column": "CONSENTED",
+         "label": "Consented",
+         "format": "number"
+        },
+        {
+         "column": "CONSENTED_PCT",
+         "label": "Consent rate",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "TC-GOV1"
+      ],
+      "outcome": "No campaign ever reaches a subscriber who said no — the policy, not a process, enforces it."
+     }
+    ]
+   }
   },
   {
    "id": "tv",
@@ -4516,6 +5368,7 @@
       "script": "generate/04_serve.sql"
      }
     ],
+    "demo": "generate/05_demo.sql",
     "minutes": 1.3,
     "aiCalls": 400,
     "credits": null,
@@ -5040,7 +5893,7 @@
     "features": {
      "dataMap": true,
      "architecture": true,
-     "executiveDemo": false,
+     "executiveDemo": true,
      "regulations": false
     },
     "dataMap": {
@@ -5102,7 +5955,196 @@
      "joinKeys": []
     }
    },
-   "demo": null
+   "demo": {
+    "title": "Halcyon Hotels Group on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: one definition of occupancy and RevPAR, the bookings about to cancel, and the guests who need a reply today.",
+    "leader": {
+     "headline": "See the finished hotel trading results in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of occupancy, rate and RevPAR, the bookings most likely to cancel and the loyal guests who need a reply today. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "The group's trading position at a glance",
+      "story": [
+       "Every hotel team calculates occupancy and RevPAR differently.",
+       "Now one definition sits under every report, every agent question and every dashboard.",
+       "The revenue team stops debating numbers and starts acting on them."
+      ],
+      "sql": "SELECT TOTAL_ROOM_REVENUE_GBP, TOTAL_STAYS, GROUP_OCCUPANCY_PCT, GROUP_REVPAR_GBP FROM AIHOL_DEMO.TV.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "TOTAL_ROOM_REVENUE_GBP",
+         "label": "Room revenue, Jun–Nov 2026",
+         "format": "gbp"
+        },
+        {
+         "column": "TOTAL_STAYS",
+         "label": "Completed stays",
+         "format": "number"
+        },
+        {
+         "column": "GROUP_OCCUPANCY_PCT",
+         "label": "Group occupancy",
+         "format": "percent"
+        },
+        {
+         "column": "GROUP_REVPAR_GBP",
+         "label": "Group RevPAR",
+         "format": "gbp"
+        }
+       ]
+      },
+      "took": [
+       "TV-C0",
+       "TV-RM1"
+      ],
+      "outcome": "The Monday trading meeting starts from one number, not four different spreadsheets."
+     },
+     {
+      "id": "revpar-by-city",
+      "title": "Where rooms are worth most",
+      "story": [
+       "Regional directors wait days for a city-level breakdown of RevPAR.",
+       "Now anyone can ask in plain English and get the answer from the governed definition."
+      ],
+      "sql": "SELECT CITY, REVPAR_GBP FROM AIHOL_DEMO.TV.DEMO_REVPAR_BY_CITY ORDER BY REVPAR_GBP DESC",
+      "view": {
+       "type": "bar",
+       "x": "CITY",
+       "y": "REVPAR_GBP",
+       "label": "RevPAR, Jun–Nov 2026, by city",
+       "format": "gbp"
+      },
+      "took": [
+       "TV-RM1"
+      ],
+      "outcome": "Pricing decisions are made city by city, with one authoritative number behind every conversation."
+     },
+     {
+      "id": "monthly-trading",
+      "title": "The shape of the season",
+      "story": [
+       "August peaks and November softens, but the numbers were hidden across separate reports.",
+       "One governed definition shows the whole season in one query."
+      ],
+      "sql": "SELECT MONTH, REVPAR_GBP FROM AIHOL_DEMO.TV.DEMO_MONTHLY_REVPAR ORDER BY MONTH",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "REVPAR_GBP",
+       "label": "Monthly RevPAR, group-wide",
+       "format": "gbp"
+      },
+      "took": [
+       "TV-RM1"
+      ],
+      "outcome": "Revenue managers price the shoulder months with confidence, not guesswork."
+     },
+     {
+      "id": "channel-cancellations",
+      "title": "The channels that cancel",
+      "story": [
+       "A room cancelled the night before is as good as empty.",
+       "OTA bookings cancel at more than three times the rate of direct or corporate channels."
+      ],
+      "sql": "SELECT CHANNEL, CANCELLATION_RATE_PCT FROM AIHOL_DEMO.TV.DEMO_CHANNEL_CANCELLATIONS ORDER BY CANCELLATION_RATE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "CHANNEL",
+       "y": "CANCELLATION_RATE_PCT",
+       "label": "Cancellation rate by booking channel",
+       "format": "percent"
+      },
+      "took": [
+       "TV-RM1"
+      ],
+      "outcome": "The revenue team knows which channels need overbooking protection before inventory is lost."
+     },
+     {
+      "id": "risky-mix",
+      "title": "The bookings most likely to go",
+      "story": [
+       "The model found the riskiest segment before they cancelled.",
+       "Long-lead OTA flexible bookings cancel at over 51%, against under 10% for everything else.",
+       "A nudge to advance-purchase rate or a deposit protects that revenue before the room goes empty."
+      ],
+      "sql": "SELECT SEGMENT, CANCELLATION_RATE_PCT, BOOKINGS FROM AIHOL_DEMO.TV.DEMO_RISKY_MIX ORDER BY CANCELLATION_RATE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "SEGMENT",
+       "y": "CANCELLATION_RATE_PCT",
+       "label": "Cancellation rate by risk segment",
+       "format": "percent"
+      },
+      "took": [
+       "TV-DS1"
+      ],
+      "outcome": "Revenue operations targets the right bookings for intervention, weeks before arrival."
+     },
+     {
+      "id": "manchester-problem",
+      "title": "The hotel with a problem",
+      "story": [
+       "Noise complaints at Halcyon House Manchester reached 38.7% of surveys from September, against 8% at the next hotel.",
+       "AI read 400 reviews in seconds and surfaced the signal a team would have missed for weeks.",
+       "The fix is room allocation away from the refurbishment works, not a staff retraining programme."
+      ],
+      "sql": "SELECT HOTEL_NAME, NOISE_SHARE_PCT FROM AIHOL_DEMO.TV.DEMO_HOTEL_NOISE ORDER BY NOISE_SHARE_PCT DESC",
+      "view": {
+       "type": "bar",
+       "x": "HOTEL_NAME",
+       "y": "NOISE_SHARE_PCT",
+       "label": "Share of surveys mentioning noise, from 1 Sep 2026",
+       "format": "percent"
+      },
+      "took": [
+       "TV-GX1"
+      ],
+      "outcome": "Guest experience acts on the right problem in the right hotel, not the whole estate."
+     },
+     {
+      "id": "recovery-list",
+      "title": "Win back the loyal guests today",
+      "story": [
+       "Gold and Platinum guests who asked for compensation were buried in 400 unread reviews.",
+       "AI found them, identified the topic and drafted a personalised reply for each one."
+      ],
+      "sql": "SELECT GUEST_ID, LOYALTY_TIER, HOTEL_NAME, TOPIC, CHANNEL FROM AIHOL_DEMO.TV.DEMO_RECOVERY",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "GUEST_ID",
+         "label": "Guest"
+        },
+        {
+         "column": "LOYALTY_TIER",
+         "label": "Tier"
+        },
+        {
+         "column": "HOTEL_NAME",
+         "label": "Hotel"
+        },
+        {
+         "column": "TOPIC",
+         "label": "Complaint"
+        },
+        {
+         "column": "CHANNEL",
+         "label": "Channel"
+        }
+       ]
+      },
+      "took": [
+       "TV-GX1"
+      ],
+      "outcome": "Loyal guests get a personal reply before they book elsewhere."
+     }
+    ]
+   }
   }
  ],
  "modules": [
@@ -13002,6 +14044,9 @@
     }
    ],
    "addedOn": "2026-12-07",
+   "demo": {
+    "stop": "readmission-risk"
+   },
    "industry": "hc"
   },
   {
@@ -13025,6 +14070,9 @@
     }
    ],
    "addedOn": "2026-12-07",
+   "demo": {
+    "stop": "wards-under-pressure"
+   },
    "industry": "hc"
   },
   {
@@ -13074,6 +14122,9 @@
      "why": "Classify technician notes with AI SQL and find faults caught early."
     }
    ],
+   "demo": {
+    "stop": "sensor-drift"
+   },
    "addedOn": "2026-12-07",
    "industry": "mf"
   },
@@ -13097,6 +14148,9 @@
      "why": "Mask contacts and contract values and hide NDA suppliers."
     }
    ],
+   "demo": {
+    "stop": "supplier-collapse"
+   },
    "addedOn": "2026-12-07",
    "industry": "mf"
   },
@@ -13148,6 +14202,9 @@
     }
    ],
    "addedOn": "2026-12-07",
+   "demo": {
+    "stop": "duty-by-port"
+   },
    "industry": "ps"
   },
   {
@@ -13237,6 +14294,9 @@
     }
    ],
    "addedOn": "2026-12-07",
+   "demo": {
+    "stop": "flood-gaps"
+   },
    "industry": "ps"
   },
   {
@@ -13335,6 +14395,9 @@
      "why": "Build an agent on the semantic view with a site health tool."
     }
    ],
+   "demo": {
+    "stop": "signal-buildup"
+   },
    "addedOn": "2026-12-07",
    "industry": "tc"
   },
@@ -13362,6 +14425,9 @@
      "why": "Make sure only consenting customers ever reach the retention list."
     }
    ],
+   "demo": {
+    "stop": "churn-mix"
+   },
    "addedOn": "2026-12-07",
    "industry": "tc"
   },
@@ -13411,6 +14477,9 @@
      "why": "Train a cancellation model and score the bookings still to arrive."
     }
    ],
+   "demo": {
+    "stop": "risky-mix"
+   },
    "addedOn": "2026-12-07",
    "industry": "tv"
   },
@@ -13438,6 +14507,9 @@
      "why": "Mask guest personal data and respect marketing consent."
     }
    ],
+   "demo": {
+    "stop": "recovery-list"
+   },
    "addedOn": "2026-12-07",
    "industry": "tv"
   },

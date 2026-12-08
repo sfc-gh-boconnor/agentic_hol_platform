@@ -1,0 +1,107 @@
+{
+  "title": "Healthcare and Life Sciences on one governed data platform",
+  "description": "A click-through tour of what the lab builds, ready made: bed pressure and patient flow, the patients most likely to come back, and clinical letters read by AI instead of by hand.",
+  "leader": {
+    "headline": "See the finished healthcare data products in 10 minutes, no hands-on needed",
+    "text": "A click-through tour of occupancy, readmission risk and discharge follow-up. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+  },
+  "stops": [
+    {
+      "id": "headline",
+      "title": "One version of the trust",
+      "story": [
+        "Five hospitals, one trust — until recently five different answers on how full the wards were.",
+        "One platform now gives every site manager the same number: admissions, length of stay, readmission rate and bed occupancy."
+      ],
+      "sql": "SELECT TOTAL_ADMISSIONS, AVG_LOS_DAYS, READMISSION_RATE_PCT, BED_OCCUPANCY_PCT FROM AIHOL_DEMO.HC.DEMO_HEADLINE",
+      "view": { "type": "kpi", "metrics": [
+        { "column": "TOTAL_ADMISSIONS", "label": "Admissions, last 12 months", "format": "number" },
+        { "column": "AVG_LOS_DAYS", "label": "Average length of stay (days)", "format": "number" },
+        { "column": "READMISSION_RATE_PCT", "label": "30-day readmission rate", "format": "percent" },
+        { "column": "BED_OCCUPANCY_PCT", "label": "Bed occupancy (all wards)", "format": "percent" }
+      ] },
+      "took": ["HC-C0", "HC-OPS1"],
+      "outcome": "The board meeting starts from the same number, not a debate about whose occupancy figure is right."
+    },
+    {
+      "id": "wards-under-pressure",
+      "title": "Find the wards running full",
+      "story": [
+        "Elderly care wards fill faster than any other specialty, and at Wyndham Royal Infirmary they were above capacity for 284 days.",
+        "Before this platform those numbers lived in ward managers' spreadsheets, days after the event."
+      ],
+      "sql": "SELECT SPECIALTY, AVG_OCCUPANCY_PCT FROM AIHOL_DEMO.HC.DEMO_OCCUPANCY_BY_SPECIALTY ORDER BY AVG_OCCUPANCY_PCT DESC",
+      "view": { "type": "bar", "x": "SPECIALTY", "y": "AVG_OCCUPANCY_PCT", "label": "Average bed occupancy, last 90 days (%)", "format": "percent" },
+      "took": ["HC-OPS1"],
+      "outcome": "Site managers see which ward to prioritise for discharge planning before the morning safety huddle."
+    },
+    {
+      "id": "winter-surge",
+      "title": "When the pressure peaks",
+      "story": [
+        "Every winter, emergency admissions run a day longer, turning an 85% summer into a 99% January.",
+        "The trust now plans surge capacity from the same occupancy figure, not estimates from individual site teams."
+      ],
+      "sql": "SELECT MONTH, AVG_OCCUPANCY_PCT FROM AIHOL_DEMO.HC.DEMO_MONTHLY_OCCUPANCY ORDER BY MONTH",
+      "view": { "type": "line", "x": "MONTH", "y": "AVG_OCCUPANCY_PCT", "label": "Trust-wide average bed occupancy by month (%)", "format": "percent" },
+      "took": ["HC-OPS1"],
+      "outcome": "Operational teams model winter surge scenarios weeks earlier, with a single number everyone trusts."
+    },
+    {
+      "id": "readmission-risk",
+      "title": "Find the patients likely to come back",
+      "story": [
+        "Patients aged 75 or over, with three or more long-term conditions, sent home at the weekend come back as emergencies 36% of the time.",
+        "That is five times the rate for standard-risk patients.",
+        "A classification model built in SQL identifies them before the discharge letter is written."
+      ],
+      "sql": "SELECT RISK_GROUP, DISCHARGES, READMISSION_RATE_PCT FROM AIHOL_DEMO.HC.DEMO_READMISSION_BY_RISK ORDER BY READMISSION_RATE_PCT DESC",
+      "view": { "type": "bar", "x": "RISK_GROUP", "y": "READMISSION_RATE_PCT", "label": "30-day readmission rate by risk group (%)", "format": "percent" },
+      "took": ["HC-DS1"],
+      "outcome": "Ward teams focus discharge planning where it cuts most readmissions, and commissioners see the evidence for community wrap-around care."
+    },
+    {
+      "id": "missed-appointments",
+      "title": "Close the missed-appointment gap",
+      "story": [
+        "Under-35s who do not receive a text reminder miss nearly one appointment in four.",
+        "The same age group sent a reminder misses one in twelve.",
+        "Closing that gap would reclaim thousands of clinic slots a year."
+      ],
+      "sql": "SELECT SEGMENT, APPOINTMENTS, DNA_RATE_PCT FROM AIHOL_DEMO.HC.DEMO_DNA_BY_SEGMENT ORDER BY DNA_RATE_PCT DESC",
+      "view": { "type": "bar", "x": "SEGMENT", "y": "DNA_RATE_PCT", "label": "Did-not-attend rate by reminder and age group (%)", "format": "percent" },
+      "took": ["HC-OPS1"],
+      "outcome": "The outpatient team makes the case for universal SMS reminders with one number, not a hunch."
+    },
+    {
+      "id": "follow-up-plans",
+      "title": "Turn discharge letters into action lists",
+      "story": [
+        "Every discharge summary now yields a structured follow-up plan, extracted by AI from plain clinical text.",
+        "Community nurses and care co-ordinators know which patients to call before they leave the ward."
+      ],
+      "sql": "SELECT FOLLOW_UP, SUMMARIES FROM AIHOL_DEMO.HC.DEMO_FOLLOW_UP_PLANS ORDER BY SUMMARIES DESC",
+      "view": { "type": "bar", "x": "FOLLOW_UP", "y": "SUMMARIES", "label": "Discharge summaries by follow-up plan", "format": "number" },
+      "took": ["HC-CA1"],
+      "outcome": "Clinical teams hand over to community care with a structured action list, not a pile of PDFs to read."
+    },
+    {
+      "id": "readmission-by-specialty",
+      "title": "See where readmissions come from",
+      "story": [
+        "Elderly care has the highest readmission rate because its patients are older and frailer, not because its care is worse.",
+        "The data makes that visible, so the right conversation happens: community support, not ward blame.",
+        "Commissioners can direct funding to where the evidence points."
+      ],
+      "sql": "SELECT SPECIALTY, ADMISSIONS, READMITTED, READMISSION_RATE_PCT FROM AIHOL_DEMO.HC.DEMO_READMISSION_BY_SPECIALTY ORDER BY READMISSION_RATE_PCT DESC",
+      "view": { "type": "table", "columns": [
+        { "column": "SPECIALTY", "label": "Specialty", "format": "text" },
+        { "column": "ADMISSIONS", "label": "Discharges", "format": "number" },
+        { "column": "READMITTED", "label": "Readmitted within 30 days", "format": "number" },
+        { "column": "READMISSION_RATE_PCT", "label": "Readmission rate", "format": "percent" }
+      ] },
+      "took": ["HC-DS1"],
+      "outcome": "Clinicians and commissioners debate readmissions with evidence, distinguishing patient complexity from care quality."
+    }
+  ]
+}

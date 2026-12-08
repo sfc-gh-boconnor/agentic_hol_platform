@@ -117,6 +117,7 @@
         "script": "generate/04_serve.sql"
       }
     ],
+    "demo": "generate/05_demo.sql",
     "minutes": 1.2,
     "aiCalls": 400,
     "credits": null,

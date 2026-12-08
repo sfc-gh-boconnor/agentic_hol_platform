@@ -14,13 +14,35 @@
         "Now one definition of sales sits under every report and every AI answer."
       ],
       "sql": "SELECT SALES_90D, BASKETS_90D, ACTIVE_MEMBERS_90D, ONLINE_SHARE FROM AIHOL_DEMO.RT.DEMO_HEADLINE",
-      "view": { "type": "kpi", "metrics": [
-        { "column": "SALES_90D", "label": "Sales, last 90 days", "format": "gbp" },
-        { "column": "BASKETS_90D", "label": "Baskets", "format": "number" },
-        { "column": "ACTIVE_MEMBERS_90D", "label": "Members who shopped", "format": "number" },
-        { "column": "ONLINE_SHARE", "label": "Online share of baskets", "format": "percent" }
-      ] },
-      "took": ["RT-C0", "RT-DA2"],
+      "view": {
+        "type": "kpi",
+        "metrics": [
+          {
+            "column": "SALES_90D",
+            "label": "Sales, last 90 days",
+            "format": "gbp"
+          },
+          {
+            "column": "BASKETS_90D",
+            "label": "Baskets",
+            "format": "number"
+          },
+          {
+            "column": "ACTIVE_MEMBERS_90D",
+            "label": "Members who shopped",
+            "format": "number"
+          },
+          {
+            "column": "ONLINE_SHARE",
+            "label": "Online share of baskets",
+            "format": "percent"
+          }
+        ]
+      },
+      "took": [
+        "RT-C0",
+        "RT-DA2"
+      ],
       "outcome": "The weekly trading meeting starts from the same number, not a debate about whose is right."
     },
     {
@@ -31,8 +53,16 @@
         "Anyone can ask in plain English and get the answer from the governed definition."
       ],
       "sql": "SELECT REGION, SALES_90D FROM AIHOL_DEMO.RT.DEMO_SALES_BY_REGION ORDER BY SALES_90D DESC",
-      "view": { "type": "bar", "x": "REGION", "y": "SALES_90D", "label": "Sales in the last 90 days, by region", "format": "gbp" },
-      "took": ["RT-DA2"],
+      "view": {
+        "type": "bar",
+        "x": "REGION",
+        "y": "SALES_90D",
+        "label": "Sales in the last 90 days, by region",
+        "format": "gbp"
+      },
+      "took": [
+        "RT-DA2"
+      ],
       "outcome": "Questions about performance are answered in the meeting, not the week after."
     },
     {
@@ -43,8 +73,18 @@
         "Both channels now sit side by side on one copy of the data."
       ],
       "sql": "SELECT MONTH, CHANNEL, SALES FROM AIHOL_DEMO.RT.DEMO_MONTHLY_SALES ORDER BY MONTH, CHANNEL",
-      "view": { "type": "line", "x": "MONTH", "y": "SALES", "series": "CHANNEL", "label": "Monthly sales by channel", "format": "gbp" },
-      "took": ["RT-C0", "RT-DA2"],
+      "view": {
+        "type": "line",
+        "x": "MONTH",
+        "y": "SALES",
+        "series": "CHANNEL",
+        "label": "Monthly sales by channel",
+        "format": "gbp"
+      },
+      "took": [
+        "RT-C0",
+        "RT-DA2"
+      ],
       "outcome": "Channel decisions are made on the whole picture of the shopper."
     },
     {
@@ -56,9 +96,77 @@
         "That tells the CRM team exactly whom to call first."
       ],
       "sql": "SELECT SEGMENT, QUIET_SHARE FROM AIHOL_DEMO.RT.DEMO_LAPSE_BY_SEGMENT ORDER BY QUIET_SHARE DESC",
-      "view": { "type": "bar", "x": "SEGMENT", "y": "QUIET_SHARE", "label": "Share of members with no basket in the last 120 days", "format": "percent" },
-      "took": ["RT-DS1"],
+      "view": {
+        "type": "bar",
+        "x": "SEGMENT",
+        "y": "QUIET_SHARE",
+        "label": "Share of members with no basket in the last 120 days",
+        "format": "percent"
+      },
+      "took": [
+        "RT-DS1"
+      ],
       "outcome": "Win-back offers go to the members most likely to leave, before they do."
+    },
+    {
+      "id": "shopper-voice",
+      "title": "What shoppers complain about",
+      "story": [
+        "Hundreds of reviews arrive and nobody has time to read them.",
+        "AI reads every one and groups them by topic, so the worst problems rise to the top.",
+        "The product team sees where stars are lost."
+      ],
+      "sql": "SELECT TOPIC, LOW_STAR_SHARE, REVIEWS FROM AIHOL_DEMO.RT.DEMO_REVIEW_TOPICS ORDER BY LOW_STAR_SHARE DESC",
+      "view": {
+        "type": "bar",
+        "x": "TOPIC",
+        "y": "LOW_STAR_SHARE",
+        "label": "Share of reviews with 2 stars or fewer, by topic",
+        "format": "percent"
+      },
+      "took": [
+        "RT-DA1"
+      ],
+      "outcome": "Fixes are aimed at the topics that cost the most stars."
+    },
+    {
+      "id": "consent",
+      "title": "Contact only who agreed",
+      "story": [
+        "Marketing wants every member; the rules allow only those who opted in.",
+        "Consent is held once and enforced in every query, report and AI answer.",
+        "Restricted users see masked contact details."
+      ],
+      "sql": "SELECT TIER, MEMBERS, CAN_CONTACT, CONSENT_SHARE FROM AIHOL_DEMO.RT.DEMO_CONSENT_BY_TIER ORDER BY TIER",
+      "view": {
+        "type": "table",
+        "columns": [
+          {
+            "column": "TIER",
+            "label": "Loyalty tier",
+            "format": "text"
+          },
+          {
+            "column": "MEMBERS",
+            "label": "Members",
+            "format": "number"
+          },
+          {
+            "column": "CAN_CONTACT",
+            "label": "Can be contacted",
+            "format": "number"
+          },
+          {
+            "column": "CONSENT_SHARE",
+            "label": "Consent rate",
+            "format": "percent"
+          }
+        ]
+      },
+      "took": [
+        "RT-GOV1"
+      ],
+      "outcome": "Campaigns reach the members who agreed, and the audit trail shows it."
     }
   ]
 }

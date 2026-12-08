@@ -11,6 +11,7 @@
       { "code": "TV-RM1", "why": "Define occupancy, ADR and RevPAR once and find the peaks." },
       { "code": "TV-DS1", "why": "Train a cancellation model and score the bookings still to arrive." }
     ],
+    "demo": { "stop": "risky-mix" },
     "addedOn": "2026-12-07"
   },
   {
@@ -25,6 +26,7 @@
       { "code": "TV-GX1", "why": "Read every review and folio with AI SQL and draft recovery replies." },
       { "code": "TV-GOV1", "why": "Mask guest personal data and respect marketing consent." }
     ],
+    "demo": { "stop": "recovery-list" },
     "addedOn": "2026-12-07"
   },
   {

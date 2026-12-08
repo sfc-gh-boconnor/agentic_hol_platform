@@ -11,7 +11,8 @@
       { "code": "HC-DS1", "why": "Build features, train a classification model and score every discharge." },
       { "code": "HC-CA1", "why": "Read the follow-up plan from every discharge summary with AI SQL." }
     ],
-    "addedOn": "2026-12-07"
+    "addedOn": "2026-12-07",
+    "demo": { "stop": "readmission-risk" }
   },
   {
     "id": "hc-bed-flow-answers",
@@ -24,7 +25,8 @@
       { "code": "HC-OPS1", "why": "Define occupancy, length of stay and readmission once in a semantic view." },
       { "code": "HC-AI1", "why": "Build a patient flow assistant on the semantic view and an admission lookup." }
     ],
-    "addedOn": "2026-12-07"
+    "addedOn": "2026-12-07",
+    "demo": { "stop": "wards-under-pressure" }
   },
   {
     "id": "hc-community-follow-up",
