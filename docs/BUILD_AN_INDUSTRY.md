@@ -63,3 +63,32 @@ snow sql -c demo810 --role AIHOL_ADMIN --warehouse AIHOL_WH -q "SELECT * FROM AI
 Then run every answer key (`snow sql ... --enable-templating NONE -f <file>`), then every check in `checks.ts` against the result, and fix until all pass. Check row counts and that planted signals show up. Record the measured minutes per step in `industry.json` `install`.
 
 Finally: `cd lab-companion && node scripts/sync-content.mjs` (must list the pack with no problems) and `python3 tools/check_repo.py`.
+
+## 6. Add an executive demo
+
+`demo/demo.json` (6 to 8 stops) plus `generate/05_demo.sql`, named in `industry.json` as `"install": {"demo": "generate/05_demo.sql"}` (not as an install step). See retail `industries/rt/demo/`.
+
+- The script builds `DEMO_` tables in `AIHOL_DEMO.<ID>` from the pack's own tables, with no AI calls, so the numbers match the labs. It runs as its own task after the pack install (`LAB.INSTALL_INDUSTRY_DEMO`).
+- Each stop: `id`, `title`, a 2 or 3 line `story` for a leader, one read-only `sql` that reads only `AIHOL_DEMO.<ID>.*`, a `view` (`kpi`, `table`, `bar`, `line` or `points`), `took` (module codes) and `outcome`. Percent values are fractions (0.25 shows as 25%).
+- A use case can end on a stop: `"demo": {"stop": "<stop id>"}`.
+- Prove every stop returns rows as `AIHOL_PARTICIPANT` with `USE SECONDARY ROLES NONE`.
+
+## 7. Validate and publish the pack in its own repo
+
+```bash
+python3 tools/validate_pack.py <id>      # the pack contract, plus the whole content build
+python3 tools/publish_industry.py <id> --repo <owner>/agentic_hol_<name>          # build in /tmp/publish/
+python3 tools/publish_industry.py <id> --repo <owner>/agentic_hol_<name> --push   # commit and push
+```
+
+The industry repo is the framework at the committed engine HEAD plus `industries/<id>/` only. Its `INSTALL.sql` installs that one industry. Never edit it by hand: change the engine or pack and publish again. `--push` needs the GitHub repo to exist (the tool never creates one).
+
+For a combined install (hackathon), the engine stays `HOL_REPO` and each pack's repo is listed:
+
+```bash
+python3 dataops-integration/hol_event.py create <slug> ... --industries rt,hc \
+    --industry-repo rt=https://github.com/<owner>/agentic_hol_retail.git
+# commit and push dataops-integration/events/<slug>.json before the build date
+```
+
+or, without DataOps, `HOL_INDUSTRIES=rt,hc HOL_INDUSTRY_REPOS='{"rt":"https://github.com/<owner>/agentic_hol_retail.git"}' bash setup/provision_account.sh <conn>`. The account gets `AIHOL_SETUP.PUBLIC.IND_<ID>` per repo (`LAB.CONNECT_INDUSTRY_REPOS`), and the installer, demo builder, Fast-forwards and `LOAD_CONTENT` read each pack from its own repo (`LAB.PACK_SOURCE`), falling back to the engine's `industries/<id>/`. Private repos need the account secret `AIHOL_SETUP.PUBLIC.GITHUB_PAT`.
